@@ -22,8 +22,6 @@ permalink: /MuBTI_test.html
 <header class="mubti-topbar">
   <div class="mubti-topbar__inner">
     <div class="mubti-topbar__left">
-      <a href="{{ '/' | relative_url }}" class="mubti-back-site">← BirdBlog</a>
-      <span class="mubti-topbar__sep" aria-hidden="true"></span>
       <button type="button" class="mubti-brand" id="mubti-brand-home" aria-label="MuBTI Home">
         <svg class="mubti-brand__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="44" height="44" rx="11" fill="#1b1e1c"/>
@@ -153,7 +151,7 @@ permalink: /MuBTI_test.html
 
       <div class="mubti-result-actions">
         <div class="mubti-action-group">
-          <button type="button" class="mubti-btn mubti-btn--accent mubti-btn--sm" id="mubti-btn-share">Share (IG / 微信)</button>
+          <button type="button" class="mubti-btn mubti-btn--accent mubti-btn--sm" id="mubti-btn-share">Share (IG / WeChat)</button>
           <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-card">Save Card PNG</button>
           <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-story">IG Story 9:16</button>
           <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-pdf">PDF Report</button>
@@ -168,7 +166,7 @@ permalink: /MuBTI_test.html
 </main>
 
 <footer class="mubti-footer">
-  MuBTI · Music Behavior Type Indicator · BirdBlog
+  MuBTI · Music Behavior Type Indicator
 </footer>
 
 <!-- Share & Poster Preview Dialog (IG Story / WeChat Long-Press / Native Share) -->
@@ -180,16 +178,16 @@ permalink: /MuBTI_test.html
   <div class="mubti-dialog__body">
     <div style="text-align:center;">
       <div class="mubti-share-tabs" role="tablist">
-        <button type="button" class="mubti-share-tab is-active" data-share-format="story">IG Story / 微信竖图 (9:16)</button>
+        <button type="button" class="mubti-share-tab is-active" data-share-format="story">IG Story / WeChat (9:16)</button>
         <button type="button" class="mubti-share-tab" data-share-format="card">Editorial Card (4:5)</button>
       </div>
     </div>
     <div class="mubti-share-preview-wrap">
       <img id="mubti-share-preview-img" class="mubti-share-preview-img" src="" alt="MuBTI shareable poster preview">
     </div>
-    <p class="mubti-share-hint">微信 / 手机端可直接长按上方海报保存或转发至朋友圈 / IG Story</p>
+    <p class="mubti-share-hint">On mobile or WeChat, long-press the poster above to save or share directly to Moments / IG Story.</p>
     <div class="mubti-share-btns">
-      <button type="button" class="mubti-btn mubti-btn--primary mubti-btn--sm" id="mubti-share-native">System Share (IG / 微信)</button>
+      <button type="button" class="mubti-btn mubti-btn--primary mubti-btn--sm" id="mubti-share-native">Share (IG / WeChat)</button>
       <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-share-download">Download PNG</button>
       <button type="button" class="mubti-btn mubti-btn--ghost mubti-btn--sm" id="mubti-share-copy">Copy Summary</button>
     </div>

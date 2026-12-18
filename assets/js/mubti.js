@@ -13,10 +13,10 @@
   const DIMS = ['scale', 'texture', 'temper', 'orbit', 'wit', 'groove'];
 
   const DISPLAY_AXES = [
-    { key: 'scale',   left: 'Intimate',  right: 'Spectacle' },
-    { key: 'texture', left: 'Organic',   right: 'Synthetic' },
-    { key: 'temper',  left: 'Wistful',   right: 'Fierce' },
-    { key: 'orbit',   left: 'Pop Pulse', right: 'Off-Center' },
+    { key: 'scale', left: 'Intimate', right: 'Spectacle' },
+    { key: 'texture', left: 'Organic', right: 'Synthetic' },
+    { key: 'temper', left: 'Wistful', right: 'Fierce' },
+    { key: 'orbit', left: 'Pop Pulse', right: 'Off-Center' },
   ];
 
   // =========================================================================
@@ -839,16 +839,19 @@
     ctx.restore();
   }
 
-  async function renderPosterCanvas(res, format = 'card') {
+  async function renderPosterCanvas(res, format = 'card', scale = 2) {
     if (document.fonts?.ready) await document.fonts.ready;
     const isStory = format === 'story';
     const W = 1080;
     const H = isStory ? 1920 : 1350;
 
     const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(H * scale);
     const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     const { artist, pct } = res.top;
     const accent = artist.accent || '#b43e37';
@@ -907,7 +910,7 @@
     let y = headY + 98;
 
     if (isStory) {
-      // ===== 9:16 VERTICAL STORY LAYOUT (IG Story / 微信朋友圈竖版海报) =====
+      // ===== 9:16 VERTICAL STORY LAYOUT (IG Story / WeChat vertical poster) =====
       const imgSize = 560;
       const imgX = (W - imgSize) / 2;
       ctx.save();
@@ -1053,7 +1056,7 @@
         ctx.fillText(`${k.pct}% match`, kx + 90, y + 66);
       });
     } else {
-      // ===== 4:5 EDITORIAL CARD LAYOUT (1080×1350 — IG Feed / 微信方卡 / PDF) =====
+      // ===== 4:5 EDITORIAL CARD LAYOUT (2160×2700 Retina — IG Feed / WeChat / PDF) =====
       const imgSize = 370;
       ctx.save();
       drawRoundedRect(ctx, pad, y, imgSize, imgSize, 14);
@@ -1274,13 +1277,13 @@
   async function savePosterImage(format) {
     if (!state.result) return;
     try {
-      const canvas = await renderPosterCanvas(state.result, format);
+      const canvas = await renderPosterCanvas(state.result, format, 2);
       const slug = state.result.top.artist.id;
       const suffix = format === 'story' ? 'story-9x16' : 'card-4x5';
       downloadDataUrl(canvas.toDataURL('image/png'), `MuBTI-${slug}-${suffix}.png`);
-      showToast(format === 'story' ? '已保存 9:16 竖版海报（适配 IG Story / 朋友圈）' : '已保存 4:5 结果卡片 PNG');
+      showToast(format === 'story' ? 'Saved 9:16 high-res poster (IG Story / WeChat)' : 'Saved 4:5 high-res card (PNG)');
     } catch (err) {
-      showToast('导出图片失败：' + err.message);
+      showToast('Export failed: ' + err.message);
     }
   }
 
@@ -1293,7 +1296,7 @@
       const s = document.createElement('script');
       s.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
       s.onload = () => window.jspdf?.jsPDF ? resolve(window.jspdf.jsPDF) : reject(new Error('jsPDF unavailable'));
-      s.onerror = () => reject(new Error('无法加载 PDF 模块'));
+      s.onerror = () => reject(new Error('Failed to load PDF library'));
       document.head.appendChild(s);
     });
     return jsPdfPromise;
@@ -1301,29 +1304,29 @@
 
   async function exportPdfReport() {
     if (!state.result) return;
-    showToast('正在生成高清 PDF 报告…');
+    showToast('Generating high-res PDF report…');
     try {
       const [jsPDF, canvas] = await Promise.all([
         loadJsPdf(),
-        renderPosterCanvas(state.result, 'card'),
+        renderPosterCanvas(state.result, 'card', 2.4),
       ]);
-      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
       const pageW = pdf.internal.pageSize.getWidth();
       const pageH = pdf.internal.pageSize.getHeight();
       // Subtle paper tint background across full A4 sheet
       pdf.setFillColor(246, 244, 238);
       pdf.rect(0, 0, pageW, pageH, 'F');
-      // Fit 4:5 poster crisply centered on A4
+      // Fit 4:5 poster crisply centered on A4 (~320 DPI)
       const margin = 12;
       const maxW = pageW - margin * 2;
       const imgH = maxW * (canvas.height / canvas.width);
       const yOff = (pageH - imgH) / 2;
       pdf.addImage(canvas.toDataURL('image/png'), 'PNG', margin, yOff, maxW, imgH, undefined, 'FAST');
       pdf.save(`MuBTI-Report-${state.result.top.artist.id}.pdf`);
-      showToast('PDF 报告已导出');
+      showToast('PDF report downloaded');
     } catch (err) {
       // Offline fallback: save PNG + hint
-      showToast('PDF 模块暂不可用，已改为保存高清海报图');
+      showToast('PDF library unavailable — saved high-res PNG instead');
       await savePosterImage('card');
     }
   }
@@ -1334,7 +1337,7 @@
   async function updateSharePreview() {
     if (!state.result) return;
     shareTabBtns.forEach(b => b.classList.toggle('is-active', b.dataset.shareFormat === state.shareFormat));
-    const canvas = await renderPosterCanvas(state.result, state.shareFormat);
+    const canvas = await renderPosterCanvas(state.result, state.shareFormat, 2);
     sharePreviewImg.src = canvas.toDataURL('image/png');
     sharePreviewImg.dataset.ready = '1';
   }
@@ -1351,7 +1354,7 @@
     const { artist, pct } = state.result.top;
     const shareText = `My MuBTI match is ${artist.name} (${pct}% · ${artist.archetype}).\n“${artist.quote}”\nTake the test: ${window.location.href}`;
     try {
-      const canvas = await renderPosterCanvas(state.result, state.shareFormat);
+      const canvas = await renderPosterCanvas(state.result, state.shareFormat, 2);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       const file = new File([blob], `MuBTI-${artist.id}.png`, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1369,12 +1372,12 @@
     } catch (err) {
       if (err?.name === 'AbortError') return;
     }
-    // Graceful desktop / WeChat fallback: copy text + download current poster
+    // Graceful desktop / WeChat fallback: copy text + hint to save poster
     try {
       await navigator.clipboard.writeText(shareText);
-      showToast('结果文案已复制，保存上方海报即可发 IG / 微信');
+      showToast('Summary copied — save the poster to share on IG / WeChat');
     } catch {
-      showToast('长按或点击下载海报图即可分享到 IG / 微信');
+      showToast('Save or long-press the poster above to share on IG / WeChat');
     }
   }
 
@@ -1385,9 +1388,9 @@
     const text = `MuBTI · ${artist.name} (${pct}% match · ${artist.archetype})\nAlso on my wavelength: ${kinStr}\n“${artist.quote}”\n${window.location.href}`;
     try {
       await navigator.clipboard.writeText(text);
-      showToast('结果文案与链接已复制');
+      showToast('Summary and link copied');
     } catch {
-      showToast('当前浏览器不支持自动复制，请保存海报分享');
+      showToast('Copy unavailable — download the poster instead');
     }
   }
 
