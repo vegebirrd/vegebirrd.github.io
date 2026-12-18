@@ -9,6 +9,12 @@
 
   const INDEX_URL = appEl.dataset.indexUrl || '/assets/data/quiz/index.json';
   const BASEURL = (appEl.dataset.baseurl || '').replace(/\/$/, '');
+  const ASSET_VERSION = appEl.dataset.version || '';
+
+  function versionedUrl(url) {
+    if (!url || !ASSET_VERSION || url.includes('?')) return url;
+    return `${url}?v=${encodeURIComponent(ASSET_VERSION)}`;
+  }
 
   function assetUrl(path) {
     if (!path) return '';
@@ -273,20 +279,10 @@
         tag = '正确答案 ✓';
       }
 
-      if (prefixClass === 'pdf') {
-        return `
-          <li class="pdf-opt${mod}">
-            <span class="pdf-opt__key-cell"><span class="pdf-opt__key">${escapeHtml(opt.key)}</span></span>
-            <span class="pdf-opt__text">${escapeHtml(opt.text.trim())}</span>
-            ${tag ? `<span class="pdf-opt__tag">${tag}</span>` : ''}
-          </li>
-        `;
-      }
-
       return `
         <li class="${prefixClass}-opt${mod}">
           <span class="${prefixClass}-opt__key">${escapeHtml(opt.key)}</span>
-          <span class="${prefixClass}-opt__text">${escapeHtml(opt.text)}</span>
+          <span class="${prefixClass}-opt__text">${escapeHtml(opt.text.trim())}</span>
           ${tag ? `<span class="${prefixClass}-opt__tag">${tag}</span>` : ''}
         </li>
       `;
@@ -430,7 +426,7 @@
     if (courseCache.has(courseId)) return courseCache.get(courseId);
     const meta = courseMetaList.find(c => c.id === courseId);
     if (!meta) throw new Error('Unknown course: ' + courseId);
-    const res = await fetch(assetUrl(meta.file));
+    const res = await fetch(versionedUrl(assetUrl(meta.file)));
     if (!res.ok) throw new Error('Failed to load question bank');
     const data = await res.json();
     courseCache.set(courseId, data);
@@ -1554,7 +1550,8 @@
   }
 
   // =========================================================================
-  // Direct PDF Export (Lazy-loaded html2canvas + jsPDF, per-page A4 packing)
+  // Direct PDF Export (Pure Native Canvas 2D A4 Engine + Lazy-loaded jsPDF)
+  // Zero html2canvas baseline drift: optical glyph-bbox centering for A/B/C/D
   // =========================================================================
   let pdfLibsPromise = null;
 
@@ -1589,21 +1586,11 @@
   }
 
   function ensurePdfLibs() {
-    if (window.html2canvas && window.jspdf?.jsPDF) return Promise.resolve();
+    if (window.jspdf?.jsPDF) return Promise.resolve();
     if (!pdfLibsPromise) {
-      pdfLibsPromise = Promise.all([
-        window.html2canvas
-          ? Promise.resolve()
-          : loadScriptWithFallback([
-              'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
-              'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
-            ]),
-        window.jspdf?.jsPDF
-          ? Promise.resolve()
-          : loadScriptWithFallback([
-              'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
-              'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
-            ])
+      pdfLibsPromise = loadScriptWithFallback([
+        'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+        'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
       ]).catch(err => {
         pdfLibsPromise = null;
         throw err;
@@ -1625,38 +1612,29 @@
 
   const PDF_EXPORT_STYLES = `
     .pdf-doc { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: #262b27; line-height: 1.62; font-size: 13px; -webkit-font-smoothing: antialiased; }
-    .pdf-page { position: relative; width: 794px; height: 1123px; padding: 46px 52px 64px; background: #ffffff; box-sizing: border-box; overflow: hidden; }
-    .pdf-page--measure { height: auto; min-height: 0; overflow: visible; }
-    .pdf-page--overflow { height: auto; min-height: 1123px; overflow: visible; padding-bottom: 72px; }
-    .pdf-head { display: table; width: 100%; border-bottom: 1.5px solid #262b27; padding-bottom: 14px; margin-bottom: 14px; }
-    .pdf-head__left { display: table-cell; vertical-align: middle; }
-    .pdf-head__right { display: table-cell; vertical-align: middle; text-align: right; }
-    .pdf-brand { display: table; }
-    .pdf-brand__icon-cell { display: table-cell; vertical-align: middle; width: 42px; }
+    .pdf-page { position: relative; width: 794px; padding: 36px 46px 48px; background: #ffffff; box-sizing: border-box; }
+    .pdf-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #262b27; padding-bottom: 14px; margin-bottom: 14px; }
+    .pdf-brand { display: flex; align-items: center; gap: 10px; }
     .pdf-brand__icon { display: block; width: 34px; height: 34px; }
-    .pdf-brand__text-cell { display: table-cell; vertical-align: middle; }
     .pdf-brand__name { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: #262b27; }
     .pdf-brand__name span { color: #b43e37; }
-    .pdf-brand__tag { margin: 3px 0 0; font-size: 10px; color: #7a857b; letter-spacing: 0.01em; }
+    .pdf-brand__tag { margin: 3px 0 0; font-size: 10px; color: #7a857b; }
+    .pdf-head__right { text-align: right; }
     .pdf-head__title { font-size: 13px; font-weight: 700; color: #262b27; }
     .pdf-head__sub { margin-top: 3px; font-size: 10.5px; color: #727f74; }
-    .pdf-q { padding: 13px 0 15px; border-bottom: 1px solid #e4e6de; box-sizing: border-box; }
-    .pdf-q.is-last-on-page { border-bottom: 0; padding-bottom: 8px; }
-    .pdf-meta { margin-bottom: 7px; font-size: 11px; line-height: 1.4; color: #6e7b70; }
-    .pdf-meta > span { display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .pdf-q { padding: 13px 0 15px; border-bottom: 1px solid #e4e6de; break-inside: avoid; }
+    .pdf-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 11px; color: #6e7b70; }
     .pdf-meta .pdf-num { color: #262b27; font-weight: 750; font-size: 12px; }
-    .pdf-meta .pdf-cnt { color: #b43e37; background: #fcf0ee; border: 1px solid #ecc6bf; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .pdf-meta .pdf-cnt { color: #b43e37; background: #fcf0ee; border: 1px solid #ecc6bf; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
     .pdf-ctx { background: #f6f6f0; border-left: 2.5px solid #94a296; padding: 8px 12px; margin: 0 0 9px; font-size: 11.8px; line-height: 1.62; color: #445047; white-space: pre-line; }
     .pdf-fig { margin: 4px 0 10px; text-align: center; }
-    .pdf-fig img { max-width: 400px; max-height: 210px; width: auto; height: auto; border: 1px solid #e2e4dc; display: inline-block; }
-    .pdf-stem { font-size: 13.8px; font-weight: 620; line-height: 1.65; color: #1f2420; margin: 0 0 9px; white-space: pre-line; overflow-wrap: break-word; }
+    .pdf-fig img { max-width: 400px; max-height: 210px; border: 1px solid #e2e4dc; display: inline-block; }
+    .pdf-stem { font-size: 13.8px; font-weight: 620; line-height: 1.65; color: #1f2420; margin: 0 0 9px; white-space: pre-line; }
     .pdf-opts { list-style: none; padding: 0; margin: 0 0 6px; }
-    .pdf-opt { display: table; width: 100%; box-sizing: border-box; padding: 6px 10px; margin-bottom: 5px; border: 1px solid #e4e6de; border-radius: 5px; background: #fcfcfa; font-size: 12.6px; line-height: 1.54; color: #364138; }
-    .pdf-opt:last-child { margin-bottom: 0; }
-    .pdf-opt__key-cell { display: table-cell; width: 27px; vertical-align: top; padding-top: 1px; }
-    .pdf-opt__key { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 4px; background: #efefea; color: #4f5e53; font-size: 11px; font-weight: 750; }
-    .pdf-opt__text { display: table-cell; vertical-align: top; padding-right: 8px; overflow-wrap: break-word; }
-    .pdf-opt__tag { display: table-cell; width: 70px; vertical-align: top; text-align: right; font-size: 10.5px; font-weight: 750; white-space: nowrap; }
+    .pdf-opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 10px; margin-bottom: 5px; border: 1px solid #e4e6de; border-radius: 5px; background: #fcfcfa; font-size: 12.6px; line-height: 1.54; color: #364138; }
+    .pdf-opt__key { flex: 0 0 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; background: #efefea; color: #4f5e53; font-size: 11px; font-weight: 750; }
+    .pdf-opt__text { flex: 1; }
+    .pdf-opt__tag { flex-shrink: 0; font-size: 10.5px; font-weight: 750; white-space: nowrap; }
     .pdf-opt.is-wrong-pick { background: #fdf1ef; border-color: #e4b8b1; color: #78241f; }
     .pdf-opt.is-wrong-pick .pdf-opt__key { background: #b43e37; color: #ffffff; }
     .pdf-opt.is-wrong-pick .pdf-opt__tag { color: #b43e37; }
@@ -1669,10 +1647,6 @@
     .pdf-mine { color: #b43e37; }
     .pdf-right { color: #2e6946; }
     .pdf-exp { margin: 6px 0 0; color: #435046; white-space: pre-line; line-height: 1.65; }
-    .pdf-foot { position: absolute; left: 52px; right: 52px; bottom: 22px; display: table; width: 690px; font-size: 10px; color: #879288; border-top: 1px solid #e8eae2; padding-top: 8px; }
-    .pdf-foot__left { display: table-cell; vertical-align: middle; }
-    .pdf-foot__right { display: table-cell; vertical-align: middle; text-align: right; font-variant-numeric: tabular-nums; }
-    .pdf-foot__icon { display: inline-block; vertical-align: -3px; width: 14px; height: 14px; margin-right: 6px; }
   `;
 
   function buildPdfQuestionHtml({ course, question: q, wrongEntry }, i, includeAns, includeMine) {
@@ -1719,14 +1693,12 @@
   function buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, totalCount, includeAns) {
     const docLabel = selectedCourse ? `${selectedCourse.zhTitle} · ${sourceTitle}` : sourceTitle;
     return `
-      <div class="pdf-head" id="pdf-head-tpl">
-        <div class="pdf-head__left">
-          <div class="pdf-brand">
-            <span class="pdf-brand__icon-cell"><img class="pdf-brand__icon" src="${QBANK_LOGO_DATA_URI}" alt=""></span>
-            <span class="pdf-brand__text-cell">
-              <div class="pdf-brand__name">QBank<span>.</span></div>
-              <div class="pdf-brand__tag">A lightweight question bank built for final exam review.</div>
-            </span>
+      <div class="pdf-head">
+        <div class="pdf-brand">
+          <img class="pdf-brand__icon" src="${QBANK_LOGO_DATA_URI}" alt="">
+          <div>
+            <div class="pdf-brand__name">QBank<span>.</span></div>
+            <div class="pdf-brand__tag">A lightweight question bank built for final exam review.</div>
           </div>
         </div>
         <div class="pdf-head__right">
@@ -1745,7 +1717,7 @@
     const selectedCourse = courseMetaList.find(c => c.id === wbCourseFilter.value);
     const headHtml = buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, items.length, includeAns);
     const bodyHtml = items.map((item, i) => buildPdfQuestionHtml(item, i, includeAns, includeMine)).join('');
-    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QBank ${escapeHtml(sourceTitle)} (${dateStr})</title><style>${PDF_EXPORT_STYLES} body{margin:0;background:#fff} .pdf-page{width:auto;height:auto;padding:24px 28px;overflow:visible} .pdf-q{break-inside:avoid} @media print{.pdf-page{padding:0}}</style></head><body><div class="pdf-doc"><div class="pdf-page">${headHtml}${bodyHtml}</div></div></body></html>`;
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QBank ${escapeHtml(sourceTitle)} (${dateStr})</title><style>${PDF_EXPORT_STYLES} body{margin:0;background:#fff} @media print{.pdf-page{width:auto;padding:0}}</style></head><body><div class="pdf-doc"><div class="pdf-page">${headHtml}${bodyHtml}</div></div></body></html>`;
 
     const iframe = document.createElement('iframe');
     iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -1761,15 +1733,183 @@
     }, 350);
   }
 
-  async function waitForImages(container) {
-    const imgs = Array.from(container.querySelectorAll('img'));
-    await Promise.all(imgs.map(img => {
-      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-      return new Promise(res => {
-        img.addEventListener('load', res, { once: true });
-        img.addEventListener('error', res, { once: true });
-      });
-    }));
+  // ---- Pure Canvas 2D A4 Renderer Helpers ----
+  const PDF_FONT_STACK = "'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif";
+  const NO_LINE_START_PUNCT = /^[，。；：！？、）)】》」』,.!?;:)\]}%‰]+$/;
+
+  function pdfRoundRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function drawQBankVectorLogo(ctx, x, y, size) {
+    const s = size / 40;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    pdfRoundRect(ctx, 2, 2, 36, 36, 9);
+    ctx.fillStyle = '#262b27';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(19, 19, 8.5, 0, Math.PI * 2);
+    ctx.strokeStyle = '#fffefa';
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(23.5, 23.5);
+    ctx.lineTo(30, 30);
+    ctx.strokeStyle = '#b43e37';
+    ctx.lineWidth = 3.4;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(29.5, 11.5, 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#b43e37';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Measure uniform optical baseline offset for a font (prevents descender-induced line jitter)
+  function getFontMidBaselineOffset(ctx, sampleText = 'Hg中') {
+    ctx.textBaseline = 'alphabetic';
+    const m = ctx.measureText(sampleText);
+    const asc = m.actualBoundingBoxAscent;
+    const desc = m.actualBoundingBoxDescent;
+    return (typeof asc === 'number' && asc > 0) ? (asc - (desc || 0)) / 2 : 4;
+  }
+
+  // Optically center single-label badges (A/B/C/D, pills, tags) using actual glyph ink bounds
+  function drawOpticalText(ctx, text, x, centerY, align = 'center') {
+    ctx.textAlign = align;
+    ctx.textBaseline = 'alphabetic';
+    const m = ctx.measureText(text);
+    const asc = m.actualBoundingBoxAscent;
+    const desc = m.actualBoundingBoxDescent;
+    const baselineY = (typeof asc === 'number' && asc > 0)
+      ? centerY + (asc - (desc || 0)) / 2
+      : centerY + 4;
+    ctx.fillText(text, x, baselineY);
+  }
+
+  function tokenizeMixedLine(line) {
+    const tokens = [];
+    const re = /[A-Za-z0-9_.'’\-+/$%]+|\s+|./gu;
+    let m;
+    while ((m = re.exec(line)) !== null) {
+      tokens.push(m[0]);
+    }
+    return tokens;
+  }
+
+  function wrapMixedText(ctx, text, maxWidth) {
+    if (!text) return [];
+    const paras = String(text).replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    for (let p = 0; p < paras.length; p++) {
+      const raw = paras[p];
+      if (!raw.trim()) {
+        if (out.length && out[out.length - 1] !== '') out.push('');
+        continue;
+      }
+      const tokens = tokenizeMixedLine(raw);
+      let line = '';
+      for (let t = 0; t < tokens.length; t++) {
+        let tok = tokens[t];
+        if (!line && /^\s+$/.test(tok)) continue;
+        const candidate = line + tok;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          line = candidate;
+        } else if (!line) {
+          // Single token wider than maxWidth: split by character
+          let chunk = '';
+          for (const ch of tok) {
+            if (chunk && ctx.measureText(chunk + ch).width > maxWidth) {
+              out.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
+          }
+          line = chunk;
+        } else {
+          if (NO_LINE_START_PUNCT.test(tok) && ctx.measureText(candidate).width <= maxWidth + 14) {
+            line = candidate;
+          } else {
+            out.push(line.replace(/\s+$/, ''));
+            line = /^\s+$/.test(tok) ? '' : tok;
+          }
+        }
+      }
+      if (line.trim() || line) out.push(line.replace(/\s+$/, ''));
+    }
+    return out;
+  }
+
+  function loadPdfImage(src) {
+    return new Promise(resolve => {
+      if (!src) { resolve(null); return; }
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function getOptionMetaForPdf(q, opt, wrongSet, rightSet, includeAns, includeMine) {
+    const isPicked = wrongSet.has(opt.key);
+    const isRight = rightSet.has(opt.key);
+    let state = 'idle';
+    let tag = '';
+    if (includeAns && includeMine) {
+      if (isPicked && !isRight) {
+        state = 'wrong';
+        tag = '错选 ✗';
+      } else if (isRight && isPicked) {
+        state = 'right';
+        tag = '已选 ✓';
+      } else if (isRight) {
+        state = 'right';
+        tag = q.type === 'multi' && wrongSet.size > 0 ? '漏选 ✓' : '正确答案 ✓';
+      }
+    } else if (includeMine && isPicked) {
+      state = 'wrong';
+      tag = '错选 ✗';
+    } else if (includeAns && isRight) {
+      state = 'right';
+      tag = '正确答案 ✓';
+    }
+    return { state, tag };
+  }
+
+  function measureWrappedHeight(lines, lineH, emptyH = 7) {
+    return lines.reduce((sum, l) => sum + (l === '' ? emptyH : lineH), 0);
+  }
+
+  function drawWrappedText(ctx, lines, x, y, lineH, color, emptyH = 7) {
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    const midOff = getFontMidBaselineOffset(ctx);
+    let curY = y;
+    for (const l of lines) {
+      if (l === '') {
+        curY += emptyH;
+      } else {
+        ctx.fillText(l, x, curY + lineH / 2 + midOff);
+        curY += lineH;
+      }
+    }
+    return curY;
   }
 
   async function exportItemsToPdf(items, btnEl) {
@@ -1785,111 +1925,494 @@
     btnEl.disabled = true;
     btnEl.textContent = '准备生成 PDF…';
 
-    let host = null;
     try {
       await ensurePdfLibs();
-
-      const headHtml = buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, items.length, includeAns);
-      host = document.createElement('div');
-      host.style.cssText = 'position:fixed;left:-100000px;top:0;width:794px;background:#fff;z-index:-1;pointer-events:none;';
-      host.innerHTML = `<style>${PDF_EXPORT_STYLES}</style><div class="pdf-doc" id="pdf-measure-root"><div class="pdf-page pdf-page--measure">${headHtml}<div id="pdf-items-pool">${items.map((item, i) => buildPdfQuestionHtml(item, i, includeAns, includeMine)).join('')}</div></div></div>`;
-      document.body.appendChild(host);
-
       if (document.fonts?.ready) await document.fonts.ready;
-      await waitForImages(host);
 
-      const headTpl = host.querySelector('#pdf-head-tpl');
-      const headHeight = Math.ceil(headTpl.getBoundingClientRect().height) + 14;
-      const qNodes = Array.from(host.querySelectorAll('#pdf-items-pool > .pdf-q'));
+      // Preload all unique diagram images
+      const uniqueUrls = Array.from(new Set(items.map(it => it.question.image ? assetUrl(it.question.image) : '').filter(Boolean)));
+      const loadedImgs = await Promise.all(uniqueUrls.map(loadPdfImage));
+      const imgMap = new Map();
+      uniqueUrls.forEach((u, idx) => { if (loadedImgs[idx]) imgMap.set(u, loadedImgs[idx]); });
 
-      // Measure inside the exact 690px print content width; keep comfortable space above footer
-      const MAX_CONTENT_H = 975;
-      const pages = [];
-      let curPage = [];
-      let curH = headHeight;
+      const PAGE_W = 794;
+      const PAGE_H = 1123;
+      const SCALE = 2.65; // ~255 DPI crisp print resolution
+      const PAD_X = 50;
+      const PAD_TOP = 44;
+      const CONTENT_W = PAGE_W - PAD_X * 2; // 694
+      const FOOTER_Y = PAGE_H - 42;
+      const CONTENT_BOTTOM = FOOTER_Y - 16; // 1065
+      const HEADER_H = 68;
 
-      for (const node of qNodes) {
-        const h = Math.ceil(node.getBoundingClientRect().height);
-        if (curPage.length > 0 && curH + h > MAX_CONTENT_H) {
-          pages.push(curPage);
-          curPage = [node];
-          curH = h;
-        } else {
-          curPage.push(node);
-          curH += h;
+      // Scratch measurement context
+      const measureCanvas = document.createElement('canvas');
+      measureCanvas.width = 10;
+      measureCanvas.height = 10;
+      const mctx = measureCanvas.getContext('2d');
+
+      // Pre-layout every question into crisp typed blocks
+      const laidOut = items.map((item, idx) => {
+        const { course, question: q, wrongEntry } = item;
+        const blocks = [];
+
+        // 1. Meta row
+        const metaText = `${course.zhTitle} · ${q.section} · #${q.num}`;
+        const wrongBadge = wrongEntry ? `错 ${wrongEntry.count} 次` : '';
+        blocks.push({ kind: 'meta', idxStr: String(idx + 1).padStart(2, '0'), metaText, wrongBadge, h: 24 });
+
+        // 2. Context box
+        const ctxText = (q.context || '').trim();
+        if (ctxText) {
+          mctx.font = `400 11.6px ${PDF_FONT_STACK}`;
+          const lines = wrapMixedText(mctx, ctxText, CONTENT_W - 24);
+          const h = measureWrappedHeight(lines, 18.5) + 14;
+          blocks.push({ kind: 'ctx', lines, lineH: 18.5, h: h + 8 });
+        }
+
+        // 3. Diagram figure
+        if (q.image) {
+          const img = imgMap.get(assetUrl(q.image));
+          if (img && img.naturalWidth > 0) {
+            const maxW = 430;
+            const maxH = 225;
+            const ratio = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight, 1);
+            const dw = Math.round(img.naturalWidth * ratio);
+            const dh = Math.round(img.naturalHeight * ratio);
+            blocks.push({ kind: 'fig', img, dw, dh, h: dh + 14 });
+          }
+        }
+
+        // 4. Stem
+        mctx.font = `600 13.6px ${PDF_FONT_STACK}`;
+        const stemLines = wrapMixedText(mctx, (q.stem || '').trim(), CONTENT_W);
+        const stemH = measureWrappedHeight(stemLines, 22);
+        blocks.push({ kind: 'stem', lines: stemLines, lineH: 22, h: stemH + 9 });
+
+        // 5. Options
+        if (q.options && q.options.length) {
+          const wrongSet = new Set(includeMine && wrongEntry?.lastChoice ? wrongEntry.lastChoice : []);
+          const rightSet = new Set(includeAns && q.answer ? q.answer : []);
+          q.options.forEach((opt, optIdx) => {
+            const { state, tag } = getOptionMetaForPdf(q, opt, wrongSet, rightSet, includeAns, includeMine);
+            let tagW = 0;
+            if (tag) {
+              mctx.font = `700 10.6px ${PDF_FONT_STACK}`;
+              tagW = Math.ceil(mctx.measureText(tag).width) + 14;
+            }
+            const textW = CONTENT_W - 20 - 30 - tagW;
+            mctx.font = `400 12.6px ${PDF_FONT_STACK}`;
+            const optLines = wrapMixedText(mctx, (opt.text || '').trim(), textW);
+            const textH = Math.max(20, measureWrappedHeight(optLines, 19.5));
+            const boxH = textH + 12;
+            const gapAfter = optIdx === q.options.length - 1 ? 6 : 5;
+            blocks.push({ kind: 'opt', key: opt.key, state, tag, lines: optLines, lineH: 19.5, boxH, h: boxH + gapAfter });
+          });
+        }
+
+        // 6. Answer & explanation box
+        const hasWrongChoice = Boolean(wrongEntry?.lastChoice?.length);
+        const expText = (q.explanation || '').trim();
+        const ansStr = q.type === 'study' ? ((q.answerText || '').trim()) : formatChoiceText(q, q.answer);
+        const showMineLine = includeMine && hasWrongChoice;
+        const showAnsLine = includeAns && (q.type !== 'study' || ansStr);
+        const showExp = includeAns && Boolean(expText);
+
+        if (showMineLine || showAnsLine || showExp) {
+          const innerW = CONTENT_W - 26;
+          const ansSegments = [];
+          if (q.type === 'study') {
+            if (showMineLine) {
+              mctx.font = `600 12px ${PDF_FONT_STACK}`;
+              ansSegments.push({ label: 'mine', lines: wrapMixedText(mctx, `我的状态：${formatChoiceText(q, wrongEntry.lastChoice)}`, innerW), lineH: 19 });
+            }
+            if (showAnsLine) {
+              mctx.font = `500 12px ${PDF_FONT_STACK}`;
+              ansSegments.push({ label: 'right', lines: wrapMixedText(mctx, `参考答案：${ansStr || '见解析'}`, innerW), lineH: 19.5 });
+            }
+          } else {
+            const parts = [];
+            if (showMineLine) parts.push({ kind: 'mine', prefix: '我的错选：', val: formatChoiceText(q, wrongEntry.lastChoice) });
+            if (showAnsLine) parts.push({ kind: 'right', prefix: '正确答案：', val: ansStr || '见解析' });
+            if (parts.length) {
+              ansSegments.push({ label: 'inline-summary', parts, lineH: 20 });
+            }
+          }
+          if (showExp) {
+            mctx.font = `400 11.8px ${PDF_FONT_STACK}`;
+            ansSegments.push({ label: 'exp', lines: wrapMixedText(mctx, expText, innerW), lineH: 19.2 });
+          }
+
+          let innerH = 0;
+          ansSegments.forEach((seg, sIdx) => {
+            if (sIdx > 0) innerH += 6;
+            if (seg.label === 'inline-summary') innerH += seg.lineH;
+            else innerH += measureWrappedHeight(seg.lines, seg.lineH);
+          });
+          const boxH = innerH + 18;
+          blocks.push({
+            kind: 'ans',
+            isWrongAccent: showMineLine,
+            segments: ansSegments,
+            boxH,
+            h: boxH + 6
+          });
+        }
+
+        const totalH = blocks.reduce((s, b) => s + b.h, 0) + 16; // 16px separator padding
+        return { blocks, totalH };
+      });
+
+      // Helper to create & draw page header/footer
+      const pageCanvases = [];
+      let ctx = null;
+      let curY = 0;
+
+      function startNewPage() {
+        const c = document.createElement('canvas');
+        c.width = Math.round(PAGE_W * SCALE);
+        c.height = Math.round(PAGE_H * SCALE);
+        const context = c.getContext('2d');
+        context.scale(SCALE, SCALE);
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, PAGE_W, PAGE_H);
+        pageCanvases.push(c);
+        ctx = context;
+        curY = PAD_TOP;
+
+        if (pageCanvases.length === 1) {
+          // Brand Header on Page 1: align QBank vector logo vertically centered with combined title + tagline stack
+          const textX = PAD_X + 46;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+
+          ctx.font = `700 22px ${PDF_FONT_STACK}`;
+          const titleMetrics = ctx.measureText('QBank');
+          const titleAsc = titleMetrics.actualBoundingBoxAscent || 16;
+          const titleBaseY = curY + titleAsc + 2;
+          const titleTop = titleBaseY - titleAsc;
+
+          ctx.fillStyle = '#262b27';
+          ctx.fillText('QBank', textX, titleBaseY);
+          ctx.fillStyle = '#b43e37';
+          ctx.fillText('.', textX + titleMetrics.width, titleBaseY);
+
+          const tagText = 'A lightweight question bank built for final exam review.';
+          ctx.font = `400 10px ${PDF_FONT_STACK}`;
+          const tagMetrics = ctx.measureText(tagText);
+          const tagAsc = tagMetrics.actualBoundingBoxAscent || 7.5;
+          const tagDesc = tagMetrics.actualBoundingBoxDescent || 2;
+          const tagBaseY = titleBaseY + 6 + tagAsc;
+          const tagBottom = tagBaseY + tagDesc;
+
+          ctx.fillStyle = '#7a857b';
+          ctx.fillText(tagText, textX, tagBaseY);
+
+          // True visual midpoint of the combined title + tagline block
+          const blockCenterY = (titleTop + tagBottom) / 2;
+          const logoSize = 36;
+          drawQBankVectorLogo(ctx, PAD_X, blockCenterY - logoSize / 2, logoSize);
+
+          // Align right-side document title & date stack around the exact same visual midpoint
+          const docLabel = selectedCourse ? `${selectedCourse.zhTitle} · ${sourceTitle}` : sourceTitle;
+          const subLabel = `${dateStr} · 共 ${items.length} 题${includeAns ? '' : ' · 空白卷'}`;
+          ctx.textAlign = 'right';
+          ctx.font = `700 13px ${PDF_FONT_STACK}`;
+          const rtAsc = ctx.measureText('Hg中').actualBoundingBoxAscent || 10;
+          ctx.font = `400 10.5px ${PDF_FONT_STACK}`;
+          const rsMetrics = ctx.measureText('Hg中');
+          const rsAsc = rsMetrics.actualBoundingBoxAscent || 8;
+          const rsDesc = rsMetrics.actualBoundingBoxDescent || 2;
+          const rightStackH = rtAsc + 6 + rsAsc + rsDesc;
+          const rightTop = blockCenterY - rightStackH / 2;
+
+          ctx.font = `700 13px ${PDF_FONT_STACK}`;
+          ctx.fillStyle = '#262b27';
+          ctx.fillText(docLabel, PAGE_W - PAD_X, rightTop + rtAsc);
+
+          ctx.font = `400 10.5px ${PDF_FONT_STACK}`;
+          ctx.fillStyle = '#727f74';
+          ctx.fillText(subLabel, PAGE_W - PAD_X, rightTop + rtAsc + 6 + rsAsc);
+          ctx.textAlign = 'left';
+
+          const ruleY = Math.max(blockCenterY + logoSize / 2, tagBottom) + 14;
+          ctx.strokeStyle = '#262b27';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(PAD_X, ruleY);
+          ctx.lineTo(PAGE_W - PAD_X, ruleY);
+          ctx.stroke();
+
+          curY = ruleY + 14;
         }
       }
-      if (curPage.length) pages.push(curPage);
 
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-      const totalPages = pages.length;
-      const stage = host.querySelector('#pdf-measure-root');
-      let pdfPageIndex = 0;
+      function drawBlock(b) {
+        if (b.kind === 'meta') {
+          const midY = curY + 10;
+          ctx.font = `700 12px ${PDF_FONT_STACK}`;
+          ctx.fillStyle = '#262b27';
+          drawOpticalText(ctx, b.idxStr, PAD_X, midY, 'left');
+          const numW = ctx.measureText(b.idxStr).width;
 
-      for (let p = 0; p < totalPages; p++) {
-        btnEl.textContent = `生成 PDF (${p + 1}/${totalPages})…`;
-        const pageDiv = document.createElement('div');
-        pageDiv.className = 'pdf-page';
-        if (p === 0) pageDiv.appendChild(headTpl.cloneNode(true));
+          ctx.font = `400 11px ${PDF_FONT_STACK}`;
+          ctx.fillStyle = '#6e7b70';
+          drawOpticalText(ctx, b.metaText, PAD_X + numW + 8, midY, 'left');
+          const metaW = ctx.measureText(b.metaText).width;
 
-        pages[p].forEach((n, idx) => {
-          n.classList.toggle('is-last-on-page', idx === pages[p].length - 1);
-          pageDiv.appendChild(n);
-        });
-
-        const foot = document.createElement('div');
-        foot.className = 'pdf-foot';
-        foot.innerHTML = `<span class="pdf-foot__left"><img class="pdf-foot__icon" src="${QBANK_LOGO_DATA_URI}" alt="">QBank · ${escapeHtml(sourceTitle)}${selectedCourse ? ' · ' + escapeHtml(selectedCourse.zhTitle) : ''}</span><span class="pdf-foot__right">第 ${p + 1} / ${totalPages} 页</span>`;
-        pageDiv.appendChild(foot);
-
-        stage.innerHTML = '';
-        stage.appendChild(pageDiv);
-
-        // If a single extraordinarily tall study question exceeds 1 A4 page, allow overflow slicing cleanly
-        if (pageDiv.scrollHeight > 1125) {
-          pageDiv.classList.add('pdf-page--overflow');
+          if (b.wrongBadge) {
+            ctx.font = `700 9.8px ${PDF_FONT_STACK}`;
+            const bw = Math.ceil(ctx.measureText(b.wrongBadge).width) + 14;
+            const bx = PAD_X + numW + 8 + metaW + 8;
+            if (bx + bw <= PAGE_W - PAD_X) {
+              pdfRoundRect(ctx, bx, midY - 8.5, bw, 17, 8.5);
+              ctx.fillStyle = '#fcf0ee';
+              ctx.fill();
+              ctx.strokeStyle = '#ecc6bf';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = '#b43e37';
+              drawOpticalText(ctx, b.wrongBadge, bx + bw / 2, midY, 'center');
+            }
+          }
+          curY += b.h;
+          return;
         }
 
-        const canvas = await window.html2canvas(pageDiv, {
-          scale: 3,
-          useCORS: true,
-          backgroundColor: '#ffffff',
-          width: 794,
-          windowWidth: 794,
-          logging: false
-        });
+        if (b.kind === 'ctx') {
+          const boxH = b.h - 8;
+          ctx.fillStyle = '#f6f6f0';
+          ctx.fillRect(PAD_X, curY, CONTENT_W, boxH);
+          ctx.fillStyle = '#94a296';
+          ctx.fillRect(PAD_X, curY, 2.5, boxH);
+          ctx.font = `400 11.6px ${PDF_FONT_STACK}`;
+          drawWrappedText(ctx, b.lines, PAD_X + 12, curY + 7, b.lineH, '#445047');
+          curY += b.h;
+          return;
+        }
 
-        // Lossless PNG at 3x (288 DPI) eliminates JPEG text fuzz and color ringing
-        const imgData = canvas.toDataURL('image/png');
-        const pageW = 210;
-        const pageH = 297;
-        const imgH = (canvas.height * pageW) / canvas.width;
+        if (b.kind === 'fig') {
+          const fx = PAD_X + (CONTENT_W - b.dw) / 2;
+          ctx.drawImage(b.img, fx, curY + 2, b.dw, b.dh);
+          ctx.strokeStyle = '#e2e4dc';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(fx, curY + 2, b.dw, b.dh);
+          curY += b.h;
+          return;
+        }
 
-        if (imgH <= pageH + 1) {
-          if (pdfPageIndex > 0) pdf.addPage();
-          pdf.addImage(imgData, 'PNG', 0, 0, pageW, Math.min(imgH, pageH), undefined, 'FAST');
-          pdfPageIndex++;
-        } else {
-          let remaining = imgH;
-          let offsetY = 0;
-          while (remaining > 1) {
-            if (pdfPageIndex > 0) pdf.addPage();
-            pdf.addImage(imgData, 'PNG', 0, -offsetY, pageW, imgH, undefined, 'FAST');
-            offsetY += pageH;
-            remaining -= pageH;
-            pdfPageIndex++;
+        if (b.kind === 'stem') {
+          ctx.font = `600 13.6px ${PDF_FONT_STACK}`;
+          drawWrappedText(ctx, b.lines, PAD_X, curY, b.lineH, '#1f2420');
+          curY += b.h;
+          return;
+        }
+
+        if (b.kind === 'opt') {
+          const bg = b.state === 'wrong' ? '#fdf1ef' : (b.state === 'right' ? '#eef6f0' : '#fcfcfa');
+          const border = b.state === 'wrong' ? '#e4b8b1' : (b.state === 'right' ? '#b9d3c1' : '#e4e6de');
+          const keyBg = b.state === 'wrong' ? '#b43e37' : (b.state === 'right' ? '#2e6946' : '#efefea');
+          const keyColor = b.state === 'idle' ? '#4f5e53' : '#ffffff';
+          const textColor = b.state === 'wrong' ? '#78241f' : (b.state === 'right' ? '#1b3a26' : '#364138');
+          const tagColor = b.state === 'wrong' ? '#b43e37' : '#2e6946';
+
+          pdfRoundRect(ctx, PAD_X, curY, CONTENT_W, b.boxH, 5);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Exact vertical alignment of A/B/C/D badge with line 1 optical center
+          const firstLineMidY = curY + 6 + b.lineH / 2;
+          const badgeSize = 20;
+          const bx = PAD_X + 10;
+          const by = firstLineMidY - badgeSize / 2;
+          pdfRoundRect(ctx, bx, by, badgeSize, badgeSize, 4);
+          ctx.fillStyle = keyBg;
+          ctx.fill();
+
+          ctx.font = `700 11px ${PDF_FONT_STACK}`;
+          ctx.fillStyle = keyColor;
+          drawOpticalText(ctx, b.key, bx + badgeSize / 2, firstLineMidY, 'center');
+
+          ctx.font = `400 12.6px ${PDF_FONT_STACK}`;
+          drawWrappedText(ctx, b.lines, bx + badgeSize + 10, curY + 6, b.lineH, textColor);
+
+          if (b.tag) {
+            ctx.font = `700 10.6px ${PDF_FONT_STACK}`;
+            ctx.fillStyle = tagColor;
+            drawOpticalText(ctx, b.tag, PAD_X + CONTENT_W - 10, firstLineMidY, 'right');
+          }
+
+          curY += b.h;
+          return;
+        }
+
+        if (b.kind === 'ans') {
+          const accent = b.isWrongAccent ? '#b43e37' : '#2e6946';
+          // Support graceful page splitting if an answer box exceeds remaining page height
+          if (curY + b.boxH <= CONTENT_BOTTOM) {
+            pdfRoundRect(ctx, PAD_X, curY, CONTENT_W, b.boxH, 5);
+            ctx.fillStyle = '#f8f7f3';
+            ctx.fill();
+            ctx.fillStyle = accent;
+            ctx.fillRect(PAD_X, curY, 3, b.boxH);
+
+            let sy = curY + 9;
+            b.segments.forEach((seg, sIdx) => {
+              if (sIdx > 0) sy += 6;
+              if (seg.label === 'inline-summary') {
+                let ix = PAD_X + 14;
+                const midY = sy + seg.lineH / 2;
+                seg.parts.forEach(part => {
+                  const col = part.kind === 'mine' ? '#b43e37' : '#2e6946';
+                  ctx.fillStyle = col;
+                  ctx.font = `400 12px ${PDF_FONT_STACK}`;
+                  drawOpticalText(ctx, part.prefix, ix, midY, 'left');
+                  ix += ctx.measureText(part.prefix).width;
+                  ctx.font = `700 12px ${PDF_FONT_STACK}`;
+                  drawOpticalText(ctx, part.val, ix, midY, 'left');
+                  ix += ctx.measureText(part.val).width + 18;
+                });
+                sy += seg.lineH;
+              } else {
+                const col = seg.label === 'mine' ? '#b43e37' : (seg.label === 'right' ? '#235337' : '#435046');
+                ctx.font = seg.label === 'exp' ? `400 11.8px ${PDF_FONT_STACK}` : `500 12px ${PDF_FONT_STACK}`;
+                sy = drawWrappedText(ctx, seg.lines, PAD_X + 14, sy, seg.lineH, col);
+              }
+            });
+            curY += b.h;
+          } else {
+            // Line-by-line paginated answer box for extra-long essay answers
+            const flatLines = [];
+            b.segments.forEach((seg, sIdx) => {
+              if (sIdx > 0) flatLines.push({ empty: true, h: 6 });
+              if (seg.label === 'inline-summary') {
+                flatLines.push({ seg, h: seg.lineH });
+              } else {
+                const col = seg.label === 'mine' ? '#b43e37' : (seg.label === 'right' ? '#235337' : '#435046');
+                const font = seg.label === 'exp' ? `400 11.8px ${PDF_FONT_STACK}` : `500 12px ${PDF_FONT_STACK}`;
+                seg.lines.forEach(l => flatLines.push({ text: l, col, font, h: l === '' ? 7 : seg.lineH }));
+              }
+            });
+            let idxL = 0;
+            while (idxL < flatLines.length) {
+              if (curY + 36 > CONTENT_BOTTOM) startNewPage();
+              const sliceStart = idxL;
+              let sliceH = 16;
+              while (idxL < flatLines.length && curY + sliceH + flatLines[idxL].h <= CONTENT_BOTTOM) {
+                sliceH += flatLines[idxL].h;
+                idxL++;
+              }
+              if (idxL === sliceStart) { sliceH += flatLines[idxL].h; idxL++; }
+              pdfRoundRect(ctx, PAD_X, curY, CONTENT_W, sliceH, 5);
+              ctx.fillStyle = '#f8f7f3';
+              ctx.fill();
+              ctx.fillStyle = accent;
+              ctx.fillRect(PAD_X, curY, 3, sliceH);
+              let sy = curY + 8;
+              for (let k = sliceStart; k < idxL; k++) {
+                const fl = flatLines[k];
+                if (fl.empty || fl.text === '') {
+                  sy += fl.h;
+                } else if (fl.seg) {
+                  let ix = PAD_X + 14;
+                  const midY = sy + fl.h / 2;
+                  fl.seg.parts.forEach(part => {
+                    ctx.fillStyle = part.kind === 'mine' ? '#b43e37' : '#2e6946';
+                    ctx.font = `400 12px ${PDF_FONT_STACK}`;
+                    drawOpticalText(ctx, part.prefix, ix, midY, 'left');
+                    ix += ctx.measureText(part.prefix).width;
+                    ctx.font = `700 12px ${PDF_FONT_STACK}`;
+                    drawOpticalText(ctx, part.val, ix, midY, 'left');
+                    ix += ctx.measureText(part.val).width + 18;
+                  });
+                  sy += fl.h;
+                } else {
+                  ctx.font = fl.font;
+                  ctx.fillStyle = fl.col;
+                  ctx.textAlign = 'left';
+                  ctx.textBaseline = 'alphabetic';
+                  ctx.fillText(fl.text, PAD_X + 14, sy + fl.h / 2 + getFontMidBaselineOffset(ctx));
+                  sy += fl.h;
+                }
+              }
+              curY += sliceH + 6;
+            }
           }
         }
       }
 
+      // Render all questions cleanly across A4 pages
+      startNewPage();
+      let isFirstOnPage = true;
+
+      for (let i = 0; i < laidOut.length; i++) {
+        const qItem = laidOut[i];
+        const fitsWhole = curY + qItem.totalH <= CONTENT_BOTTOM;
+
+        if (!isFirstOnPage && !fitsWhole) {
+          startNewPage();
+          isFirstOnPage = true;
+        } else if (!isFirstOnPage) {
+          // Subtle divider line between questions on the same page
+          ctx.strokeStyle = '#e4e6de';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(PAD_X, curY + 4);
+          ctx.lineTo(PAGE_W - PAD_X, curY + 4);
+          ctx.stroke();
+          curY += 16;
+        }
+
+        for (const b of qItem.blocks) {
+          if (b.kind !== 'ans' && curY + b.h > CONTENT_BOTTOM && curY > PAD_TOP + 20) {
+            startNewPage();
+          }
+          drawBlock(b);
+        }
+        isFirstOnPage = false;
+      }
+
+      // Stamp consistent vector QBank footer + page numbers onto every page
+      const totalPages = pageCanvases.length;
+      const footLabel = `QBank · ${sourceTitle}${selectedCourse ? ' · ' + selectedCourse.zhTitle : ''}`;
+      pageCanvases.forEach((canvas, idx) => {
+        const fctx = canvas.getContext('2d');
+        fctx.strokeStyle = '#e8eae2';
+        fctx.lineWidth = 1;
+        fctx.beginPath();
+        fctx.moveTo(PAD_X, FOOTER_Y - 12);
+        fctx.lineTo(PAGE_W - PAD_X, FOOTER_Y - 12);
+        fctx.stroke();
+
+        drawQBankVectorLogo(fctx, PAD_X, FOOTER_Y - 4, 14);
+        fctx.font = `400 10px ${PDF_FONT_STACK}`;
+        fctx.fillStyle = '#879288';
+        fctx.textBaseline = 'alphabetic';
+        const fMidY = FOOTER_Y + 3 + getFontMidBaselineOffset(fctx);
+        fctx.textAlign = 'left';
+        fctx.fillText(footLabel, PAD_X + 20, fMidY);
+        fctx.textAlign = 'right';
+        fctx.fillText(`第 ${idx + 1} / ${totalPages} 页`, PAGE_W - PAD_X, fMidY);
+        fctx.textAlign = 'left';
+      });
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+      for (let p = 0; p < totalPages; p++) {
+        btnEl.textContent = `打包 PDF (${p + 1}/${totalPages})…`;
+        if (p > 0) pdf.addPage();
+        pdf.addImage(pageCanvases[p].toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+      }
+
       pdf.save(filename);
-      showToast(`已导出 PDF（共 ${items.length} 题）`);
+      showToast(`已导出 PDF（共 ${items.length} 题 · ${totalPages} 页）`);
     } catch (err) {
       printHtmlFallback(items);
       showToast('已调用浏览器打印存 PDF');
     } finally {
-      host?.remove();
       btnEl.disabled = false;
       btnEl.textContent = origText;
     }
