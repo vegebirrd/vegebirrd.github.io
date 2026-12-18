@@ -37,10 +37,40 @@
       "total": 196,
       "sectionsCount": 14,
       "typeCounts": {
-        "study": 63,
+        "study": 62,
         "single": 64,
-        "multi": 32,
+        "multi": 33,
         "tf": 37
+      }
+    },
+    {
+      "id": "intl-relations-history",
+      "file": "/assets/data/quiz/intl-relations-history.json",
+      "title": "History of International Relations",
+      "zhTitle": "国际关系史（上）",
+      "lang": "zh",
+      "description": "整理 2017–2025 往年真题与回忆汇总，含真题单选、高频客观考点、名词解释、简答与论述题。",
+      "total": 182,
+      "sectionsCount": 6,
+      "typeCounts": {
+        "single": 20,
+        "study": 162
+      }
+    },
+    {
+      "id": "political-science",
+      "file": "/assets/data/quiz/political-science.json",
+      "title": "Principles of Political Science",
+      "zhTitle": "政治学原理",
+      "lang": "zh",
+      "multiLabel": "不定项",
+      "description": "北京大学 2018–2025 秋期末真题，含不定项选择、单选与简答问答题及官方解析与阅卷反馈。",
+      "total": 111,
+      "sectionsCount": 8,
+      "typeCounts": {
+        "multi": 40,
+        "single": 5,
+        "study": 66
       }
     }
   ]

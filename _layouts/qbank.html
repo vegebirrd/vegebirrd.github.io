@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
   <title>{{ page.title | default: 'QBank' | escape }}</title>
-  <meta name="description" content="{{ page.description | default: 'Course question banks' | strip_html | escape }}">
-  <link rel="icon" href="{{ '/assets/images/birdblog-icon.png' | relative_url }}" type="image/png">
+  <meta name="description" content="{{ page.description | default: 'A lightweight question bank built for final exam review.' | strip_html | escape }}">
+  <link rel="icon" href="{{ '/assets/images/qbank-icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -20,9 +20,20 @@
     <section id="quiz-home-view" class="quiz-home" aria-labelledby="quiz-page-title">
       <header class="page-intro quiz-page__intro">
         <div class="quiz-intro-row">
-          <div>
-            <span class="section-eyebrow">QUESTION BANK</span>
-            <h1 id="quiz-page-title">QBank<span class="title-dot">.</span></h1>
+          <div class="quiz-brand-block">
+            <div class="quiz-brand-lockup">
+              <svg class="quiz-brand-logo" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="9" fill="#262b27"/>
+                <circle cx="19" cy="19" r="8.5" stroke="#fffefa" stroke-width="3.2"/>
+                <path d="M23.5 23.5L30 30" stroke="#b43e37" stroke-width="3.4" stroke-linecap="round"/>
+                <circle cx="29.5" cy="11.5" r="2.2" fill="#b43e37"/>
+              </svg>
+              <div>
+                <span class="section-eyebrow">QUESTION BANK</span>
+                <h1 id="quiz-page-title">QBank<span class="title-dot">.</span></h1>
+              </div>
+            </div>
+            <p class="quiz-brand-tagline">A lightweight question bank built for final exam review.</p>
           </div>
           <div class="quiz-intro-actions">
             <button type="button" class="quiz-btn quiz-btn--primary" data-open-wrongbook="all">
@@ -30,6 +41,7 @@
               <span class="quiz-badge" data-global-wrong-count>0</span>
             </button>
             <button type="button" class="quiz-btn quiz-btn--ghost" data-open-backup>备份进度</button>
+            <button type="button" class="quiz-btn quiz-btn--ghost" data-open-reset="all">重置进度</button>
           </div>
         </div>
       </header>
@@ -49,7 +61,15 @@
       <header class="quiz-studio-header">
         <div class="quiz-studio-header__left">
           <div class="quiz-studio-nav-row">
-            <button type="button" class="quiz-back-btn" id="quiz-back-home">← 全部课程</button>
+            <button type="button" class="quiz-back-btn quiz-studio-brand" id="quiz-back-home">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="9" fill="#262b27"/>
+                <circle cx="19" cy="19" r="8.5" stroke="#fffefa" stroke-width="3.2"/>
+                <path d="M23.5 23.5L30 30" stroke="#b43e37" stroke-width="3.4" stroke-linecap="round"/>
+                <circle cx="29.5" cy="11.5" r="2.2" fill="#b43e37"/>
+              </svg>
+              <span>QBank</span>
+            </button>
             <span class="quiz-nav-sep" aria-hidden="true">/</span>
             <label class="quiz-course-switcher">
               <span class="sr-only">切换课程</span>
@@ -83,6 +103,9 @@
             </button>
             <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-toggle-sheet" title="快捷键 G">
               <span>题号总览</span>
+            </button>
+            <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-studio-reset">
+              <span>重置进度</span>
             </button>
             <button type="button" class="quiz-btn quiz-btn--primary quiz-btn--sm" id="btn-course-wrongbook">
               <span>错题本</span>
@@ -195,8 +218,7 @@
     </div>
     <div class="quiz-sheet-scroll" id="quiz-sheet-grid"></div>
     <div class="quiz-sheet-footer">
-      <button type="button" class="quiz-text-link" id="btn-reset-section" hidden>重置本章记录</button>
-      <button type="button" class="quiz-text-danger" id="btn-reset-course">清空本课记录</button>
+      <button type="button" class="quiz-text-danger" id="btn-sheet-reset">重置进度…</button>
     </div>
   </aside>
 </div>
@@ -259,6 +281,29 @@
       <span>导入 JSON</span>
       <input type="file" id="input-backup-import" accept="application/json" hidden>
     </label>
+  </div>
+</dialog>
+
+<!-- Reset Progress Modal -->
+<dialog id="reset-dialog" class="quiz-dialog quiz-dialog--compact" aria-labelledby="reset-title">
+  <div class="quiz-dialog__head">
+    <h2 id="reset-title">重置进度</h2>
+    <button type="button" class="wechat-dialog__close" data-close-dialog="reset-dialog" aria-label="关闭">×</button>
+  </div>
+  <div class="quiz-reset-body">
+    <label class="quiz-select-wrap quiz-select-wrap--full">
+      <span class="micro-label">重置范围</span>
+      <select id="reset-scope"></select>
+    </label>
+    <label class="quiz-check">
+      <input type="checkbox" id="reset-include-wrong">
+      <span>同时清空错题本与收藏夹</span>
+    </label>
+    <p class="quiz-reset-note">默认仅重置做题状态与停驻题号，保留已记录的错题与收藏。</p>
+  </div>
+  <div class="quiz-backup-actions quiz-reset-actions">
+    <button type="button" class="quiz-btn quiz-btn--ghost" data-close-dialog="reset-dialog">取消</button>
+    <button type="button" class="quiz-btn quiz-btn--primary" id="btn-confirm-reset">确认重置</button>
   </div>
 </dialog>
 

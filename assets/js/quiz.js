@@ -153,7 +153,6 @@
   const sheetOverlay = document.getElementById('quiz-sheet-overlay');
   const sheetBackdrop = document.getElementById('quiz-sheet-backdrop');
   const sheetGrid = document.getElementById('quiz-sheet-grid');
-  const btnResetSection = document.getElementById('btn-reset-section');
 
   const studioTitle = document.getElementById('studio-title');
   const studioSub = document.getElementById('studio-sub');
@@ -192,6 +191,9 @@
   const btnClearWrong = document.getElementById('btn-clear-wrong');
 
   const backupDialog = document.getElementById('backup-dialog');
+  const resetDialog = document.getElementById('reset-dialog');
+  const resetScopeSelect = document.getElementById('reset-scope');
+  const resetIncludeWrong = document.getElementById('reset-include-wrong');
   const diagramDialog = document.getElementById('diagram-dialog');
   const diagramImg = document.getElementById('diagram-img');
   const diagramTitle = document.getElementById('diagram-title');
@@ -205,11 +207,19 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
   }
 
-  function typeLabel(type, lang) {
+  function typeLabel(type, lang, courseMeta) {
     if (lang === 'en') {
       return { single: 'Multiple Choice', multi: 'Multi-Select', tf: 'True / False', study: 'Study Card' }[type] || 'Question';
     }
+    if (type === 'multi' && courseMeta?.multiLabel) return courseMeta.multiLabel;
     return { single: '单选题', multi: '多选题', tf: '判断题', study: '自测大题' }[type] || '题目';
+  }
+
+  function questionTypeLabel(q, lang, courseMeta) {
+    if (q.type === 'multi' && q.multiKind === 'indeterminate' && lang !== 'en') {
+      return '不定项选择';
+    }
+    return typeLabel(q.type, lang, courseMeta);
   }
 
   const TYPE_SORT_RANK = { single: 0, multi: 1, tf: 2, study: 3 };
@@ -261,6 +271,16 @@
       } else if (includeAns && isRight) {
         mod = ' is-right-ans';
         tag = '正确答案 ✓';
+      }
+
+      if (prefixClass === 'pdf') {
+        return `
+          <li class="pdf-opt${mod}">
+            <span class="pdf-opt__key-cell"><span class="pdf-opt__key">${escapeHtml(opt.key)}</span></span>
+            <span class="pdf-opt__text">${escapeHtml(opt.text.trim())}</span>
+            ${tag ? `<span class="pdf-opt__tag">${tag}</span>` : ''}
+          </li>
+        `;
       }
 
       return `
@@ -346,7 +366,7 @@
       const st = computeCourseStats(c.id, c.total);
       const tintIdx = (idx % 4) + 1;
       const typeBadges = Object.entries(c.typeCounts || {}).map(([t, n]) => {
-        const label = c.lang === 'en' ? `单选 ${n}` : `${typeLabel(t, 'zh')} ${n}`;
+        const label = c.lang === 'en' ? `单选 ${n}` : `${typeLabel(t, 'zh', c)} ${n}`;
         return `<span class="quiz-tag">${escapeHtml(label)}</span>`;
       }).join('');
       const wrongTag = st.wrong > 0 ? `<span class="quiz-tag quiz-tag--red">错题 ${st.wrong}</span>` : '';
@@ -482,7 +502,7 @@
         filterType.innerHTML = '<option value="all">全部题型</option>' +
           typesPresent.map(t => {
             const cnt = course.questions.filter(q => q.type === t).length;
-            return `<option value="${t}">${typeLabel(t, course.lang)} (${cnt})</option>`;
+            return `<option value="${t}">${typeLabel(t, course.lang, course)} (${cnt})</option>`;
           }).join('');
         filterType.value = 'all';
       } else {
@@ -1033,12 +1053,15 @@
 
       let submitRowHtml = '';
       if (q.type === 'multi' && !showSolution) {
+        const multiHint = q.multiKind === 'indeterminate'
+          ? '不定项（单选或多选） · 按 <kbd>Enter</kbd> 提交'
+          : '多选 · 按 <kbd>Enter</kbd> 提交';
         submitRowHtml = `
           <div class="quiz-submit-row">
             <button type="button" class="quiz-btn quiz-btn--dark" id="btn-submit-multi" ${session.pendingMulti.size === 0 ? 'disabled' : ''}>
               提交答案 (${session.pendingMulti.size} 项已选)
             </button>
-            <span class="quiz-submit-hint">多选 · 按 <kbd>Enter</kbd> 提交</span>
+            <span class="quiz-submit-hint">${multiHint}</span>
           </div>
         `;
       }
@@ -1114,7 +1137,7 @@
           <div class="quiz-card__meta">
             <div class="quiz-card__meta-left">
               <span class="quiz-q-index">${String(session.index + 1).padStart(2, '0')} <small>/ ${session.list.length}</small></span>
-              <span class="quiz-pill ${pillClass}">${escapeHtml(typeLabel(q.type, course.lang))}</span>
+              <span class="quiz-pill ${pillClass}">${escapeHtml(questionTypeLabel(q, course.lang, course))}</span>
               <span class="quiz-pill">${escapeHtml(q.section)}</span>
               <span class="quiz-pill quiz-pill--num">#${escapeHtml(q.num)}</span>
             </div>
@@ -1369,7 +1392,6 @@
 
   function renderAnswerSheet() {
     if (sheetOverlay.hidden) return;
-    btnResetSection.hidden = session.section === 'all';
 
     if (!session.list.length) {
       sheetGrid.innerHTML = '<p class="quiz-wb-empty">暂无题目</p>';
@@ -1590,47 +1612,78 @@
     return pdfLibsPromise;
   }
 
+  const QBANK_LOGO_DATA_URI =
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 40 40" fill="none">' +
+      '<rect x="2" y="2" width="36" height="36" rx="9" fill="#262b27"/>' +
+      '<circle cx="19" cy="19" r="8.5" stroke="#fffefa" stroke-width="3.2"/>' +
+      '<path d="M23.5 23.5L30 30" stroke="#b43e37" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<circle cx="29.5" cy="11.5" r="2.2" fill="#b43e37"/>' +
+      '</svg>'
+    );
+
   const PDF_EXPORT_STYLES = `
-    .pdf-doc { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: #262b27; line-height: 1.62; font-size: 13px; }
-    .pdf-page { position: relative; width: 794px; min-height: 1123px; padding: 44px 48px 54px; background: #ffffff; box-sizing: border-box; }
-    .pdf-head { border-bottom: 2px solid #262b27; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .pdf-head h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -0.03em; color: #262b27; }
-    .pdf-head h1 span { color: #b43e37; }
-    .pdf-head .pdf-sub { color: #6c776d; font-size: 11.5px; }
-    .pdf-q { padding: 13px 0 15px; border-bottom: 1px solid #e3e5dd; }
-    .pdf-q:last-child { border-bottom: 0; }
-    .pdf-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11px; font-weight: 600; color: #6e7b70; margin-bottom: 7px; }
-    .pdf-meta .pdf-num { color: #262b27; font-weight: 750; }
-    .pdf-meta .pdf-cnt { color: #b43e37; background: #fcf0ee; padding: 1px 6px; border-radius: 999px; font-size: 10px; }
-    .pdf-ctx { background: #f6f6f0; border-left: 2.5px solid #96a397; padding: 8px 11px; margin: 0 0 9px; font-size: 12px; color: #445047; white-space: pre-line; }
-    .pdf-fig { margin: 0 0 10px; text-align: center; }
-    .pdf-fig img { max-width: 420px; max-height: 220px; width: auto; height: auto; border: 1px solid #e2e4dc; display: inline-block; }
-    .pdf-stem { font-size: 14px; font-weight: 620; color: #262b27; margin: 0 0 9px; white-space: pre-line; overflow-wrap: break-word; }
-    .pdf-opts { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 5px; }
-    .pdf-opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 9px; border: 1px solid #e4e6de; border-radius: 5px; background: #fcfcfa; font-size: 12.8px; line-height: 1.5; }
-    .pdf-opt__key { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; background: #efefea; color: #4f5e53; font-size: 11px; font-weight: 750; flex-shrink: 0; margin-top: 1px; }
-    .pdf-opt__text { flex: 1; min-width: 0; overflow-wrap: break-word; }
-    .pdf-opt__tag { flex-shrink: 0; font-size: 10.5px; font-weight: 750; white-space: nowrap; padding-top: 1px; }
-    .pdf-opt.is-wrong-pick { background: #fcf0ee; border-color: #e4b8b1; color: #7a2621; }
-    .pdf-opt.is-wrong-pick .pdf-opt__key { background: #b43e37; color: #fff; }
+    .pdf-doc { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: #262b27; line-height: 1.62; font-size: 13px; -webkit-font-smoothing: antialiased; }
+    .pdf-page { position: relative; width: 794px; height: 1123px; padding: 46px 52px 64px; background: #ffffff; box-sizing: border-box; overflow: hidden; }
+    .pdf-page--measure { height: auto; min-height: 0; overflow: visible; }
+    .pdf-page--overflow { height: auto; min-height: 1123px; overflow: visible; padding-bottom: 72px; }
+    .pdf-head { display: table; width: 100%; border-bottom: 1.5px solid #262b27; padding-bottom: 14px; margin-bottom: 14px; }
+    .pdf-head__left { display: table-cell; vertical-align: middle; }
+    .pdf-head__right { display: table-cell; vertical-align: middle; text-align: right; }
+    .pdf-brand { display: table; }
+    .pdf-brand__icon-cell { display: table-cell; vertical-align: middle; width: 42px; }
+    .pdf-brand__icon { display: block; width: 34px; height: 34px; }
+    .pdf-brand__text-cell { display: table-cell; vertical-align: middle; }
+    .pdf-brand__name { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: #262b27; }
+    .pdf-brand__name span { color: #b43e37; }
+    .pdf-brand__tag { margin: 3px 0 0; font-size: 10px; color: #7a857b; letter-spacing: 0.01em; }
+    .pdf-head__title { font-size: 13px; font-weight: 700; color: #262b27; }
+    .pdf-head__sub { margin-top: 3px; font-size: 10.5px; color: #727f74; }
+    .pdf-q { padding: 13px 0 15px; border-bottom: 1px solid #e4e6de; box-sizing: border-box; }
+    .pdf-q.is-last-on-page { border-bottom: 0; padding-bottom: 8px; }
+    .pdf-meta { margin-bottom: 7px; font-size: 11px; line-height: 1.4; color: #6e7b70; }
+    .pdf-meta > span { display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .pdf-meta .pdf-num { color: #262b27; font-weight: 750; font-size: 12px; }
+    .pdf-meta .pdf-cnt { color: #b43e37; background: #fcf0ee; border: 1px solid #ecc6bf; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .pdf-ctx { background: #f6f6f0; border-left: 2.5px solid #94a296; padding: 8px 12px; margin: 0 0 9px; font-size: 11.8px; line-height: 1.62; color: #445047; white-space: pre-line; }
+    .pdf-fig { margin: 4px 0 10px; text-align: center; }
+    .pdf-fig img { max-width: 400px; max-height: 210px; width: auto; height: auto; border: 1px solid #e2e4dc; display: inline-block; }
+    .pdf-stem { font-size: 13.8px; font-weight: 620; line-height: 1.65; color: #1f2420; margin: 0 0 9px; white-space: pre-line; overflow-wrap: break-word; }
+    .pdf-opts { list-style: none; padding: 0; margin: 0 0 6px; }
+    .pdf-opt { display: table; width: 100%; box-sizing: border-box; padding: 6px 10px; margin-bottom: 5px; border: 1px solid #e4e6de; border-radius: 5px; background: #fcfcfa; font-size: 12.6px; line-height: 1.54; color: #364138; }
+    .pdf-opt:last-child { margin-bottom: 0; }
+    .pdf-opt__key-cell { display: table-cell; width: 27px; vertical-align: top; padding-top: 1px; }
+    .pdf-opt__key { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 4px; background: #efefea; color: #4f5e53; font-size: 11px; font-weight: 750; }
+    .pdf-opt__text { display: table-cell; vertical-align: top; padding-right: 8px; overflow-wrap: break-word; }
+    .pdf-opt__tag { display: table-cell; width: 70px; vertical-align: top; text-align: right; font-size: 10.5px; font-weight: 750; white-space: nowrap; }
+    .pdf-opt.is-wrong-pick { background: #fdf1ef; border-color: #e4b8b1; color: #78241f; }
+    .pdf-opt.is-wrong-pick .pdf-opt__key { background: #b43e37; color: #ffffff; }
     .pdf-opt.is-wrong-pick .pdf-opt__tag { color: #b43e37; }
-    .pdf-opt.is-right-ans { background: #edf5ef; border-color: #bad4c2; color: #1d3c28; }
-    .pdf-opt.is-right-ans .pdf-opt__key { background: #2e6946; color: #fff; }
+    .pdf-opt.is-right-ans { background: #eef6f0; border-color: #b9d3c1; color: #1b3a26; }
+    .pdf-opt.is-right-ans .pdf-opt__key { background: #2e6946; color: #ffffff; }
     .pdf-opt.is-right-ans .pdf-opt__tag { color: #2e6946; }
-    .pdf-ans { margin-top: 8px; padding: 9px 12px; background: #f8f7f3; border-left: 2.5px solid #b43e37; border-radius: 0 5px 5px 0; font-size: 12.2px; }
-    .pdf-ans-line { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pdf-ans { margin-top: 8px; padding: 9px 12px; background: #f8f7f3; border-left: 3px solid #b43e37; border-radius: 0 5px 5px 0; font-size: 12px; line-height: 1.62; }
+    .pdf-ans--clean { border-left-color: #2e6946; }
+    .pdf-ans-line > span { display: inline-block; margin-right: 14px; }
     .pdf-mine { color: #b43e37; }
     .pdf-right { color: #2e6946; }
-    .pdf-exp { margin: 6px 0 0; color: #445047; white-space: pre-line; line-height: 1.65; }
-    .pdf-foot { position: absolute; left: 48px; right: 48px; bottom: 20px; display: flex; justify-content: space-between; font-size: 10.5px; color: #8b958b; border-top: 1px solid #ecece4; padding-top: 7px; }
+    .pdf-exp { margin: 6px 0 0; color: #435046; white-space: pre-line; line-height: 1.65; }
+    .pdf-foot { position: absolute; left: 52px; right: 52px; bottom: 22px; display: table; width: 690px; font-size: 10px; color: #879288; border-top: 1px solid #e8eae2; padding-top: 8px; }
+    .pdf-foot__left { display: table-cell; vertical-align: middle; }
+    .pdf-foot__right { display: table-cell; vertical-align: middle; text-align: right; font-variant-numeric: tabular-nums; }
+    .pdf-foot__icon { display: inline-block; vertical-align: -3px; width: 14px; height: 14px; margin-right: 6px; }
   `;
 
   function buildPdfQuestionHtml({ course, question: q, wrongEntry }, i, includeAns, includeMine) {
     const hasWrongChoice = Boolean(wrongEntry?.lastChoice?.length);
     const optsHtml = renderWrongBookOptions(q, wrongEntry, includeAns, includeMine, 'pdf');
     const imgHtml = q.image ? `<div class="pdf-fig"><img src="${escapeHtml(assetUrl(q.image))}" alt=""></div>` : '';
-    const ctxHtml = q.context ? `<div class="pdf-ctx">${escapeHtml(q.context)}</div>` : '';
-    const ansStr = q.type === 'study' ? (q.answerText || '') : formatChoiceText(q, q.answer);
+    const ctxText = (q.context || '').trim();
+    const ctxHtml = ctxText ? `<div class="pdf-ctx">${escapeHtml(ctxText)}</div>` : '';
+    const stemText = (q.stem || '').trim();
+    const expText = (q.explanation || '').trim();
+    const ansStr = q.type === 'study' ? ((q.answerText || '').trim()) : formatChoiceText(q, q.answer);
 
     const summaryParts = [];
     if (includeMine && hasWrongChoice) {
@@ -1640,30 +1693,47 @@
       summaryParts.push(`<span class="pdf-right">正确答案：<strong>${escapeHtml(ansStr || '见解析')}</strong></span>`);
     }
 
-    const ansBox = (summaryParts.length || (includeAns && q.explanation)) ? `
-      <div class="pdf-ans">
+    const ansBox = (summaryParts.length || (includeAns && expText)) ? `
+      <div class="pdf-ans${includeMine && hasWrongChoice ? '' : ' pdf-ans--clean'}">
         ${summaryParts.length ? `<div class="pdf-ans-line">${summaryParts.join('')}</div>` : ''}
-        ${includeAns && q.explanation ? `<p class="pdf-exp">${escapeHtml(q.explanation)}</p>` : ''}
+        ${includeAns && expText ? `<p class="pdf-exp">${escapeHtml(expText)}</p>` : ''}
       </div>
     ` : '';
 
     return `
       <article class="pdf-q">
         <div class="pdf-meta">
-          <span class="pdf-num">${i + 1}.</span>
-          <span>${escapeHtml(course.zhTitle)}</span>
-          <span>·</span>
-          <span>${escapeHtml(q.section)}</span>
-          <span>·</span>
-          <span>#${escapeHtml(q.num)}</span>
+          <span class="pdf-num">${String(i + 1).padStart(2, '0')}</span>
+          <span>${escapeHtml(course.zhTitle)} · ${escapeHtml(q.section)} · #${escapeHtml(q.num)}</span>
           ${wrongEntry ? `<span class="pdf-cnt">错 ${wrongEntry.count} 次</span>` : ''}
         </div>
         ${ctxHtml}
         ${imgHtml}
-        <div class="pdf-stem">${escapeHtml(q.stem)}</div>
+        <div class="pdf-stem">${escapeHtml(stemText)}</div>
         ${optsHtml}
         ${ansBox}
       </article>
+    `;
+  }
+
+  function buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, totalCount, includeAns) {
+    const docLabel = selectedCourse ? `${selectedCourse.zhTitle} · ${sourceTitle}` : sourceTitle;
+    return `
+      <div class="pdf-head" id="pdf-head-tpl">
+        <div class="pdf-head__left">
+          <div class="pdf-brand">
+            <span class="pdf-brand__icon-cell"><img class="pdf-brand__icon" src="${QBANK_LOGO_DATA_URI}" alt=""></span>
+            <span class="pdf-brand__text-cell">
+              <div class="pdf-brand__name">QBank<span>.</span></div>
+              <div class="pdf-brand__tag">A lightweight question bank built for final exam review.</div>
+            </span>
+          </div>
+        </div>
+        <div class="pdf-head__right">
+          <div class="pdf-head__title">${escapeHtml(docLabel)}</div>
+          <div class="pdf-head__sub">${dateStr} · 共 ${totalCount} 题${includeAns ? '' : ' · 空白卷'}</div>
+        </div>
+      </div>
     `;
   }
 
@@ -1672,8 +1742,10 @@
     const includeMine = optIncludeMine.checked;
     const dateStr = new Date().toISOString().slice(0, 10);
     const sourceTitle = { wrong: '错题本', starred: '收藏', both: '错题与收藏' }[wbSourceFilter.value];
+    const selectedCourse = courseMetaList.find(c => c.id === wbCourseFilter.value);
+    const headHtml = buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, items.length, includeAns);
     const bodyHtml = items.map((item, i) => buildPdfQuestionHtml(item, i, includeAns, includeMine)).join('');
-    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QBank ${escapeHtml(sourceTitle)} (${dateStr})</title><style>${PDF_EXPORT_STYLES} body{margin:0;background:#fff} .pdf-page{width:auto;min-height:0;padding:24px 28px} .pdf-q{break-inside:avoid} @media print{.pdf-page{padding:0}}</style></head><body><div class="pdf-doc"><div class="pdf-page"><div class="pdf-head"><h1>QBank<span>.</span> ${escapeHtml(sourceTitle)}</h1><div class="pdf-sub">${dateStr} · 共 ${items.length} 题</div></div>${bodyHtml}</div></div></body></html>`;
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QBank ${escapeHtml(sourceTitle)} (${dateStr})</title><style>${PDF_EXPORT_STYLES} body{margin:0;background:#fff} .pdf-page{width:auto;height:auto;padding:24px 28px;overflow:visible} .pdf-q{break-inside:avoid} @media print{.pdf-page{padding:0}}</style></head><body><div class="pdf-doc"><div class="pdf-page">${headHtml}${bodyHtml}</div></div></body></html>`;
 
     const iframe = document.createElement('iframe');
     iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -1692,7 +1764,7 @@
   async function waitForImages(container) {
     const imgs = Array.from(container.querySelectorAll('img'));
     await Promise.all(imgs.map(img => {
-      if (img.complete) return Promise.resolve();
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
       return new Promise(res => {
         img.addEventListener('load', res, { once: true });
         img.addEventListener('error', res, { once: true });
@@ -1717,27 +1789,27 @@
     try {
       await ensurePdfLibs();
 
-      // Build off-screen measurement container at exact A4 width (794px)
+      const headHtml = buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, items.length, includeAns);
       host = document.createElement('div');
       host.style.cssText = 'position:fixed;left:-100000px;top:0;width:794px;background:#fff;z-index:-1;pointer-events:none;';
-      host.innerHTML = `<style>${PDF_EXPORT_STYLES}</style><div class="pdf-doc" id="pdf-measure-root"><div class="pdf-page" style="min-height:0"><div class="pdf-head" id="pdf-head-tpl"><h1>QBank<span>.</span> ${escapeHtml(sourceTitle)}</h1><div class="pdf-sub">${dateStr} · 共 ${items.length} 题${includeAns ? '' : ' · 空白卷'}</div></div><div id="pdf-items-pool">${items.map((item, i) => buildPdfQuestionHtml(item, i, includeAns, includeMine)).join('')}</div></div></div>`;
+      host.innerHTML = `<style>${PDF_EXPORT_STYLES}</style><div class="pdf-doc" id="pdf-measure-root"><div class="pdf-page pdf-page--measure">${headHtml}<div id="pdf-items-pool">${items.map((item, i) => buildPdfQuestionHtml(item, i, includeAns, includeMine)).join('')}</div></div></div>`;
       document.body.appendChild(host);
 
       if (document.fonts?.ready) await document.fonts.ready;
       await waitForImages(host);
 
       const headTpl = host.querySelector('#pdf-head-tpl');
-      const headHeight = headTpl.offsetHeight + 18;
+      const headHeight = Math.ceil(headTpl.getBoundingClientRect().height) + 14;
       const qNodes = Array.from(host.querySelectorAll('#pdf-items-pool > .pdf-q'));
 
-      // Pack questions greedily into clean A4 pages (never splits a normal question)
-      const MAX_CONTENT_H = 1020; // 1123 - 44 top - 59 bottom/footer
+      // Measure inside the exact 690px print content width; keep comfortable space above footer
+      const MAX_CONTENT_H = 975;
       const pages = [];
       let curPage = [];
       let curH = headHeight;
 
       for (const node of qNodes) {
-        const h = node.offsetHeight;
+        const h = Math.ceil(node.getBoundingClientRect().height);
         if (curPage.length > 0 && curH + h > MAX_CONTENT_H) {
           pages.push(curPage);
           curPage = [node];
@@ -1760,18 +1832,27 @@
         const pageDiv = document.createElement('div');
         pageDiv.className = 'pdf-page';
         if (p === 0) pageDiv.appendChild(headTpl.cloneNode(true));
-        pages[p].forEach(n => pageDiv.appendChild(n));
+
+        pages[p].forEach((n, idx) => {
+          n.classList.toggle('is-last-on-page', idx === pages[p].length - 1);
+          pageDiv.appendChild(n);
+        });
 
         const foot = document.createElement('div');
         foot.className = 'pdf-foot';
-        foot.innerHTML = `<span>QBank · ${escapeHtml(sourceTitle)}${selectedCourse ? ' · ' + escapeHtml(selectedCourse.zhTitle) : ''}</span><span>${p + 1} / ${totalPages}</span>`;
+        foot.innerHTML = `<span class="pdf-foot__left"><img class="pdf-foot__icon" src="${QBANK_LOGO_DATA_URI}" alt="">QBank · ${escapeHtml(sourceTitle)}${selectedCourse ? ' · ' + escapeHtml(selectedCourse.zhTitle) : ''}</span><span class="pdf-foot__right">第 ${p + 1} / ${totalPages} 页</span>`;
         pageDiv.appendChild(foot);
 
         stage.innerHTML = '';
         stage.appendChild(pageDiv);
 
+        // If a single extraordinarily tall study question exceeds 1 A4 page, allow overflow slicing cleanly
+        if (pageDiv.scrollHeight > 1125) {
+          pageDiv.classList.add('pdf-page--overflow');
+        }
+
         const canvas = await window.html2canvas(pageDiv, {
-          scale: 2,
+          scale: 3,
           useCORS: true,
           backgroundColor: '#ffffff',
           width: 794,
@@ -1779,22 +1860,22 @@
           logging: false
         });
 
-        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        // Lossless PNG at 3x (288 DPI) eliminates JPEG text fuzz and color ringing
+        const imgData = canvas.toDataURL('image/png');
         const pageW = 210;
         const pageH = 297;
         const imgH = (canvas.height * pageW) / canvas.width;
 
         if (imgH <= pageH + 1) {
           if (pdfPageIndex > 0) pdf.addPage();
-          pdf.addImage(imgData, 'JPEG', 0, 0, pageW, Math.min(imgH, pageH));
+          pdf.addImage(imgData, 'PNG', 0, 0, pageW, Math.min(imgH, pageH), undefined, 'FAST');
           pdfPageIndex++;
         } else {
-          // Graceful multi-page slice if a single huge study question exceeds 1 A4 page
           let remaining = imgH;
           let offsetY = 0;
           while (remaining > 1) {
             if (pdfPageIndex > 0) pdf.addPage();
-            pdf.addImage(imgData, 'JPEG', 0, -offsetY, pageW, imgH);
+            pdf.addImage(imgData, 'PNG', 0, -offsetY, pageW, imgH, undefined, 'FAST');
             offsetY += pageH;
             remaining -= pageH;
             pdfPageIndex++;
@@ -1852,6 +1933,11 @@
     }
     if (e.target.closest('[data-open-backup]')) {
       backupDialog.showModal();
+      return;
+    }
+    const resetBtn = e.target.closest('[data-open-reset]');
+    if (resetBtn) {
+      openResetModal(resetBtn.dataset.openReset);
     }
   });
 
@@ -1983,41 +2069,96 @@
     openWrongBookModal(session.courseId || 'all');
   });
 
-  // Reset current section only
-  btnResetSection?.addEventListener('click', () => {
-    const course = courseCache.get(session.courseId);
-    if (!course || session.section === 'all') return;
-    if (!window.confirm(`重置「${session.section}」的做题记录？（错题本不受影响）`)) return;
-    for (const q of course.questions) {
-      if (q.section === session.section) {
-        delete state.records[q.id];
-      }
+  // =========================================================================
+  // Reset Progress Modal
+  // =========================================================================
+  function openResetModal(defaultScope = 'all') {
+    const opts = [];
+    if (session.courseId && session.section !== 'all') {
+      opts.push({ value: 'current-section', label: `当前章节：${session.section}` });
     }
-    delete state.sectionPos[posKey(session.courseId, session.section)];
-    saveState();
-    closeAnswerSheet();
-    rebuildList(false);
-    showToast('已重置本章作答记录');
+    courseMetaList.forEach(c => {
+      opts.push({ value: c.id, label: c.zhTitle || c.title });
+    });
+    opts.push({ value: 'all', label: '全部课程' });
+
+    resetScopeSelect.innerHTML = opts
+      .map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`)
+      .join('');
+
+    if (defaultScope === 'current' && session.courseId) {
+      resetScopeSelect.value = session.section !== 'all' ? 'current-section' : session.courseId;
+    } else if (opts.some(o => o.value === defaultScope)) {
+      resetScopeSelect.value = defaultScope;
+    } else {
+      resetScopeSelect.value = 'all';
+    }
+    resetIncludeWrong.checked = false;
+    resetDialog.showModal();
+  }
+
+  document.getElementById('btn-studio-reset')?.addEventListener('click', () => {
+    openResetModal('current');
   });
 
-  // Reset entire course
-  document.getElementById('btn-reset-course')?.addEventListener('click', () => {
-    if (!session.courseId) return;
-    if (!window.confirm('清空当前课程的做题和错题记录？')) return;
-    for (const qid of Object.keys(state.records)) {
-      if (state.records[qid].courseId === session.courseId) delete state.records[qid];
-    }
-    for (const qid of Object.keys(state.wrong)) {
-      if (state.wrong[qid].courseId === session.courseId) delete state.wrong[qid];
-    }
-    for (const key of Object.keys(state.sectionPos)) {
-      if (key.startsWith(session.courseId + '::')) delete state.sectionPos[key];
-    }
-    delete state.lastSection[session.courseId];
-    saveState();
+  document.getElementById('btn-sheet-reset')?.addEventListener('click', () => {
     closeAnswerSheet();
-    rebuildList(false);
-    showToast('已清空本课全部记录');
+    openResetModal('current');
+  });
+
+  document.getElementById('btn-confirm-reset')?.addEventListener('click', () => {
+    const scope = resetScopeSelect.value;
+    const clearWrongAndStar = resetIncludeWrong.checked;
+
+    if (scope === 'current-section' && session.courseId && session.section !== 'all') {
+      const course = courseCache.get(session.courseId);
+      if (course) {
+        for (const q of course.questions) {
+          if (q.section === session.section) {
+            delete state.records[q.id];
+            if (clearWrongAndStar) {
+              delete state.wrong[q.id];
+              delete state.starred[q.id];
+            }
+          }
+        }
+      }
+      delete state.sectionPos[posKey(session.courseId, session.section)];
+    } else if (scope === 'all') {
+      state.records = {};
+      state.lastSection = {};
+      state.sectionPos = {};
+      if (clearWrongAndStar) {
+        state.wrong = {};
+        state.starred = {};
+      }
+    } else {
+      // Single course
+      for (const qid of Object.keys(state.records)) {
+        if (state.records[qid].courseId === scope) delete state.records[qid];
+      }
+      if (clearWrongAndStar) {
+        for (const qid of Object.keys(state.wrong)) {
+          if (state.wrong[qid].courseId === scope) delete state.wrong[qid];
+        }
+        for (const qid of Object.keys(state.starred)) {
+          if (state.starred[qid].courseId === scope) delete state.starred[qid];
+        }
+      }
+      for (const key of Object.keys(state.sectionPos)) {
+        if (key.startsWith(scope + '::')) delete state.sectionPos[key];
+      }
+      delete state.lastSection[scope];
+    }
+
+    saveState();
+    resetDialog.close();
+    if (session.courseId) {
+      rebuildList(false);
+    } else {
+      renderCourseCards();
+    }
+    showToast('已重置进度');
   });
 
   // Dialog close buttons & backdrop click
@@ -2026,7 +2167,7 @@
       document.getElementById(btn.dataset.closeDialog)?.close();
     });
   });
-  [wbDialog, backupDialog, diagramDialog].forEach(dlg => {
+  [wbDialog, backupDialog, resetDialog, diagramDialog].forEach(dlg => {
     dlg?.addEventListener('click', e => {
       if (e.target !== dlg) return;
       const r = dlg.getBoundingClientRect();
@@ -2158,7 +2299,7 @@
     }
 
     if (!session.courseId || studioView.hidden) return;
-    if (wbDialog.open || backupDialog.open || diagramDialog.open || !sheetOverlay.hidden) return;
+    if (wbDialog.open || backupDialog.open || resetDialog.open || diagramDialog.open || !sheetOverlay.hidden) return;
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -2203,7 +2344,7 @@
         if (upper === 'T' || upper === '1') targetKey = 'T';
         if (upper === 'F' || upper === '2') targetKey = 'F';
       } else {
-        if (/^[A-J]$/.test(upper)) targetKey = upper;
+        if (/^[A-F]$/.test(upper)) targetKey = upper;
         else if (/^[1-9]$/.test(e.key)) {
           const opt = q.options?.[Number(e.key) - 1];
           if (opt) targetKey = opt.key;
