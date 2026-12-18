@@ -3,3 +3,6 @@ _site
 .jekyll-metadata
 Gemfile.lock
 How_to_update.md
+Ref/
+.DS_Store
+

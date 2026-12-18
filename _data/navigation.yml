@@ -11,5 +11,7 @@ main:
     url: /music/
   - title: About
     url: /about/
+  - title: QBank
+    url: /qbank/
   - title: MuBTI
     url: /MuBTI_test.html

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>{{ page.title | default: 'QBank' | escape }}</title>
+  <meta name="description" content="{{ page.description | default: 'Course question banks' | strip_html | escape }}">
+  <link rel="icon" href="{{ '/assets/images/birdblog-icon.png' | relative_url }}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.asset_version }}">
+  <link rel="stylesheet" href="{{ '/assets/css/quiz.css' | relative_url }}?v={{ site.asset_version }}">
+</head>
+<body class="quiz-standalone">
+<main id="main">
+  <div class="page-shell content-width quiz-page" id="quiz-app" data-index-url="{{ '/assets/data/quiz/index.json' | relative_url }}" data-baseurl="{{ site.baseurl }}">
+    <!-- View 1: Course Picker -->
+    <section id="quiz-home-view" class="quiz-home" aria-labelledby="quiz-page-title">
+      <header class="page-intro quiz-page__intro">
+        <div class="quiz-intro-row">
+          <div>
+            <span class="section-eyebrow">QUESTION BANK</span>
+            <h1 id="quiz-page-title">QBank<span class="title-dot">.</span></h1>
+          </div>
+          <div class="quiz-intro-actions">
+            <button type="button" class="quiz-btn quiz-btn--primary" data-open-wrongbook="all">
+              <span>错题本</span>
+              <span class="quiz-badge" data-global-wrong-count>0</span>
+            </button>
+            <button type="button" class="quiz-btn quiz-btn--ghost" data-open-backup>备份进度</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="notes-library-heading quiz-library-heading">
+        <span>选择课程</span>
+        <span data-course-count-label>—</span>
+      </div>
+
+      <div class="quiz-course-grid" id="quiz-course-grid">
+        <p class="quiz-loading">加载中…</p>
+      </div>
+    </section>
+
+    <!-- View 2: Course Study Workbench -->
+    <section id="quiz-studio-view" class="quiz-studio" hidden aria-live="polite">
+      <header class="quiz-studio-header">
+        <div class="quiz-studio-header__left">
+          <div class="quiz-studio-nav-row">
+            <button type="button" class="quiz-back-btn" id="quiz-back-home">← 全部课程</button>
+            <span class="quiz-nav-sep" aria-hidden="true">/</span>
+            <label class="quiz-course-switcher">
+              <span class="sr-only">切换课程</span>
+              <select id="studio-course-select" aria-label="切换课程"></select>
+            </label>
+          </div>
+          <div class="quiz-studio-title-wrap">
+            <h1 id="studio-title">课程标题</h1>
+            <p class="quiz-studio-sub" id="studio-sub"></p>
+          </div>
+        </div>
+
+        <div class="quiz-studio-header__right">
+          <div class="quiz-segmented" role="group" aria-label="练习模式">
+            <button type="button" class="quiz-segmented__btn is-active" data-study-mode="practice" aria-pressed="true">作答</button>
+            <button type="button" class="quiz-segmented__btn" data-study-mode="recite" aria-pressed="false">背题</button>
+          </div>
+
+          <div class="quiz-mini-metrics">
+            <span>已做 <strong id="metric-done">0</strong>/<span id="metric-total">0</span></span>
+            <span class="meta-dot">·</span>
+            <span>正确率 <strong id="metric-acc">—</strong></span>
+            <span class="meta-dot">·</span>
+            <span>错题 <strong class="is-red" id="metric-wrong">0</strong></span>
+          </div>
+
+          <div class="quiz-studio-tools">
+            <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-toggle-syllabus" aria-expanded="true">
+              <span class="quiz-btn-icon" aria-hidden="true">☰</span>
+              <span>章节目录</span>
+            </button>
+            <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-toggle-sheet" title="快捷键 G">
+              <span>题号总览</span>
+            </button>
+            <button type="button" class="quiz-btn quiz-btn--primary quiz-btn--sm" id="btn-course-wrongbook">
+              <span>错题本</span>
+              <span class="quiz-badge" id="studio-wrong-badge">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Two-Column Workspace: Chapter Sidebar + Question Stage -->
+      <div class="quiz-studio-layout" id="quiz-studio-layout">
+        <div class="quiz-syllabus-backdrop" id="quiz-syllabus-backdrop" hidden></div>
+
+        <aside class="quiz-syllabus" id="quiz-syllabus" aria-label="章节目录">
+          <div class="quiz-syllabus__head">
+            <h2>章节目录</h2>
+            <div class="quiz-syllabus__head-right">
+              <span class="quiz-syllabus__summary" id="syllabus-summary">0 / 0</span>
+              <button type="button" class="quiz-icon-close quiz-syllabus__close" id="btn-close-syllabus" aria-label="关闭章节目录">×</button>
+            </div>
+          </div>
+          <div class="quiz-chapter-list" id="quiz-chapter-list" role="navigation" aria-label="章节列表"></div>
+        </aside>
+
+        <div class="quiz-main-col">
+          <div class="quiz-toolbar">
+            <div class="quiz-filter-pills" role="tablist" aria-label="题目筛选">
+              <button type="button" class="quiz-pill-tab is-active" data-filter="all" role="tab" aria-selected="true">
+                全部 <span class="quiz-pill-tab__count" id="filter-count-all">0</span>
+              </button>
+              <button type="button" class="quiz-pill-tab" data-filter="unanswered" role="tab" aria-selected="false">
+                未做 <span class="quiz-pill-tab__count" id="filter-count-unanswered">0</span>
+              </button>
+              <button type="button" class="quiz-pill-tab" data-filter="wrong" role="tab" aria-selected="false">
+                错题 <span class="quiz-pill-tab__count" id="filter-count-wrong">0</span>
+              </button>
+              <button type="button" class="quiz-pill-tab" data-filter="starred" role="tab" aria-selected="false">
+                收藏 <span class="quiz-pill-tab__count" id="filter-count-starred">0</span>
+              </button>
+            </div>
+
+            <div class="quiz-toolbar-controls">
+              <label class="quiz-inline-select">
+                <span class="sr-only">排序方式</span>
+                <select id="order-select" aria-label="排序方式">
+                  <option value="sequence" selected>按章节顺序</option>
+                  <option value="unanswered-first">未做与错题优先</option>
+                  <option value="by-type">按题型顺序</option>
+                  <option value="shuffle-all">全部打乱</option>
+                </select>
+              </label>
+
+              <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-reshuffle" hidden title="重新打乱当前范围内的全部题目">重排 ↻</button>
+
+              <label class="quiz-inline-select" id="filter-type-wrap">
+                <span class="sr-only">题型筛选</span>
+                <select id="filter-type" aria-label="按题型筛选">
+                  <option value="all">全部题型</option>
+                </select>
+              </label>
+
+              <label class="quiz-inline-search">
+                <span class="sr-only">搜索题目</span>
+                <svg class="quiz-search-icon" viewBox="0 0 20 20" aria-hidden="true" width="14" height="14">
+                  <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="m13.8 13.8 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <input type="search" id="filter-keyword" placeholder="搜索题干或题号…" autocomplete="off">
+              </label>
+            </div>
+          </div>
+
+          <div class="quiz-scope-ribbon" id="quiz-scope-ribbon">
+            <div class="quiz-scope-ribbon__top">
+              <div class="quiz-scope-ribbon__title">
+                <strong id="scope-title">全部章节</strong>
+                <span class="quiz-scope-ribbon__meta" id="scope-meta">已做 0 / 0</span>
+              </div>
+              <button type="button" class="quiz-text-link" id="btn-jump-unanswered" hidden>跳至首个未做 →</button>
+            </div>
+            <div class="quiz-stacked-bar quiz-stacked-bar--slim" aria-hidden="true">
+              <div class="quiz-stacked-bar__correct" id="scope-bar-correct" style="width:0%"></div>
+              <div class="quiz-stacked-bar__wrong" id="scope-bar-wrong" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="quiz-stage" id="quiz-stage"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Slide-Over Question Navigator Drawer -->
+<div class="quiz-sheet-overlay" id="quiz-sheet-overlay" hidden>
+  <div class="quiz-sheet-backdrop" id="quiz-sheet-backdrop"></div>
+  <aside class="quiz-sheet-drawer" id="quiz-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="quiz-sheet-header">
+      <h2 id="sheet-title">题号总览</h2>
+      <button type="button" class="quiz-icon-close" id="btn-close-sheet" aria-label="关闭题号总览">×</button>
+    </div>
+    <div class="quiz-sheet-subbar">
+      <div class="quiz-sheet-legend">
+        <span><i class="dot dot--correct"></i>正确</span>
+        <span><i class="dot dot--wrong"></i>错误</span>
+        <span><i class="dot dot--star"></i>收藏</span>
+        <span><i class="dot dot--idle"></i>未做</span>
+      </div>
+      <button type="button" class="quiz-text-link" id="btn-sheet-next-unanswered">定位未做 →</button>
+    </div>
+    <div class="quiz-sheet-scroll" id="quiz-sheet-grid"></div>
+    <div class="quiz-sheet-footer">
+      <button type="button" class="quiz-text-link" id="btn-reset-section" hidden>重置本章记录</button>
+      <button type="button" class="quiz-text-danger" id="btn-reset-course">清空本课记录</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Wrong Book & Export Modal -->
+<dialog id="wrongbook-dialog" class="quiz-dialog" aria-labelledby="wrongbook-title">
+  <div class="quiz-dialog__head">
+    <h2 id="wrongbook-title">错题本</h2>
+    <button type="button" class="wechat-dialog__close" data-close-dialog="wrongbook-dialog" aria-label="关闭">×</button>
+  </div>
+
+  <div class="quiz-dialog__controls">
+    <div class="quiz-dialog__row">
+      <label class="quiz-select-wrap">
+        <span class="micro-label">课程</span>
+        <select id="wb-course-filter">
+          <option value="all">全部课程</option>
+        </select>
+      </label>
+      <label class="quiz-select-wrap">
+        <span class="micro-label">来源</span>
+        <select id="wb-source-filter">
+          <option value="wrong">错题本</option>
+          <option value="starred">收藏夹</option>
+          <option value="both">错题 + 收藏</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="quiz-export-options">
+      <label class="quiz-check"><input type="checkbox" id="opt-include-answer" checked> 包含答案与解析</label>
+      <label class="quiz-check"><input type="checkbox" id="opt-include-mine" checked> 标注我的错选</label>
+    </div>
+
+    <div class="quiz-export-bar">
+      <button type="button" class="quiz-btn quiz-btn--primary quiz-btn--sm" id="btn-export-md">导出 Markdown</button>
+      <button type="button" class="quiz-btn quiz-btn--dark quiz-btn--sm" id="btn-export-print">打印 / 存 PDF</button>
+      <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-export-txt">导出 TXT</button>
+      <button type="button" class="quiz-btn quiz-btn--ghost quiz-btn--sm" id="btn-copy-md">复制 Markdown</button>
+    </div>
+  </div>
+
+  <div class="quiz-dialog__summary">
+    <span id="wb-count-text">共 0 题</span>
+    <div class="quiz-dialog__summary-actions">
+      <button type="button" class="quiz-text-link" id="btn-drill-wrong" hidden>去重做这些题 →</button>
+      <button type="button" class="quiz-text-danger" id="btn-clear-wrong" hidden>清空当前错题</button>
+    </div>
+  </div>
+
+  <div class="quiz-wb-list" id="wb-list"></div>
+</dialog>
+
+<!-- Progress Backup / Import Modal -->
+<dialog id="backup-dialog" class="quiz-dialog quiz-dialog--compact" aria-labelledby="backup-title">
+  <div class="quiz-dialog__head">
+    <h2 id="backup-title">备份进度</h2>
+    <button type="button" class="wechat-dialog__close" data-close-dialog="backup-dialog" aria-label="关闭">×</button>
+  </div>
+  <p class="quiz-dialog__desc">记录保存在当前浏览器本地，可导出 JSON 备份或导入恢复。</p>
+  <div class="quiz-backup-actions">
+    <button type="button" class="quiz-btn quiz-btn--primary" id="btn-backup-export">导出 JSON</button>
+    <label class="quiz-btn quiz-btn--ghost quiz-file-btn">
+      <span>导入 JSON</span>
+      <input type="file" id="input-backup-import" accept="application/json" hidden>
+    </label>
+  </div>
+</dialog>
+
+<!-- Image Lightbox for Textbook Diagrams -->
+<dialog id="diagram-dialog" class="quiz-dialog quiz-dialog--image" aria-label="Diagram preview">
+  <div class="quiz-dialog__head">
+    <h2 id="diagram-title">配图</h2>
+    <button type="button" class="wechat-dialog__close" data-close-dialog="diagram-dialog" aria-label="关闭">×</button>
+  </div>
+  <img id="diagram-img" src="" alt="Textbook exhibit diagram">
+</dialog>
+
+<!-- Toast Notification -->
+<div class="quiz-toast" id="quiz-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="{{ '/assets/js/quiz.js' | relative_url }}?v={{ site.asset_version }}" defer></script>
+</body>
+</html>

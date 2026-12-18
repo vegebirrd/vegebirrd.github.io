@@ -1,5 +1,5 @@
 title: BirdBlog
-asset_version: "V1.2"
+asset_version: "V1.4"
 email:
 description: "Wenhao Zhang"
 url: "https://vegebirrd.github.io"
@@ -31,6 +31,7 @@ exclude:
   - node_modules
   - vendor
   - '*.zip'
+  - Ref
 defaults:
   - scope:
       path: ""

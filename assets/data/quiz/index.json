@@ -1,0 +1,47 @@
+{
+  "courses": [
+    {
+      "id": "econ-principles",
+      "file": "/assets/data/quiz/econ-principles.json",
+      "title": "Principles of Economics",
+      "zhTitle": "经济学原理",
+      "lang": "zh",
+      "description": "2026 经原期末题库（上），含两次作业选择题与专题推导大题。",
+      "total": 214,
+      "sectionsCount": 7,
+      "typeCounts": {
+        "single": 205,
+        "study": 9
+      }
+    },
+    {
+      "id": "macro-mankiw",
+      "file": "/assets/data/quiz/macro-mankiw.json",
+      "title": "Intermediate Macroeconomics",
+      "zhTitle": "中级宏观经济学",
+      "lang": "en",
+      "description": "Mankiw 英文选择题题库，覆盖第 1–18 章。",
+      "total": 1403,
+      "sectionsCount": 18,
+      "typeCounts": {
+        "single": 1403
+      }
+    },
+    {
+      "id": "sanbao",
+      "file": "/assets/data/quiz/sanbao.json",
+      "title": "Human Sex, Reproduction and Health",
+      "zhTitle": "人类的性、生育与健康（三宝）",
+      "lang": "zh",
+      "description": "往年真题整理，含单选、多选、判断、填空与简答填图要点。",
+      "total": 196,
+      "sectionsCount": 14,
+      "typeCounts": {
+        "study": 63,
+        "single": 64,
+        "multi": 32,
+        "tf": 37
+      }
+    }
+  ]
+}
