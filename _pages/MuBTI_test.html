@@ -10,7 +10,7 @@ permalink: /MuBTI_test.html
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4ee">
   <title>MuBTI · Music Behavior Type Indicator</title>
-  <meta name="description" content="Twenty questions on listening habits, sound, and temperament — mapped onto sixteen artists.">
+  <meta name="description" content="Twenty quick questions about your listening habits, sound cravings, and late-night instincts, matched to one of sixteen artists.">
   <link rel="icon" href="{{ '/assets/images/mubti-icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,11 +52,11 @@ permalink: /MuBTI_test.html
           <path d="M14 31V17L24 25.5L34 17V31" stroke="#faf8f3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="24" cy="14.2" r="2.5" fill="#b84239"/>
         </svg>
-        <span class="mubti-eyebrow"><span class="mubti-eyebrow__dot"></span>MUSIC BEHAVIOR TYPE INDICATOR · ED. II</span>
+        <span class="mubti-eyebrow"><span class="mubti-eyebrow__dot"></span>MUSIC BEHAVIOR TYPE INDICATOR</span>
       </div>
       <h1 id="mubti-cover-title" class="mubti-welcome__title">MuBTI<span class="mubti-welcome__dot">.</span></h1>
       <p class="mubti-welcome__lead">
-        Twenty questions on how you actually listen — 1:30 a.m. queues, production details, live rooms, and after-hours instincts — mapped onto sixteen artists.
+        Twenty quick questions about your listening habits, sound cravings, and late-night instincts, matched to one of sixteen artists.
       </p>
       <div class="mubti-welcome__actions">
         <button type="button" class="mubti-btn mubti-btn--primary mubti-btn--lg" id="mubti-start-btn">
@@ -86,7 +86,7 @@ permalink: /MuBTI_test.html
   <!-- View 2 · Quiz Stage -->
   <section id="mubti-quiz" class="mubti-quiz" hidden aria-live="polite">
     <div class="mubti-progress-head">
-      <span class="mubti-part-label" id="mubti-part-label">Part I · Listening Habits</span>
+      <span class="mubti-part-label" id="mubti-part-label">Part I · How You Listen</span>
       <span class="mubti-counter" id="mubti-counter"><strong>01</strong> / 20</span>
     </div>
     <div class="mubti-progress-segments" aria-hidden="true">
@@ -118,7 +118,7 @@ permalink: /MuBTI_test.html
           </div>
           <div class="mubti-portrait-caption">
             <span id="res-no">ARCHIVE NO. 01 / 16</span>
-            <span>MuBTI · ED. II</span>
+            <span>MuBTI</span>
           </div>
         </div>
 
@@ -151,10 +151,9 @@ permalink: /MuBTI_test.html
 
       <div class="mubti-result-actions">
         <div class="mubti-action-group">
-          <button type="button" class="mubti-btn mubti-btn--accent mubti-btn--sm" id="mubti-btn-share">Share (IG / WeChat)</button>
-          <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-card">Save Card PNG</button>
-          <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-story">IG Story 9:16</button>
+          <button type="button" class="mubti-btn mubti-btn--accent mubti-btn--sm" id="mubti-btn-share">Share / Save Poster</button>
           <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-pdf">PDF Report</button>
+          <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-btn-copy">Copy Link</button>
         </div>
         <div class="mubti-action-group">
           <button type="button" class="mubti-btn mubti-btn--ghost mubti-btn--sm" data-open-roster>All 16</button>
@@ -169,27 +168,29 @@ permalink: /MuBTI_test.html
   MuBTI · Music Behavior Type Indicator
 </footer>
 
-<!-- Share & Poster Preview Dialog (IG Story / WeChat Long-Press / Native Share) -->
+<!-- Share & Poster Preview Dialog -->
 <dialog id="mubti-share-dialog" class="mubti-dialog" aria-labelledby="mubti-share-title">
   <div class="mubti-dialog__head">
-    <h2 id="mubti-share-title">Share & Export Poster</h2>
+    <h2 id="mubti-share-title">Save & Share Poster</h2>
     <button type="button" class="mubti-close-btn" data-close-dialog="mubti-share-dialog" aria-label="Close">×</button>
   </div>
   <div class="mubti-dialog__body">
     <div style="text-align:center;">
       <div class="mubti-share-tabs" role="tablist">
-        <button type="button" class="mubti-share-tab is-active" data-share-format="story">IG Story / WeChat (9:16)</button>
-        <button type="button" class="mubti-share-tab" data-share-format="card">Editorial Card (4:5)</button>
+        <button type="button" class="mubti-share-tab is-active" data-share-format="story">Story (9:16)</button>
+        <button type="button" class="mubti-share-tab" data-share-format="card">Feed Card (4:5)</button>
       </div>
     </div>
     <div class="mubti-share-preview-wrap">
+      <div id="mubti-share-loading" class="mubti-share-loading" hidden>Rendering high-res poster…</div>
       <img id="mubti-share-preview-img" class="mubti-share-preview-img" src="" alt="MuBTI shareable poster preview">
     </div>
-    <p class="mubti-share-hint">On mobile or WeChat, long-press the poster above to save or share directly to Moments / IG Story.</p>
+    <p class="mubti-share-hint" id="mubti-share-hint">Save the PNG or copy the image directly to share on Instagram, WeChat, or anywhere else.</p>
     <div class="mubti-share-btns">
-      <button type="button" class="mubti-btn mubti-btn--primary mubti-btn--sm" id="mubti-share-native">Share (IG / WeChat)</button>
-      <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-share-download">Download PNG</button>
-      <button type="button" class="mubti-btn mubti-btn--ghost mubti-btn--sm" id="mubti-share-copy">Copy Summary</button>
+      <button type="button" class="mubti-btn mubti-btn--primary mubti-btn--sm" id="mubti-share-native" hidden>Share Image</button>
+      <button type="button" class="mubti-btn mubti-btn--primary mubti-btn--sm" id="mubti-share-download">Save PNG</button>
+      <button type="button" class="mubti-btn mubti-btn--sm" id="mubti-share-copy-img" hidden>Copy Image</button>
+      <button type="button" class="mubti-btn mubti-btn--ghost mubti-btn--sm" id="mubti-share-copy">Copy Result & Link</button>
     </div>
   </div>
 </dialog>
@@ -212,12 +213,12 @@ permalink: /MuBTI_test.html
     <button type="button" class="mubti-close-btn" data-close-dialog="mubti-method-dialog" aria-label="Close">×</button>
   </div>
   <div class="mubti-dialog__body mubti-method-copy">
-    <p>MuBTI maps 20 music-behavior questions onto a standardized 6-dimensional profile and compares your direction against 16 unit-normalized artist prototypes via cosine similarity — so every artist is equally reachable without single-trait bias.</p>
+    <p>MuBTI turns your 20 answers into a 6-dimensional listening profile, standardized so no single trait dominates, then matches your direction against 16 artists using cosine similarity.</p>
     <ul class="mubti-method-list">
-      <li><strong>Intimate ↔ Spectacle</strong> — Close-mic’d headphones and bedroom restraint vs. high-drama stage presence and full-room choruses.</li>
-      <li><strong>Organic ↔ Synthetic</strong> — Acoustic guitar, piano, strings, and raw air vs. 808s, glitch, heavy bass, and electronic sound design.</li>
-      <li><strong>Wistful ↔ Fierce</strong> — Nostalgia, longing, and tender ache vs. blunt catharsis, sharp bite, and unfiltered nerve.</li>
-      <li><strong>Pop Pulse ↔ Off-Center</strong> — Tight hooks and cultural-moment craft vs. left-field friction, esoteric b-sides, and art-school tension.</li>
+      <li><strong>Intimate ↔ Spectacle</strong> — Headphones in a dark room and tiny venues vs. big stage production and arena choruses.</li>
+      <li><strong>Organic ↔ Synthetic</strong> — Acoustic guitar, piano, and live strings vs. heavy bass, synths, drum machines, and electronic textures.</li>
+      <li><strong>Wistful ↔ Fierce</strong> — Nostalgia, softness, and slow burn vs. sharp bite, loud catharsis, and blunt nerve.</li>
+      <li><strong>Pop Pulse ↔ Off-Center</strong> — Clean hooks and cultural moments vs. cult favorites, strange structures, and left-field detours.</li>
     </ul>
   </div>
 </dialog>

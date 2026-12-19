@@ -1,6 +1,6 @@
-/* MuBTI · Edition II
-   20 freshly written music-behavior questions · 16 curated artists
-   6D standardized unit-cosine matching · Canvas PNG (4:5 + 9:16 IG Story) · A4 PDF · Native Share */
+/* MuBTI · Music Behavior Type Indicator
+   20 music-behavior questions · 16 curated artists
+   6D standardized unit-cosine matching · Crisp PNG Posters (4:5 + 9:16) · Vector A4 PDF · Smart Share */
 (() => {
   'use strict';
 
@@ -20,212 +20,212 @@
   ];
 
   // =========================================================================
-  // 20 Questions — Concrete listening habits, craft instincts, & temperament
+  // 20 Questions — Everyday listening habits, sonic cravings, & off-the-clock
   // =========================================================================
   const QUESTIONS = [
-    // Part I · Listening Habits (1–7)
+    // Part I · How You Listen (1–7)
     {
-      part: 'Part I · Listening Habits',
-      text: "It's 1:30 a.m. and you're putting on headphones. What are you queuing?",
+      part: 'Part I · How You Listen',
+      text: "It's past midnight and you still can't sleep. What goes on?",
       options: [
-        { text: 'One quiet album I know by heart, front to back, no shuffle', weights: { scale: -2, texture: -2, temper: -2, groove: -2, orbit: 1, wit: -1 } },
-        { text: 'Something with warm sub-bass and a voice right against the mic', weights: { scale: -2, texture: 2, temper: -1, groove: 2, orbit: -1 } },
-        { text: 'Loud, glossy club tracks I would never play in daylight', weights: { scale: 2, texture: 1, temper: 1, groove: 2, wit: 1, orbit: -1 } },
-        { text: 'A left-field record full of strange synths and uneasy space', weights: { scale: -1, texture: 2, temper: -1, orbit: 2, groove: -1 } },
+        { text: 'Something slow with heavy bass that stays low in my headphones', weights: { scale: -2, texture: 2, groove: 2, temper: -1 } },
+        { text: "An album I've heard fifty times, starting from track one", weights: { scale: -2, texture: -2, groove: -2, temper: -1 } },
+        { text: 'Weird ambient or electronic stuff that makes the room feel a little off', weights: { scale: -1, texture: 2, orbit: 2, groove: -2, wit: -1 } },
+        { text: "Stupidly loud club music I'd probably be embarrassed to play at noon", weights: { scale: 2, texture: 2, groove: 2, wit: 1, orbit: -1 } },
       ],
     },
     {
-      part: 'Part I · Listening Habits',
-      text: 'A deep cut you loved for two years blows up as a 15-second clip everywhere. Honest reaction?',
+      part: 'Part I · How You Listen',
+      text: "A song you've loved for years suddenly blows up on TikTok. Honestly, how do you feel?",
       options: [
-        { text: 'Quietly mourning the version of it that only belonged to me', weights: { orbit: 2, scale: -2, temper: 1, texture: -1 } },
-        { text: 'Honestly, good for them — a huge chorus deserves a crowd', weights: { orbit: -2, scale: 2, groove: 1, wit: -1 } },
-        { text: 'Amused at how wildly people are misreading the lyrics', weights: { wit: 2, orbit: -1, temper: 1, groove: -2, texture: -1 } },
-        { text: 'Fine by me, I already moved on to their weirder b-sides', weights: { orbit: 2, texture: 2, temper: 1, wit: 1 } },
+        { text: "Happy for them! I've been telling everyone to listen to it anyway", weights: { orbit: -2, scale: 2, temper: -1, wit: -1 } },
+        { text: 'A little annoyed, like someone read my diary out loud', weights: { orbit: 2, scale: -2, temper: 1, wit: -1 } },
+        { text: "Don't really care, I'm already onto their weirder older stuff", weights: { orbit: 2, texture: 1, wit: 1, temper: 1 } },
+        { text: 'Mostly entertained by how completely everyone is missing the point of the lyrics', weights: { wit: 2, groove: -2, orbit: -1, texture: -1 } },
       ],
     },
     {
-      part: 'Part I · Listening Habits',
-      text: 'What gets a song skipped inside the first thirty seconds?',
+      part: 'Part I · How You Listen',
+      text: "You're thirty seconds into a new track and you already want to skip. Why?",
       options: [
-        { text: 'Lazy lyrics that read like an inspirational fridge magnet', weights: { groove: -2, wit: 1, orbit: 2, texture: -2, temper: 1 } },
-        { text: 'Dead percussion — no pocket, no bounce, no low end', weights: { groove: 2, texture: 2, scale: -1, orbit: -1 } },
-        { text: 'Over-polished vocals with every breath and crack smoothed out', weights: { texture: -2, temper: 2, scale: -1, wit: -1, orbit: 1 } },
-        { text: 'Trying too hard to sound edgy without an actual melody', weights: { orbit: -2, scale: 1, temper: -2, wit: -1, texture: -2 } },
+        { text: "The vocals are so polished it doesn't sound like a real person anymore", weights: { texture: -2, temper: 2, orbit: 1, wit: -1 } },
+        { text: 'The lyrics sound like someone trying to write a quote for Instagram', weights: { groove: -2, wit: 2, orbit: 1, texture: -1 } },
+        { text: "It's trying way too hard to be weird without an actual tune", weights: { orbit: -2, scale: 1, temper: -2, texture: -1 } },
+        { text: "The beat goes nowhere and there's no bounce to it", weights: { groove: 2, texture: 1, orbit: -1, temper: 1 } },
       ],
     },
     {
-      part: 'Part I · Listening Habits',
-      text: 'How is your music library actually organized?',
+      part: 'Part I · How You Listen',
+      text: 'Be honest: what does your playlist library look like?',
       options: [
-        { text: 'Hyper-specific mood playlists titled like private jokes', weights: { wit: 2, orbit: -1, scale: -1, groove: -1, texture: -1 } },
-        { text: 'Mostly saved albums played in proper tracklist order', weights: { orbit: 2, groove: -2, texture: -1, wit: -2, scale: -1 } },
-        { text: 'Clean energy tiers — gym, pregame, late-night walk', weights: { groove: 2, scale: 2, orbit: -2, texture: 1 } },
-        { text: 'One sprawling dump where jazz sits directly next to industrial pop', weights: { texture: 2, orbit: 2, temper: 2, wit: 1, groove: 1 } },
+        { text: "Sorted by what I'm doing: gym, getting ready, walking home", weights: { groove: 2, scale: 2, orbit: -2 } },
+        { text: 'Twenty oddly specific mood playlists named after inside jokes', weights: { wit: 2, orbit: -1, scale: -1, groove: -1 } },
+        { text: 'One giant liked-songs mess where bossa nova plays right after noise pop', weights: { orbit: 2, texture: 2, temper: 1, groove: 1 } },
+        { text: 'Barely any playlists, I just save full albums and listen in order', weights: { orbit: 2, groove: -2, wit: -2, texture: -1 } },
       ],
     },
     {
-      part: 'Part I · Listening Habits',
-      text: 'You get handed the aux on a long highway drive at dusk.',
+      part: 'Part I · How You Listen',
+      text: "Long drive at sunset and you're in charge of the aux. What's the move?",
       options: [
-        { text: 'Lush, slow ballads that turn the windshield into a film screen', weights: { texture: -2, scale: 1, temper: -2, wit: -2, groove: -2, orbit: -1 } },
-        { text: 'Hazy late-night R&B and bass that keeps the car weightless', weights: { texture: 2, groove: 2, scale: -2, temper: -1, orbit: -1 } },
-        { text: 'Heavy 808s, blown-out synths, volume well past polite', weights: { texture: 2, groove: 2, temper: 2, scale: 2, wit: 1 } },
-        { text: 'Driving guitars and a chorus everyone ends up shouting together', weights: { texture: -2, temper: 2, orbit: -1, scale: 1, groove: 1 } },
+        { text: 'Guitars and a chorus the whole car ends up yelling', weights: { texture: -2, temper: 2, scale: 1, orbit: -2 } },
+        { text: 'Hazy R&B or chill electronic stuff that keeps the car floating', weights: { texture: 2, groove: 2, scale: -2, temper: -1, orbit: -1 } },
+        { text: 'Slow, dramatic ballads so everyone stares out the window', weights: { texture: -2, scale: 1, temper: -2, wit: -2, groove: -2 } },
+        { text: 'Bass way too loud, windows down, no shame', weights: { texture: 2, groove: 2, temper: 2, scale: 2, wit: 1 } },
       ],
     },
     {
-      part: 'Part I · Listening Habits',
-      text: 'What keeps pulling you back to live shows?',
+      part: 'Part I · How You Listen',
+      text: "If you're actually shelling out for concert tickets, what makes it worth it?",
       options: [
-        { text: 'A packed room screaming every word of the bridge in unison', weights: { scale: 2, orbit: -2, temper: 2, wit: 1, groove: -2, texture: -1 } },
-        { text: 'Full-tilt staging, sweat, strobe lights, zero half-measures', weights: { scale: 2, texture: 1, groove: 2, temper: 1, wit: 1, orbit: -1 } },
-        { text: 'That hush in a small room when one voice carries without a backing track', weights: { scale: -2, texture: -2, temper: -2, orbit: 1, groove: -2, wit: -1 } },
-        { text: 'Unpredictable arrangements where familiar tracks mutate completely live', weights: { texture: 2, orbit: 2, scale: 2, wit: -2, temper: -1 } },
+        { text: 'A tiny venue where you can hear the singer breathe between lines', weights: { scale: -2, texture: -2, temper: -2, groove: -2 } },
+        { text: 'A giant crowd screaming the bridge at the top of their lungs', weights: { scale: 2, orbit: -2, temper: 1, groove: -1 } },
+        { text: 'When they completely rework their songs live so nothing sounds like the studio version', weights: { orbit: 2, texture: 2, scale: 1, wit: -2 } },
+        { text: 'Full outfits, choreography, lights, the whole production', weights: { scale: 2, groove: 2, orbit: -2, wit: -1 } },
       ],
     },
     {
-      part: 'Part I · Listening Habits',
-      text: 'How do you usually stumble onto your next obsession?',
+      part: 'Part I · How You Listen',
+      text: 'How do you usually find your next favorite artist?',
       options: [
-        { text: 'Clicking through producer and mixer credits past midnight', weights: { orbit: 2, texture: 2, groove: 1, scale: -1 } },
-        { text: 'A friend dropping a link with nothing but "listen to track 4"', weights: { scale: -2, orbit: 2, texture: -2, temper: 1, groove: -1 } },
-        { text: 'Hearing a hook once in a club or store and tracking it down immediately', weights: { orbit: -2, scale: 1, groove: 2, wit: 1, texture: 1 } },
-        { text: 'Reading a single lyric out of context and needing the whole record', weights: { groove: -2, wit: 1, texture: -2, orbit: -2, temper: -1 } },
-      ],
-    },
-
-    // Part II · Inside the Record (8–14)
-    {
-      part: 'Part II · Inside the Record',
-      text: 'Which moment in a track makes you drag the progress bar back fifteen seconds?',
-      options: [
-        { text: 'A bridge where quiet restraint suddenly cracks wide open', weights: { temper: 2, groove: -2, texture: -2, orbit: -1, scale: 1 } },
-        { text: 'A sudden beat switch or bassline that drops out and slams back in', weights: { texture: 2, groove: 2, scale: -1, temper: -1, orbit: -1 } },
-        { text: 'A dry, devastating one-liner delivered like it meant nothing', weights: { wit: 2, temper: 1, scale: -1, orbit: 2, texture: 1, groove: -1 } },
-        { text: 'An unexpected chord resolution or string swell that catches in your chest', weights: { texture: -2, temper: -2, wit: -2, groove: -2, scale: -1, orbit: -1 } },
-      ],
-    },
-    {
-      part: 'Part II · Inside the Record',
-      text: 'Pick the sonic texture you never get tired of hearing:',
-      options: [
-        { text: 'Close-mic’d acoustic guitar, raw amp hiss, fingers sliding on frets', weights: { texture: -2, scale: -2, groove: -2, temper: 1, orbit: 2 } },
-        { text: 'Velvet strings, brushed drums, warm vintage reverb', weights: { texture: -2, scale: 1, temper: -2, wit: -2, orbit: -2, groove: -2 } },
-        { text: 'Crisp dancefloor drums, shimmering synths, airtight pop hooks', weights: { texture: 1, groove: 2, orbit: -2, scale: 1, wit: 1 } },
-        { text: 'Distorted snares, chopped vocals, glitchy industrial percussion', weights: { texture: 2, orbit: 2, temper: 1, scale: 1, groove: 1 } },
-      ],
-    },
-    {
-      part: 'Part II · Inside the Record',
-      text: 'What kind of heartbreak song actually lands for you?',
-      options: [
-        { text: 'Scorched-earth, loud, petty, guitars cranked to eleven', weights: { temper: 2, texture: -2, orbit: -1, scale: 1, wit: 1, groove: -1 } },
-        { text: 'Quiet, specific, almost tender — grief without raising its voice', weights: { temper: -2, texture: -2, scale: -2, wit: -2, groove: -2, orbit: -1 } },
-        { text: 'Candid, slightly messy late-night rumination over a hypnotic groove', weights: { temper: -1, texture: 2, scale: -2, groove: 2, orbit: -1, wit: 1 } },
-        { text: 'Full theatrical melodrama — soaring chorus, mascara running on the dancefloor', weights: { temper: 1, scale: 2, wit: -1, texture: 1, groove: 1, orbit: -1 } },
-      ],
-    },
-    {
-      part: 'Part II · Inside the Record',
-      text: 'Which vocal style hooks you fastest?',
-      options: [
-        { text: 'Fearless, full-throated belts that fill the rafters', weights: { scale: 2, temper: 1, wit: -2, texture: -1, orbit: -1 } },
-        { text: 'Conversational, knife-sharp phrasing where every syllable counts', weights: { wit: 2, groove: -2, orbit: 1, scale: -1, temper: 1, texture: -1 } },
-        { text: 'Hushed, breathy, layered harmonies hovering right next to your ear', weights: { scale: -2, texture: 2, temper: -1, groove: 1, orbit: -1 } },
-        { text: 'Elastic, unhinged cadence switching punchlines and characters mid-bar', weights: { groove: 2, wit: 2, texture: 2, temper: 2, orbit: 1 } },
-      ],
-    },
-    {
-      part: 'Part II · Inside the Record',
-      text: 'How do you feel about chaos inside a song?',
-      options: [
-        { text: 'Keep it sleek — I respect precision, structure, and a clean wink', weights: { orbit: -2, scale: 1, wit: 2, groove: 1, texture: -1 } },
-        { text: 'Turn it up — maximalist, unfiltered, borderline outrageous', weights: { temper: 2, wit: 2, groove: 2, texture: 2, orbit: 1 } },
-        { text: 'Make it emotionally raw — cracked voice, feedback, barely held together', weights: { temper: 2, texture: -2, orbit: 2, scale: -2, groove: -1 } },
-        { text: 'Make it structurally alien — odd meters, strange harmony, zero comfort zone', weights: { texture: 2, orbit: 2, wit: -2, scale: 2, groove: -1 } },
-      ],
-    },
-    {
-      part: 'Part II · Inside the Record',
-      text: 'You get one afternoon in a studio. Who is sitting behind the board?',
-      options: [
-        { text: 'A pop architect obsessed with key changes and huge synth choruses', weights: { orbit: -2, scale: 2, groove: 2, texture: 1, wit: -1 } },
-        { text: 'A chamber arranger with analog tape, upright piano, and a cello section', weights: { texture: -2, scale: -2, temper: -2, wit: -2, orbit: -1, groove: -2 } },
-        { text: 'A nocturnal bedroom producer building woozy basslines at 3 a.m.', weights: { texture: 2, groove: 2, scale: -2, temper: 1, wit: 1 } },
-        { text: 'A sound designer sampling field recordings, static, and modular rigs', weights: { texture: 2, orbit: 2, wit: -2, scale: 2, temper: -1 } },
-      ],
-    },
-    {
-      part: 'Part II · Inside the Record',
-      text: 'A music video drops for your favorite track. What do you hope it looks like?',
-      options: [
-        { text: 'High-camp costumes, bold staging, theatrical commitment to the bit', weights: { scale: 2, orbit: -2, temper: 1, wit: -1, texture: 1 } },
-        { text: 'Grainy 35mm film, twilight highways, faded summer nostalgia', weights: { texture: -2, temper: -2, wit: -2, scale: 1, groove: -2, orbit: -1 } },
-        { text: 'Razor-sharp comedy that’s completely in on its own joke', weights: { wit: 2, orbit: -2, temper: 1, groove: 2, scale: 1 } },
-        { text: 'Uncanny, surreal imagery that lingers even if you can’t explain it', weights: { orbit: 2, texture: 2, scale: -1, temper: -1, groove: -1 } },
+        { text: 'Shazaming a song in a bar or coffee shop because the hook stuck immediately', weights: { orbit: -2, groove: 2, wit: 1, scale: 1 } },
+        { text: 'Going down a 2 a.m. rabbit hole reading producer credits', weights: { orbit: 2, texture: 2, scale: -1, groove: 1 } },
+        { text: 'Seeing one great lyric online and looking up the whole album', weights: { groove: -2, wit: 1, texture: -2, orbit: -1, temper: -1 } },
+        { text: 'A friend sends a link with just "trust me, track 4"', weights: { scale: -2, orbit: 1, texture: -2, temper: 1 } },
       ],
     },
 
-    // Part III · After Hours (15–20)
+    // Part II · What Hooks You (8–14)
     {
-      part: 'Part III · After Hours',
-      text: 'Someone wrongs you in a way you definitely won’t forget. What actually happens?',
+      part: 'Part II · What Hooks You',
+      text: 'What part of a song makes you immediately drag the bar back to hear it again?',
       options: [
-        { text: 'I archive every receipt in my head and turn it into an airtight monologue', weights: { groove: -2, wit: 2, temper: 1, orbit: -2, texture: -2 } },
-        { text: 'I call it out loudly, laugh about it, and make the better exit', weights: { scale: 2, temper: 2, wit: 1, groove: 2, texture: 1 } },
-        { text: 'I go completely silent, burn slow, and let the resentment sharpen me', weights: { scale: -2, temper: 2, orbit: 2, texture: -2, groove: -1 } },
-        { text: 'I spiral privately at 2 a.m., then send a painfully honest text a week later', weights: { scale: -2, temper: -2, texture: 1, groove: 1, orbit: -1, wit: 1 } },
+        { text: 'A beat switch or bass drop that catches me completely off guard', weights: { texture: 2, groove: 2, temper: 1 } },
+        { text: 'When a quiet song suddenly explodes on the bridge', weights: { temper: 2, texture: -2, scale: 1, groove: -1, orbit: -1 } },
+        { text: 'A chord change or string swell that hits out of nowhere', weights: { texture: -2, temper: -2, wit: -2, groove: -2 } },
+        { text: "A throwaway line that's somehow hilarious and devastating at the same time", weights: { wit: 2, groove: -2, scale: -1, orbit: 1 } },
       ],
     },
     {
-      part: 'Part III · After Hours',
-      text: 'Your real sense of humor around people who know you well:',
+      part: 'Part II · What Hooks You',
+      text: 'Which sound can you listen to all day and never get sick of?',
       options: [
-        { text: 'Dry, detached, quietly observant until a line catches everyone off guard', weights: { wit: 2, scale: -2, orbit: 2, groove: -1, texture: 1 } },
-        { text: 'Completely unfiltered, unhinged, zero shame, commits 100% to the bit', weights: { wit: 2, temper: 2, groove: 2, texture: 2, scale: 1 } },
-        { text: 'Flirty, quick on the draw, wrapped in a polite smile', weights: { wit: 2, orbit: -2, scale: 1, groove: 1, temper: -1, texture: -1 } },
-        { text: 'Honestly? I’m usually the earnest, slightly romantic one at the table', weights: { wit: -2, temper: -2, texture: -2, scale: -1, groove: -2, orbit: 1 } },
+        { text: 'Bright synths and a pop chorus that hits every single time', weights: { texture: 1, groove: 2, orbit: -2, scale: 2 } },
+        { text: 'Acoustic guitar recorded close enough to hear fingers on the strings', weights: { texture: -2, scale: -2, orbit: 1, groove: -2 } },
+        { text: 'Blown-out drums, chopped vocals, a little bit of static and grit', weights: { texture: 2, orbit: 2, temper: 2, groove: 1 } },
+        { text: 'Warm strings, brushed drums, something that sounds like an old record', weights: { texture: -2, temper: -2, wit: -2, orbit: -2, groove: -1 } },
       ],
     },
     {
-      part: 'Part III · After Hours',
-      text: 'Where do people usually find you at a crowded house party?',
+      part: 'Part II · What Hooks You',
+      text: 'You just went through a breakup. What kind of song actually helps?',
       options: [
-        { text: 'Out on the balcony having one unexpectedly intense conversation', weights: { scale: -2, temper: -1, orbit: 2, groove: -2, texture: -1, wit: -1 } },
-        { text: 'Near the speaker making sure the tempo never drops for a second', weights: { scale: 2, groove: 2, orbit: -2, temper: 1, texture: 1 } },
-        { text: 'Leaning by the wall taking mental notes and trading dry commentary', weights: { wit: 2, scale: -1, orbit: 2, texture: 1, temper: -1, groove: -1 } },
-        { text: 'Arriving slightly late in an over-dressed outfit, lingering by the wine', weights: { scale: 1, temper: -2, wit: -1, texture: -2, orbit: -2, groove: -1 } },
+        { text: 'Honest, slightly messy late-night R&B I can zone out to', weights: { temper: -1, texture: 1, scale: -2, groove: 2, wit: 1, orbit: -1 } },
+        { text: 'Something loud and petty where I can yell along in my room', weights: { temper: 2, texture: -2, orbit: -2, wit: 1 } },
+        { text: 'Full melodrama with a huge chorus so I can dance and cry at the same time', weights: { scale: 2, temper: 1, wit: -2, groove: 2, orbit: -1 } },
+        { text: "Something really quiet and specific that doesn't try to cheer me up", weights: { temper: -2, texture: -2, scale: -2, orbit: 1, groove: -2 } },
       ],
     },
     {
-      part: 'Part III · After Hours',
-      text: 'How does nostalgia sit with you?',
+      part: 'Part II · What Hooks You',
+      text: 'What kind of voice pulls you in fastest?',
       options: [
-        { text: 'I practically live there — old cinema, eras I never actually experienced', weights: { temper: -2, texture: -2, wit: -2, groove: -2, scale: 1, orbit: -1 } },
-        { text: 'Useful fuel — I remember dates and details, then turn them into stories', weights: { temper: -1, groove: -2, wit: 2, orbit: -2, texture: -2 } },
-        { text: 'Boring — give me friction, distortion, and whatever comes next', weights: { texture: 2, orbit: 2, temper: 2, groove: 2, scale: 1 } },
-        { text: 'Quietly bittersweet — old places, childhood rooms, things that don’t return', weights: { texture: -2, scale: -2, temper: -2, orbit: 2, wit: -1, groove: -1 } },
+        { text: 'Half-spoken, super clear delivery where every word lands', weights: { wit: 2, groove: -2, orbit: 1, scale: -1 } },
+        { text: 'Someone who can actually belt and fill the whole room', weights: { scale: 2, temper: 1, wit: -2, texture: -1 } },
+        { text: 'Soft, breathy harmonies layered right next to the mic', weights: { scale: -2, texture: 2, temper: -2, groove: 1, orbit: -1 } },
+        { text: 'Fast, wild cadence that keeps switching characters mid-verse', weights: { groove: 2, wit: 2, temper: 2, texture: 1 } },
       ],
     },
     {
-      part: 'Part III · After Hours',
-      text: 'When you care deeply about something you’re making, you tend to be:',
+      part: 'Part II · What Hooks You',
+      text: 'How much chaos do you actually want in a song?',
       options: [
-        { text: 'All-in and theatrical — if it isn’t bold enough to embarrass someone, go bigger', weights: { scale: 2, wit: -2, temper: 2, orbit: -1, texture: 1 } },
-        { text: 'Protective and private — nobody sees a draft until it feels finished', weights: { scale: -2, orbit: 2, temper: -2, texture: -2, groove: -1, wit: -1 } },
-        { text: 'Impulsive and chaotic — chase the loudest, strangest instinct immediately', weights: { texture: 2, orbit: 1, temper: 2, wit: 2, groove: 2 } },
-        { text: 'Brutally honest with yourself — strip away anything that feels fake', weights: { texture: -2, groove: -2, temper: 2, orbit: 2, scale: -2, wit: 1 } },
+        { text: "Only if it's emotional chaos, like a cracking voice or messy guitar feedback", weights: { temper: 2, texture: -2, orbit: 2, scale: -2 } },
+        { text: 'Not much. I love a clean structure and a sharp hook', weights: { orbit: -2, wit: 2, groove: 1, scale: 1 } },
+        { text: 'Give me weird song structures that refuse to resolve cleanly', weights: { orbit: 2, texture: 2, wit: -2, scale: 1, groove: -2 } },
+        { text: 'Bring it on. The louder and more ridiculous, the better', weights: { temper: 2, wit: 2, groove: 2, texture: 2 } },
       ],
     },
     {
-      part: 'Part III · After Hours',
-      text: 'Pick the sentence closest to how you actually move through things:',
+      part: 'Part II · What Hooks You',
+      text: "If you got one free afternoon in a recording studio, who's producing your track?",
       options: [
-        { text: 'Feel it all at full volume, even when it looks messy.', weights: { temper: 2, texture: -2, orbit: -2, scale: 1, wit: 1 } },
-        { text: 'Build a language strange enough that nobody can imitate it.', weights: { orbit: 2, texture: 2, scale: 2, wit: -2, temper: -1 } },
-        { text: 'Stay quiet until you have something true to say, then say it softly.', weights: { scale: -2, texture: 2, temper: -1, groove: 2, orbit: -1 } },
-        { text: 'Keep it sharp, keep it moving, and leave a line they quote later.', weights: { scale: 2, wit: 2, groove: 2, temper: 1, orbit: -2 } },
+        { text: 'An arranger who brought an upright piano, tape reels, and a cellist', weights: { texture: -2, scale: -2, temper: -2, wit: -2, groove: -2 } },
+        { text: 'A friend with a laptop making woozy 3 a.m. beats in a dark room', weights: { texture: 2, groove: 2, scale: -2, wit: 1, orbit: -1 } },
+        { text: 'Someone obsessed with giant synth choruses and key changes', weights: { orbit: -2, scale: 2, groove: 2, texture: 1, wit: -1 } },
+        { text: 'A sound nerd sampling rain, machinery, and broken synths', weights: { texture: 2, orbit: 2, wit: -2, scale: 1, temper: -1 } },
+      ],
+    },
+    {
+      part: 'Part II · What Hooks You',
+      text: 'Your favorite track finally gets a music video. What are you hoping for?',
+      options: [
+        { text: 'Actually funny, self-aware, looks like they had a blast filming it', weights: { wit: 2, orbit: -2, groove: 2, scale: 1 } },
+        { text: 'Over-the-top costumes and sets, played completely straight', weights: { scale: 2, wit: -2, temper: 1, orbit: -1 } },
+        { text: "Something slightly eerie that stays in your head even if you can't explain why", weights: { orbit: 2, texture: 2, scale: -1, temper: -1, groove: -1 } },
+        { text: '35mm film grain, empty highways, late-summer light', weights: { texture: -2, temper: -2, wit: -2, scale: 1, groove: -2 } },
+      ],
+    },
+
+    // Part III · Off the Clock (15–20)
+    {
+      part: 'Part III · Off the Clock',
+      text: 'Someone really crosses a line with you. What do you actually do?',
+      options: [
+        { text: 'Overthink it at 2 a.m. for a week, then send an overly honest text', weights: { scale: -2, temper: -2, groove: 1, orbit: -1, texture: 1 } },
+        { text: "Remember every single detail and mentally draft a speech I'll never give", weights: { groove: -2, wit: 2, orbit: -2, texture: -2 } },
+        { text: 'Say something blunt to their face, laugh it off, and leave early', weights: { scale: 2, temper: 2, wit: 2, groove: 1 } },
+        { text: 'Go completely cold and hold onto the grudge for the next six months', weights: { scale: -2, temper: 2, orbit: 2, texture: -1 } },
+      ],
+    },
+    {
+      part: 'Part III · Off the Clock',
+      text: 'How do your closest friends describe your sense of humor?',
+      options: [
+        { text: 'Flirty and quick, usually teasing someone while smiling', weights: { wit: 2, orbit: -2, scale: 1, groove: 1, temper: -1 } },
+        { text: "Pretty dry. I'll stay completely straight-faced and drop one line out of nowhere", weights: { wit: 2, scale: -2, orbit: 2, groove: -1 } },
+        { text: "Honestly, I'm usually the earnest romantic one everyone teases", weights: { wit: -2, temper: -2, texture: -2, scale: -1, groove: -2 } },
+        { text: "No filter at all, I'll say the thing everyone else is thinking", weights: { wit: 2, temper: 2, groove: 2, texture: 2 } },
+      ],
+    },
+    {
+      part: 'Part III · Off the Clock',
+      text: "It's a packed house party. Where are you an hour in?",
+      options: [
+        { text: "Right next to the speaker guarding the queue so the vibe doesn't die", weights: { scale: 2, groove: 2, orbit: -2, texture: 1 } },
+        { text: 'Out on the balcony deep in conversation with one person', weights: { scale: -2, orbit: 2, groove: -2, temper: -1 } },
+        { text: 'Showed up a little late, slightly overdressed, holding a glass of wine', weights: { scale: 1, temper: -2, wit: -1, texture: -2, orbit: -1 } },
+        { text: 'Leaning by the snacks people-watching and whispering commentary to a friend', weights: { wit: 2, scale: -1, orbit: 1, temper: -1, texture: 1 } },
+      ],
+    },
+    {
+      part: 'Part III · Off the Clock',
+      text: 'How much of a sucker are you for nostalgia?',
+      options: [
+        { text: "I hold onto old dates, screenshots, and tiny moments like they're gold", weights: { groove: -2, wit: 1, orbit: -2, texture: -2, temper: -1 } },
+        { text: 'Not really my thing. Give me whatever sounds new and a little abrasive', weights: { texture: 2, orbit: 2, temper: 2, groove: 2 } },
+        { text: "Way too much. I get homesick for decades I wasn't even alive for", weights: { temper: -2, texture: -2, wit: -2, scale: 1, groove: -1 } },
+        { text: 'It sneaks up on me with old bedrooms, specific seasons, or places that changed', weights: { texture: -2, scale: -2, temper: -2, orbit: 2, groove: -1 } },
+      ],
+    },
+    {
+      part: 'Part III · Off the Clock',
+      text: "When you're really proud of something you made or put together, what's your instinct?",
+      options: [
+        { text: "Keep it to myself until I'm 100% sure it's right", weights: { scale: -2, orbit: 2, temper: -2, texture: -2, wit: -1 } },
+        { text: 'Go all out and make a moment out of it. Why play it small?', weights: { scale: 2, wit: -2, temper: 2, orbit: -1 } },
+        { text: 'Strip out anything that feels even slightly fake or overdone', weights: { texture: -2, orbit: 2, temper: 2, scale: -2, groove: -1, wit: 1 } },
+        { text: "Post it immediately while I'm still hyped, chaos and all", weights: { temper: 2, wit: 2, groove: 2, texture: 2 } },
+      ],
+    },
+    {
+      part: 'Part III · Off the Clock',
+      text: "Last one: it's karaoke night and someone forces the mic into your hand. What are you picking?",
+      options: [
+        { text: 'Something angsty where I can basically shout the chorus', weights: { temper: 2, texture: -2, orbit: -2, scale: 1, wit: 1 } },
+        { text: "Passing the mic right back unless we're doing a quiet duet", weights: { scale: -2, temper: -2, texture: -1, groove: -2, orbit: 1 } },
+        { text: 'A massive, shameless pop anthem I know every single word to', weights: { scale: 2, orbit: -2, groove: 2, wit: -1 } },
+        { text: 'A weirdly niche or dramatic track nobody else in the room expected', weights: { orbit: 2, texture: 2, scale: 2, wit: -2 } },
       ],
     },
   ];
@@ -242,7 +242,7 @@
       accent: '#8a4f3d',
       accentSoft: 'rgba(138, 79, 61, 0.11)',
       photo: '/assets/images/mubti/taylor-swift.jpg',
-      desc: 'You notice the exact detail everyone else forgets — a scarf, a timestamp, a slight shift in tone — and you know how to turn private history into an airtight chorus. Sharp, self-aware, and deeply invested in craft.',
+      desc: 'You remember the exact detail everyone else misses, whether it’s a timestamp, an offhand comment, or a change in tone, and somehow turn it into a great story. Sharp, self-aware, and a little obsessed with getting the narrative right.',
       quote: 'I had the time of my life fighting dragons with you.',
       quoteSong: 'Long Live',
       tracks: ['All Too Well (10 Minute Version)', 'Cruel Summer', 'august'],
@@ -256,7 +256,7 @@
       accent: '#3d5a6c',
       accentSoft: 'rgba(61, 90, 108, 0.11)',
       photo: '/assets/images/mubti/bjork.jpg',
-      desc: 'You lose interest the second something feels predictable. Emotion for you isn’t small or tidy — it’s geological, strange, and huge, best expressed through unfamiliar textures that refuse to play nice with pop formulas.',
+      desc: 'The second something feels predictable, you check out. Big feelings shouldn’t sound neat or polite — you’d rather hear strange textures, wild vocal leaps, and music that plays by its own rules.',
       quote: 'I’m a fountain of blood in the shape of a girl.',
       quoteSong: 'Bachelorette',
       tracks: ['Pagan Poetry', 'Jóga', 'Hyperballad'],
@@ -270,7 +270,7 @@
       accent: '#a9373a',
       accentSoft: 'rgba(169, 55, 58, 0.11)',
       photo: '/assets/images/mubti/chappell-roan.jpg',
-      desc: 'You treat pop music like high theater: towering choruses, zero irony when it comes to heartbreak, and full commitment to the costume. Loud, dramatic, and disarmingly tender underneath the glitter.',
+      desc: 'You want pop music to feel like an event: towering choruses, loud outfits, and heartbreak sung at full volume. Dramatic on the surface, surprisingly earnest underneath.',
       quote: 'You’d have to stop the world just to stop the feeling.',
       quoteSong: 'Good Luck, Babe!',
       tracks: ['Good Luck, Babe!', 'Pink Pony Club', 'Casual'],
@@ -284,7 +284,7 @@
       accent: '#596370',
       accentSoft: 'rgba(89, 99, 112, 0.12)',
       photo: '/assets/images/mubti/lana-del-rey.jpg',
-      desc: 'You gravitate toward mood before tempo — faded 35mm grain, slow orchestral swells, and longing for places that probably only existed in movies. Romantic, unhurried, and allergic to anything rushed.',
+      desc: 'Mood comes before tempo for you. Slow strings, grainy summer nostalgia, and songs that feel like driving down a highway at dusk with nowhere urgent to be.',
       quote: 'You write, I tour, we make it work. You’re beautiful and I’m insane. We’re American-made.',
       quoteSong: 'Venice Bitch',
       tracks: ['Venice Bitch', 'Norman fucking Rockwell', 'Video Games'],
@@ -298,7 +298,7 @@
       accent: '#305478',
       accentSoft: 'rgba(48, 84, 120, 0.11)',
       photo: '/assets/images/mubti/billie-eilish.jpg',
-      desc: 'You don’t need to shout to dominate a room. You’re drawn to cavernous low end, close-mic’d restraint, and dark deadpan humor — the kind of listener who notices negative space as much as the hook.',
+      desc: 'You don’t need a wall of sound to hold a room. Close-mic vocals, heavy low end, and dry humor pull you in way faster than anyone trying too hard to impress.',
       quote: 'If I knew it all then, would I do it again?',
       quoteSong: 'everything i wanted',
       tracks: ['CHIHIRO', 'Happier Than Ever', 'when the party’s over'],
@@ -312,7 +312,7 @@
       accent: '#4d6658',
       accentSoft: 'rgba(77, 102, 88, 0.11)',
       photo: '/assets/images/mubti/sufjan-stevens.jpg',
-      desc: 'You listen closely and feel things quietly. Fragile acoustics, intricate arrangements, and the ache of memory pull you in deeper than any stadium drop ever could — earnest, watchful, and fiercely private.',
+      desc: 'You listen closely and keep most of it to yourself. Delicate guitars, layered arrangements, and songs about memory hit you harder than any stadium drop ever could.',
       quote: 'Amethyst and flowers on the table, is it real or a fable?',
       quoteSong: 'Death with Dignity',
       tracks: ['Death with Dignity', 'Mystery of Love', 'Casimir Pulaski Day'],
@@ -326,7 +326,7 @@
       accent: '#2f5885',
       accentSoft: 'rgba(47, 88, 133, 0.11)',
       photo: '/assets/images/mubti/thom-yorke.jpg',
-      desc: 'Cerebral, slightly wired, and drawn to the beauty inside static and tension. You prefer music that feels awake at 3 a.m. — fractured beats, haunted falsetto, and zero interest in easy reassurance.',
+      desc: 'Restless, observant, and drawn to the beauty inside tension. You like music that feels awake at 3 a.m., with fractured rhythms, eerie harmonies, and no interest in neat resolutions.',
       quote: 'I’m not here, this isn’t happening.',
       quoteSong: 'How to Disappear Completely',
       tracks: ['Weird Fishes / Arpeggi', 'Dawn Chorus', 'Everything In Its Right Place'],
@@ -340,7 +340,7 @@
       accent: '#9c4e6b',
       accentSoft: 'rgba(156, 78, 107, 0.11)',
       photo: '/assets/images/mubti/kim-petras.jpg',
-      desc: 'You believe a pounding four-on-the-floor beat and complete emotional sincerity belong in the exact same song. Hook-devoted, polished, and tender beneath the chrome — crying on the dancefloor is still dancing.',
+      desc: 'A pounding club beat and genuine heartbreak belong in the same song as far as you’re concerned. You love glossy production, huge hooks, and crying on the dancefloor without slowing down.',
       quote: 'There was a building there, and it was brutalist — and it was beautiful, it was my favorite.',
       quoteSong: 'Brutalist',
       tracks: ['Brutalist', 'I Like Ur Look', 'Freak It'],
@@ -354,7 +354,7 @@
       accent: '#4a5a68',
       accentSoft: 'rgba(74, 90, 104, 0.11)',
       photo: '/assets/images/mubti/lorde.jpg',
-      desc: 'You’re standing half a step outside the room, catching every detail with dry precision. Minimal synths, clean phrasing, and lines that sound effortless until they hit you two hours later on the ride home.',
+      desc: 'You’re usually standing half a step outside the party, noticing everything. Minimal synths, sharp phrasing, and lines that sound casual until they hit you on the ride home.',
       quote: 'I’m waiting for it, that green light, I want it.',
       quoteSong: 'Green Light',
       tracks: ['Ribs', 'Supercut', 'Liability'],
@@ -368,7 +368,7 @@
       accent: '#7a4536',
       accentSoft: 'rgba(122, 69, 54, 0.11)',
       photo: '/assets/images/mubti/mitski.jpg',
-      desc: 'Your longing has teeth. You want two-and-a-half minutes of jagged guitar, zero wasted syllables, and the exact feeling of wanting too much while refusing to beg for it.',
+      desc: 'Your longing has an edge to it. Give you two and a half minutes of loud guitar, not a single wasted word, and the exact feeling of wanting too much without asking nicely.',
       quote: 'Nothing in the world belongs to me, but my love, mine, all mine.',
       quoteSong: 'My Love Mine All Mine',
       tracks: ['Your Best American Girl', 'First Love / Late Spring', 'Nobody'],
@@ -382,7 +382,7 @@
       accent: '#8d6245',
       accentSoft: 'rgba(141, 98, 69, 0.11)',
       photo: '/assets/images/mubti/laufey.jpg',
-      desc: 'Warm strings, bossa chords, and an unembarrassed soft spot for old-world romance. You like your heartbreak well-dressed, unhurried, and scored like an autumn evening in a wood-paneled room.',
+      desc: 'Warm strings, jazz chords, and an unapologetic soft spot for old-school romance. You like your heartbreak well-dressed, unhurried, and scored like a rainy evening indoors.',
       quote: 'Confess I loved you from the start.',
       quoteSong: 'From The Start',
       tracks: ['From The Start', 'Promise', 'Bewitched'],
@@ -396,7 +396,7 @@
       accent: '#7d4491',
       accentSoft: 'rgba(125, 68, 145, 0.11)',
       photo: '/assets/images/mubti/cupcakke.jpg',
-      desc: 'Zero filter, absurd comedic timing, and real breath-control technicality hidden inside the most unhinged punchlines on the internet. You hate pretension and you always commit to the bit.',
+      desc: 'No filter, ridiculous comedic timing, and genuine technical skill hidden inside the wildest punchlines on the internet. You can’t stand pretension and you always commit.',
       quote: 'My cakes got fatter by using cum as the batter.',
       quoteSong: 'Duck Duck Goose',
       tracks: ['Duck Duck Goose', 'CPR', 'Squidward Nose'],
@@ -410,7 +410,7 @@
       accent: '#a86b3a',
       accentSoft: 'rgba(168, 107, 58, 0.11)',
       photo: '/assets/images/mubti/sabrina-carpenter.jpg',
-      desc: 'Breezy, quick-witted, and impeccably timed. You wrap a ruthless joke inside a bright disco-pop hook and leave before anyone finishes realizing they were the punchline.',
+      desc: 'Quick, breezy, and a little lethal. You’ll slip a ruthless joke inside a sunny pop hook and walk out before anyone realizes they were the target.',
       quote: 'I’m working late, ’cause I’m a singer.',
       quoteSong: 'Espresso',
       tracks: ['Espresso', 'Please Please Please', 'Taste'],
@@ -424,7 +424,7 @@
       accent: '#6d4785',
       accentSoft: 'rgba(109, 71, 133, 0.11)',
       photo: '/assets/images/mubti/olivia-rodrigo.jpg',
-      desc: 'You don’t bother pretending you’re above being mad, jealous, or heartbroken — you plug in a distorted guitar and turn the mess into the sharpest bridge on the record. Raw, loud, and brutally self-honest.',
+      desc: 'You don’t pretend you’re above being angry, jealous, or messy. Plug in a loud guitar, scream the bridge, and say the quiet part out loud.',
       quote: 'God, it’s brutal out here.',
       quoteSong: 'brutal',
       tracks: ['all-american bitch', 'get him back!', 'vampire'],
@@ -438,7 +438,7 @@
       accent: '#b03a52',
       accentSoft: 'rgba(176, 58, 82, 0.11)',
       photo: '/assets/images/mubti/slayyyter.jpg',
-      desc: 'Pounding snares, blown-out bass, and neon Hollywood noir played at dangerous volume. You love pop when it’s slightly short-circuiting — campy, abrasive, hyper-stylized, and allergic to playing it safe.',
+      desc: 'Blown-out bass, sharp snares, and trash-glam pop played way past a reasonable volume. You like music that feels slightly off the rails, hyper-stylized, and unapologetically loud.',
       quote: 'Turn up the speakers, do not piss me off. Paris to New York, what you standin’ for?',
       quoteSong: 'CRANK',
       tracks: ['CRANK', 'BEAT UP CHANEL$', 'CANNIBALISM!'],
@@ -452,7 +452,7 @@
       accent: '#486b54',
       accentSoft: 'rgba(72, 107, 84, 0.11)',
       photo: '/assets/images/mubti/sza.jpg',
-      desc: 'Weightless grooves, spiral-honest lyrics, and effortless cool even when you’re second-guessing everything at 2 a.m. You make vulnerability sound lush, candid, and impossibly replayable.',
+      desc: 'Weightless grooves, painfully honest lyrics, and effortless cool even while overthinking everything at 2 a.m. You make vulnerability sound warm, candid, and endlessly replayable.',
       quote: 'When no one’s around me, you lost and found me.',
       quoteSong: 'Open Arms',
       tracks: ['Kill Bill', 'Drew Barrymore', 'Snooze'],
@@ -549,6 +549,11 @@
   const methodDialog = document.getElementById('mubti-method-dialog');
   const rosterGridEl = document.getElementById('mubti-roster-grid');
   const sharePreviewImg = document.getElementById('mubti-share-preview-img');
+  const shareLoadingEl = document.getElementById('mubti-share-loading');
+  const shareHintEl = document.getElementById('mubti-share-hint');
+  const shareNativeBtn = document.getElementById('mubti-share-native');
+  const shareDownloadBtn = document.getElementById('mubti-share-download');
+  const shareCopyImgBtn = document.getElementById('mubti-share-copy-img');
   const shareTabBtns = document.querySelectorAll('[data-share-format]');
   const toastEl = document.getElementById('mubti-toast');
 
@@ -557,7 +562,8 @@
     index: 0,
     answers: new Array(QUESTIONS.length).fill(null),
     result: null,
-    shareFormat: 'card', // 'card' (1080x1350) | 'story' (1080x1920)
+    shareFormat: 'story', // 'story' (9:16) | 'card' (4:5)
+    posterCache: {},      // { [format]: { dataUrl, blob, file, filename } }
     autoAdvanceTimer: null,
   };
 
@@ -615,6 +621,7 @@
     state.index = 0;
     state.answers = new Array(QUESTIONS.length).fill(null);
     state.result = null;
+    state.posterCache = {};
     setView('quiz');
     renderQuestion();
   }
@@ -699,6 +706,7 @@
   // =========================================================================
   function revealResult() {
     state.result = computeResult(state.answers);
+    state.posterCache = {};
     renderResultCard(state.result);
     setView('result');
   }
@@ -760,7 +768,7 @@
   }
 
   // =========================================================================
-  // Pure High-Res Canvas Poster Renderer (Zero CORS, 1080×1350 & 1080×1920)
+  // High-Res Canvas Poster Renderer (3240×4050 4:5 Card & 2160×3840 9:16 Story)
   // =========================================================================
   function loadImage(src) {
     return new Promise((resolve, reject) => {
@@ -770,6 +778,40 @@
       img.onerror = () => reject(new Error('Image load failed: ' + src));
       img.src = src;
     });
+  }
+
+  async function ensureCanvasFonts() {
+    if (!document.fonts) return;
+    try {
+      await Promise.all([
+        document.fonts.load('500 48px Newsreader'),
+        document.fonts.load('600 28px Newsreader'),
+        document.fonts.load('italic 400 26px Newsreader'),
+        document.fonts.load('400 24px "DM Sans"'),
+        document.fonts.load('500 18px "DM Sans"'),
+        document.fonts.load('700 18px "DM Sans"'),
+        document.fonts.load('600 16px "JetBrains Mono"'),
+        document.fonts.load('700 16px "JetBrains Mono"'),
+      ]);
+      await document.fonts.ready;
+    } catch {
+      // Fallback cleanly to system serif/sans/mono if offline
+    }
+  }
+
+  function drawImageCover(ctx, img, x, y, w, h) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) {
+      ctx.drawImage(img, x, y, w, h);
+      return;
+    }
+    const scale = Math.max(w / iw, h / ih);
+    const sw = w / scale;
+    const sh = h / scale;
+    const sx = (iw - sw) / 2;
+    const sy = (ih - sh) / 2;
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   }
 
   function wrapLines(ctx, text, maxWidth) {
@@ -839,17 +881,18 @@
     ctx.restore();
   }
 
-  async function renderPosterCanvas(res, format = 'card', scale = 2) {
-    if (document.fonts?.ready) await document.fonts.ready;
+  async function renderPosterCanvas(res, format = 'card', scale) {
+    await ensureCanvasFonts();
     const isStory = format === 'story';
+    const resolvedScale = scale || (isStory ? 2 : 3); // 2160×3840 (9:16) or 3240×4050 (4:5)
     const W = 1080;
     const H = isStory ? 1920 : 1350;
 
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(W * scale);
-    canvas.height = Math.round(H * scale);
+    canvas.width = Math.round(W * resolvedScale);
+    canvas.height = Math.round(H * resolvedScale);
     const ctx = canvas.getContext('2d');
-    ctx.scale(scale, scale);
+    ctx.scale(resolvedScale, resolvedScale);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
 
@@ -910,37 +953,42 @@
     let y = headY + 98;
 
     if (isStory) {
-      // ===== 9:16 VERTICAL STORY LAYOUT (IG Story / WeChat vertical poster) =====
-      const imgSize = 560;
+      // ===== 9:16 VERTICAL STORY LAYOUT (2160×3840 — IG Story / WeChat) =====
+      const imgSize = 480;
       const imgX = (W - imgSize) / 2;
-      ctx.save();
-      drawRoundedRect(ctx, imgX, y, imgSize, imgSize, 18);
-      ctx.clip();
-      ctx.drawImage(mainImg, imgX, y, imgSize, imgSize);
-      ctx.restore();
-      drawRoundedRect(ctx, imgX, y, imgSize, imgSize, 18);
+      const mat = 10;
+      drawRoundedRect(ctx, imgX - mat, y - mat, imgSize + mat * 2, imgSize + mat * 2, 22);
+      ctx.fillStyle = '#f6f4ee';
+      ctx.fill();
       ctx.strokeStyle = '#dcd9cf';
       ctx.lineWidth = 2;
       ctx.stroke();
-      y += imgSize + 46;
+
+      ctx.save();
+      drawRoundedRect(ctx, imgX, y, imgSize, imgSize, 15);
+      ctx.clip();
+      drawImageCover(ctx, mainImg, imgX, y, imgSize, imgSize);
+      ctx.restore();
+      y += imgSize + 56;
 
       // Match Pill + Archetype centered
       const pillText = `${pct}% MATCH  ·  ${artist.archetype.toUpperCase()}`;
       ctx.font = '700 18px "JetBrains Mono", ui-monospace, monospace';
-      const pillW = ctx.measureText(pillText).width + 40;
-      drawRoundedRect(ctx, (W - pillW) / 2, y, pillW, 42, 21);
+      const pillW = ctx.measureText(pillText).width + 44;
+      drawRoundedRect(ctx, (W - pillW) / 2, y, pillW, 44, 22);
       ctx.fillStyle = artist.accentSoft;
       ctx.fill();
       ctx.fillStyle = accent;
       ctx.textAlign = 'center';
-      ctx.fillText(pillText, W / 2, y + 27);
-      y += 96;
+      ctx.fillText(pillText, W / 2, y + 28);
+      y += 102;
 
       // Artist Name
       ctx.fillStyle = '#1a1d1b';
-      ctx.font = '500 72px Newsreader, Georgia, serif';
+      const storyNameSize = artist.name.length > 14 ? 62 : 72;
+      ctx.font = `500 ${storyNameSize}px Newsreader, Georgia, serif`;
       ctx.fillText(artist.name, W / 2, y);
-      y += 44;
+      y += 46;
 
       // Bio wrapped
       ctx.fillStyle = '#434c46';
@@ -950,7 +998,7 @@
         ctx.fillText(line, W / 2, y);
         y += 37;
       });
-      y += 22;
+      y += 24;
 
       // Quote
       ctx.fillStyle = '#1a1d1b';
@@ -962,12 +1010,12 @@
       });
       ctx.fillStyle = '#768078';
       ctx.font = '600 15px "JetBrains Mono", ui-monospace, monospace';
-      ctx.fillText(`— ${artist.quoteSong.toUpperCase()}`, W / 2, y + 4);
+      ctx.fillText(`— ${artist.quoteSong.toUpperCase()}`, W / 2, y + 6);
       ctx.textAlign = 'left';
-      y += 54;
+      y += 58;
 
       // 4-Axis Profile Box
-      const boxH = 266;
+      const boxH = 272;
       drawRoundedRect(ctx, pad, y, W - pad * 2, boxH, 16);
       ctx.fillStyle = '#faf8f2';
       ctx.fill();
@@ -979,7 +1027,7 @@
       ctx.font = '700 15px "JetBrains Mono", ui-monospace, monospace';
       ctx.fillText('LISTENING PROFILE', pad + 28, y + 36);
 
-      let ay = y + 72;
+      let ay = y + 74;
       const trackX = pad + 28;
       const trackW = W - pad * 2 - 56;
       DISPLAY_AXES.forEach(ax => {
@@ -1022,19 +1070,19 @@
         ctx.lineWidth = 3.5;
         ctx.stroke();
 
-        ay += 48;
+        ay += 49;
       });
-      y += boxH + 34;
+      y += boxH + 38;
 
       // Runner-up Sonic Kin row
       ctx.fillStyle = '#768078';
       ctx.font = '700 15px "JetBrains Mono", ui-monospace, monospace';
       ctx.fillText('ALSO ON YOUR WAVELENGTH', pad, y);
-      y += 18;
+      y += 20;
       const kinW = (W - pad * 2 - 20) / 2;
       res.kin.forEach((k, idx) => {
         const kx = pad + idx * (kinW + 20);
-        drawRoundedRect(ctx, kx, y, kinW, 88, 12);
+        drawRoundedRect(ctx, kx, y, kinW, 92, 12);
         ctx.fillStyle = '#faf8f2';
         ctx.fill();
         ctx.strokeStyle = '#e5e2d9';
@@ -1043,25 +1091,25 @@
 
         ctx.save();
         ctx.beginPath();
-        ctx.arc(kx + 46, y + 44, 28, 0, Math.PI * 2);
+        ctx.arc(kx + 48, y + 46, 28, 0, Math.PI * 2);
         ctx.clip();
-        ctx.drawImage(kinImgs[idx], kx + 18, y + 16, 56, 56);
+        drawImageCover(ctx, kinImgs[idx], kx + 20, y + 18, 56, 56);
         ctx.restore();
 
         ctx.fillStyle = '#1a1d1b';
         ctx.font = '600 22px Newsreader, Georgia, serif';
-        ctx.fillText(k.artist.name, kx + 90, y + 40);
+        ctx.fillText(k.artist.name, kx + 92, y + 42);
         ctx.fillStyle = '#768078';
         ctx.font = '600 15px "JetBrains Mono", monospace';
-        ctx.fillText(`${k.pct}% match`, kx + 90, y + 66);
+        ctx.fillText(`${k.pct}% match`, kx + 92, y + 68);
       });
     } else {
-      // ===== 4:5 EDITORIAL CARD LAYOUT (2160×2700 Retina — IG Feed / WeChat / PDF) =====
+      // ===== 4:5 EDITORIAL CARD LAYOUT (3240×4050 Ultra-Sharp — Feed / Print) =====
       const imgSize = 370;
       ctx.save();
       drawRoundedRect(ctx, pad, y, imgSize, imgSize, 14);
       ctx.clip();
-      ctx.drawImage(mainImg, pad, y, imgSize, imgSize);
+      drawImageCover(ctx, mainImg, pad, y, imgSize, imgSize);
       ctx.restore();
       drawRoundedRect(ctx, pad, y, imgSize, imgSize, 14);
       ctx.strokeStyle = '#dcd9cf';
@@ -1123,16 +1171,24 @@
       ctx.fillText(`— ${artist.quoteSong.toUpperCase()}`, pad + 24, qy + 6);
       y = qy + 38;
 
-      // Essential tracks row
+      // Essential tracks row (auto-scale font slightly so all 3 tracks always fit cleanly)
       ctx.fillStyle = '#768078';
       ctx.font = '700 14px "JetBrains Mono", ui-monospace, monospace';
       ctx.fillText('START HERE', pad, y);
       y += 14;
+      let trackFontPx = 18;
+      ctx.font = `500 ${trackFontPx}px "DM Sans", sans-serif`;
+      const calcTotalTracksW = () => artist.tracks.reduce((sum, tr, idx) => {
+        return sum + ctx.measureText(`♪  ${tr}`).width + 30 + (idx > 0 ? 12 : 0);
+      }, 0);
+      if (calcTotalTracksW() > W - pad * 2) {
+        trackFontPx = 16;
+        ctx.font = `500 ${trackFontPx}px "DM Sans", sans-serif`;
+      }
       let tx = pad;
-      ctx.font = '500 18px "DM Sans", sans-serif';
       artist.tracks.forEach(tr => {
         const label = `♪  ${tr}`;
-        const tw = ctx.measureText(label).width + 30;
+        const tw = ctx.measureText(label).width + 28;
         if (tx + tw > W - pad) return;
         drawRoundedRect(ctx, tx, y, tw, 38, 19);
         ctx.fillStyle = '#f6f4ee';
@@ -1141,8 +1197,8 @@
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.fillStyle = '#1a1d1b';
-        ctx.fillText(label, tx + 15, y + 25);
-        tx += tw + 12;
+        ctx.fillText(label, tx + 14, y + 25);
+        tx += tw + 10;
       });
       y += 66;
 
@@ -1234,7 +1290,7 @@
         ctx.beginPath();
         ctx.arc(rx + 62, ky + 45, 28, 0, Math.PI * 2);
         ctx.clip();
-        ctx.drawImage(kinImgs[idx], rx + 34, ky + 17, 56, 56);
+        drawImageCover(ctx, kinImgs[idx], rx + 34, ky + 17, 56, 56);
         ctx.restore();
 
         ctx.fillStyle = '#1a1d1b';
@@ -1259,7 +1315,7 @@
     ctx.font = '600 15px "JetBrains Mono", ui-monospace, monospace';
     ctx.fillText('vegebirrd.github.io/MuBTI_test.html', pad, footY);
     ctx.textAlign = 'right';
-    ctx.fillText('EDITION II · 20 QUESTIONS · 16 ARTISTS', W - pad, footY);
+    ctx.fillText('20 QUESTIONS · 16 ARTISTS', W - pad, footY);
     ctx.textAlign = 'left';
 
     return canvas;
@@ -1274,20 +1330,38 @@
     a.remove();
   }
 
+  async function getCachedPoster(format) {
+    if (!state.result) return null;
+    if (state.posterCache[format]) return state.posterCache[format];
+
+    const canvas = await renderPosterCanvas(state.result, format);
+    const dataUrl = canvas.toDataURL('image/png');
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const slug = state.result.top.artist.id;
+    const suffix = format === 'story' ? 'story-9x16' : 'card-4x5';
+    const filename = `MuBTI-${slug}-${suffix}.png`;
+    const file = blob ? new File([blob], filename, { type: 'image/png' }) : null;
+
+    const entry = { dataUrl, blob, file, filename };
+    state.posterCache[format] = entry;
+    return entry;
+  }
+
   async function savePosterImage(format) {
     if (!state.result) return;
     try {
-      const canvas = await renderPosterCanvas(state.result, format, 2);
-      const slug = state.result.top.artist.id;
-      const suffix = format === 'story' ? 'story-9x16' : 'card-4x5';
-      downloadDataUrl(canvas.toDataURL('image/png'), `MuBTI-${slug}-${suffix}.png`);
-      showToast(format === 'story' ? 'Saved 9:16 high-res poster (IG Story / WeChat)' : 'Saved 4:5 high-res card (PNG)');
+      const entry = await getCachedPoster(format);
+      if (!entry) return;
+      downloadDataUrl(entry.dataUrl, entry.filename);
+      showToast(format === 'story' ? 'Saved 9:16 Story PNG (2160×3840)' : 'Saved 4:5 Feed Card PNG (3240×4050)');
     } catch (err) {
       showToast('Export failed: ' + err.message);
     }
   }
 
-  // Lazy-load jsPDF for crisp single-page A4 PDF report export
+  // =========================================================================
+  // True Vector A4 PDF Report (Infinite-Sharp Text & Shapes + Native Portraits)
+  // =========================================================================
   let jsPdfPromise = null;
   function loadJsPdf() {
     if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
@@ -1302,82 +1376,466 @@
     return jsPdfPromise;
   }
 
+  function hexToRgb(hex) {
+    const clean = (hex || '#b43e37').replace('#', '');
+    const n = parseInt(clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function blendWithWhite(rgb, alpha) {
+    return rgb.map(c => Math.round(255 * (1 - alpha) + c * alpha));
+  }
+
+  // Normalize punctuation outside Latin-1 while preserving ö, ó, · cleanly for PDF Type1 fonts
+  function pdfSafeText(str) {
+    return String(str ?? '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .replace(/\u2014/g, ' - ')
+      .replace(/\u2013/g, '-')
+      .replace(/\u2026/g, '...');
+  }
+
+  function imageToCroppedDataUrl(img, size, roundedRadiusRatio = 0) {
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    if (roundedRadiusRatio > 0) {
+      if (roundedRadiusRatio >= 0.5) {
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+      } else {
+        drawRoundedRect(ctx, 0, 0, size, size, size * roundedRadiusRatio);
+        ctx.clip();
+      }
+    }
+    drawImageCover(ctx, img, 0, 0, size, size);
+    return c.toDataURL('image/png');
+  }
+
+  function drawVectorLogoPdf(pdf, x, y, size) {
+    const u = size / 48;
+    pdf.setFillColor(27, 30, 28);
+    pdf.roundedRect(x + 2 * u, y + 2 * u, 44 * u, 44 * u, 11 * u, 11 * u, 'F');
+
+    pdf.setDrawColor(92, 95, 92);
+    pdf.setLineWidth(1.1 * u);
+    pdf.circle(x + 24 * u, y + 24 * u, 15.5 * u, 'S');
+    pdf.setDrawColor(122, 124, 120);
+    pdf.setLineWidth(0.95 * u);
+    pdf.circle(x + 24 * u, y + 24 * u, 11.5 * u, 'S');
+
+    pdf.setDrawColor(250, 248, 243);
+    pdf.setLineWidth(2.9 * u);
+    pdf.setLineCap('round');
+    pdf.setLineJoin('round');
+    pdf.lines(
+      [[0, -14 * u], [10 * u, 8.5 * u], [10 * u, -8.5 * u], [0, 14 * u]],
+      x + 14 * u,
+      y + 31 * u,
+      [1, 1],
+      'S'
+    );
+
+    pdf.setFillColor(184, 66, 57);
+    pdf.circle(x + 24 * u, y + 14.2 * u, 2.5 * u, 'F');
+    pdf.setLineCap('butt');
+    pdf.setLineJoin('miter');
+  }
+
   async function exportPdfReport() {
     if (!state.result) return;
-    showToast('Generating high-res PDF report…');
+    showToast('Generating vector PDF report…');
     try {
-      const [jsPDF, canvas] = await Promise.all([
+      const { artist, pct } = state.result.top;
+      const [jsPDF, mainImg, ...kinImgs] = await Promise.all([
         loadJsPdf(),
-        renderPosterCanvas(state.result, 'card', 2.4),
+        loadImage(assetUrl(artist.photo)),
+        ...state.result.kin.map(k => loadImage(assetUrl(k.artist.photo))),
       ]);
+
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      // Subtle paper tint background across full A4 sheet
+      const pageW = 210;
+      const pageH = 297;
+      const accentRgb = hexToRgb(artist.accent);
+      const accentSoftRgb = blendWithWhite(accentRgb, 0.13);
+
+      // Warm archival background
       pdf.setFillColor(246, 244, 238);
       pdf.rect(0, 0, pageW, pageH, 'F');
-      // Fit 4:5 poster crisply centered on A4 (~320 DPI)
-      const margin = 12;
-      const maxW = pageW - margin * 2;
-      const imgH = maxW * (canvas.height / canvas.width);
-      const yOff = (pageH - imgH) / 2;
-      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', margin, yOff, maxW, imgH, undefined, 'FAST');
-      pdf.save(`MuBTI-Report-${state.result.top.artist.id}.pdf`);
-      showToast('PDF report downloaded');
+
+      // Inner museum sheet card with cleanly clipped top accent stripe
+      const sx = 12;
+      const sy = 12;
+      const sw = pageW - sx * 2;
+      const sh = pageH - sy * 2;
+      pdf.setFillColor(255, 254, 250);
+      pdf.roundedRect(sx, sy, sw, sh, 3, 3, 'F');
+
+      // Clipped top accent band matching rounded top corners
+      pdf.setFillColor(...accentRgb);
+      pdf.roundedRect(sx, sy, sw, 5.2, 3, 3, 'F');
+      pdf.setFillColor(255, 254, 250);
+      pdf.rect(sx, sy + 2.2, sw, 4, 'F');
+
+      // Outer archival hairline border
+      pdf.setDrawColor(220, 217, 207);
+      pdf.setLineWidth(0.35);
+      pdf.roundedRect(sx, sy, sw, sh, 3, 3, 'S');
+
+      const pad = 22;
+      const rightX = pageW - pad;
+      const contentW = rightX - pad;
+
+      // Header: Vector Logo + Wordmark + Archive No.
+      drawVectorLogoPdf(pdf, pad, 21, 9.5);
+      pdf.setFont('times', 'bold');
+      pdf.setFontSize(15);
+      pdf.setTextColor(26, 29, 27);
+      pdf.text('MuBTI', pad + 12, 27.6);
+
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text('MUSIC BEHAVIOR TYPE INDICATOR', pad + 31.5, 27.2);
+
+      pdf.setFont('courier', 'bold');
+      pdf.setFontSize(8.5);
+      pdf.text(`NO. ${artist.no} / 16`, rightX, 27.2, { align: 'right' });
+
+      pdf.setDrawColor(229, 226, 217);
+      pdf.setLineWidth(0.3);
+      pdf.line(pad, 34.5, rightX, 34.5);
+
+      // Hero: Native-Res Portrait (640px @ 58mm ≈ 280 DPI) + Editorial Copy
+      const heroY = 41.5;
+      const imgMm = 58;
+      const mainPortraitUrl = imageToCroppedDataUrl(mainImg, 640, 0.04);
+      pdf.addImage(mainPortraitUrl, 'PNG', pad, heroY, imgMm, imgMm);
+      pdf.setDrawColor(220, 217, 207);
+      pdf.setLineWidth(0.35);
+      pdf.roundedRect(pad, heroY, imgMm, imgMm, 2.3, 2.3, 'S');
+
+      const colX = pad + imgMm + 8;
+      const colW = rightX - colX;
+      let cy = heroY + 1;
+
+      // Match pill
+      const pillLabel = `${pct}% MATCH`;
+      pdf.setFont('courier', 'bold');
+      pdf.setFontSize(8.5);
+      const pillW = pdf.getTextWidth(pillLabel) + 7.5;
+      pdf.setFillColor(...accentSoftRgb);
+      pdf.roundedRect(colX, cy, pillW, 6.6, 3.3, 3.3, 'F');
+      pdf.setTextColor(...accentRgb);
+      pdf.text(pillLabel, colX + 3.75, cy + 4.5);
+      cy += 11.5;
+
+      // Archetype
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7.8);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text(pdfSafeText(artist.archetype).toUpperCase(), colX, cy);
+      cy += 10.5;
+
+      // Artist Name
+      pdf.setFont('times', 'normal');
+      pdf.setFontSize(artist.name.length > 14 ? 23 : 27);
+      pdf.setTextColor(26, 29, 27);
+      pdf.text(pdfSafeText(artist.name), colX, cy);
+      cy += 7.5;
+
+      // Bio
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(9.8);
+      pdf.setTextColor(67, 76, 70);
+      const bioLines = pdf.splitTextToSize(pdfSafeText(artist.desc), colW);
+      bioLines.forEach(line => {
+        pdf.text(line, colX, cy);
+        cy += 4.7;
+      });
+
+      let y = Math.max(heroY + imgMm, cy) + 10;
+
+      // Quote Block
+      pdf.setFont('times', 'italic');
+      pdf.setFontSize(13);
+      const quoteLines = pdf.splitTextToSize(`"${pdfSafeText(artist.quote)}"`, contentW - 8);
+      const quoteBlockH = quoteLines.length * 5.6 + 6.5;
+      pdf.setFillColor(...accentRgb);
+      pdf.rect(pad, y, 1.05, quoteBlockH, 'F');
+
+      pdf.setTextColor(26, 29, 27);
+      let qy = y + 4.4;
+      quoteLines.forEach(line => {
+        pdf.text(line, pad + 5.2, qy);
+        qy += 5.6;
+      });
+      pdf.setFont('courier', 'bold');
+      pdf.setFontSize(7.8);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text(`- ${pdfSafeText(artist.quoteSong).toUpperCase()}`, pad + 5.2, qy + 1.2);
+      y += quoteBlockH + 9.5;
+
+      // Start Here · Essential Tracks (flow-wrapped pills)
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text('START HERE  ·  ESSENTIAL TRACKS', pad, y);
+      y += 4.5;
+
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(9);
+      let tx = pad;
+      const chipH = 7.4;
+      artist.tracks.forEach(tr => {
+        const safeTr = pdfSafeText(tr);
+        const tw = pdf.getTextWidth(safeTr) + 9.5;
+        if (tx + tw > rightX && tx > pad) {
+          tx = pad;
+          y += chipH + 2.6;
+        }
+        pdf.setFillColor(246, 244, 238);
+        pdf.setDrawColor(220, 217, 207);
+        pdf.setLineWidth(0.3);
+        pdf.roundedRect(tx, y, tw, chipH, 3.7, 3.7, 'FD');
+
+        pdf.setFillColor(...accentRgb);
+        pdf.circle(tx + 3.6, y + chipH / 2, 0.9, 'F');
+
+        pdf.setTextColor(26, 29, 27);
+        pdf.text(safeTr, tx + 6.2, y + 4.9);
+        tx += tw + 2.8;
+      });
+      y += chipH + 10;
+
+      // Full-Width Listening Profile Box (True Vector Spectrum Bars)
+      const boxH = 59;
+      pdf.setFillColor(250, 248, 242);
+      pdf.setDrawColor(229, 226, 217);
+      pdf.setLineWidth(0.3);
+      pdf.roundedRect(pad, y, contentW, boxH, 3.5, 3.5, 'FD');
+
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text('LISTENING PROFILE', pad + 6, y + 7.5);
+
+      let ay = y + 16;
+      const trackX = pad + 6;
+      const trackW = contentW - 12;
+      DISPLAY_AXES.forEach(ax => {
+        const val = state.result.axisScores[ax.key];
+        const dotX = trackX + (0.5 + val * 0.44) * trackW;
+        const pctLean = Math.round(50 + Math.abs(val) * 48);
+        const isR = val >= 0;
+
+        pdf.setFont('helvetica', !isR ? 'bold' : 'normal');
+        pdf.setFontSize(8.8);
+        pdf.setTextColor(!isR ? 26 : 118, !isR ? 29 : 128, !isR ? 27 : 120);
+        pdf.text(ax.left, trackX, ay);
+
+        pdf.setFont('courier', 'bold');
+        pdf.setFontSize(7.8);
+        pdf.setTextColor(118, 128, 120);
+        pdf.text(`${pctLean}% ${isR ? ax.right : ax.left}`, trackX + trackW / 2, ay, { align: 'center' });
+
+        pdf.setFont('helvetica', isR ? 'bold' : 'normal');
+        pdf.setFontSize(8.8);
+        pdf.setTextColor(isR ? 26 : 118, isR ? 29 : 128, isR ? 27 : 120);
+        pdf.text(ax.right, trackX + trackW, ay, { align: 'right' });
+
+        const barY = ay + 2.4;
+        pdf.setFillColor(228, 225, 215);
+        pdf.roundedRect(trackX, barY, trackW, 2, 1, 1, 'F');
+
+        // Center tick
+        pdf.setDrawColor(197, 193, 180);
+        pdf.setLineWidth(0.25);
+        pdf.line(trackX + trackW / 2, barY - 0.8, trackX + trackW / 2, barY + 2.8);
+
+        // Active fill bar
+        const fillLeft = isR ? trackX + trackW / 2 : dotX;
+        const fillW = Math.abs(dotX - (trackX + trackW / 2));
+        if (fillW > 0.2) {
+          pdf.setFillColor(...accentRgb);
+          pdf.roundedRect(fillLeft, barY, fillW, 2, 1, 1, 'F');
+        }
+
+        // Indicator dot
+        pdf.setFillColor(255, 254, 250);
+        pdf.setDrawColor(...accentRgb);
+        pdf.setLineWidth(0.75);
+        pdf.circle(dotX, barY + 1, 1.7, 'FD');
+
+        ay += 11.4;
+      });
+      y += boxH + 8.5;
+
+      // Also on Your Wavelength (2 side-by-side vector cards)
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text('ALSO ON YOUR WAVELENGTH', pad, y);
+      y += 4;
+
+      const kinGap = 5;
+      const kinW = (contentW - kinGap) / 2;
+      const kinH = 21;
+      state.result.kin.forEach((k, idx) => {
+        const kx = pad + idx * (kinW + kinGap);
+        pdf.setFillColor(250, 248, 242);
+        pdf.setDrawColor(229, 226, 217);
+        pdf.setLineWidth(0.3);
+        pdf.roundedRect(kx, y, kinW, kinH, 3, 3, 'FD');
+
+        const kinUrl = imageToCroppedDataUrl(kinImgs[idx], 256, 0.5);
+        pdf.addImage(kinUrl, 'PNG', kx + 4, y + 4, 13, 13);
+
+        pdf.setFont('times', 'bold');
+        pdf.setFontSize(11.5);
+        pdf.setTextColor(26, 29, 27);
+        pdf.text(pdfSafeText(k.artist.name), kx + 20.5, y + 9.6);
+
+        pdf.setFont('courier', 'bold');
+        pdf.setFontSize(7.8);
+        pdf.setTextColor(118, 128, 120);
+        pdf.text(`#${idx + 2} · ${k.pct}% MATCH`, kx + 20.5, y + 14.8);
+      });
+
+      // Footer bar inside archival sheet
+      const footY = sy + sh - 8.5;
+      pdf.setDrawColor(229, 226, 217);
+      pdf.setLineWidth(0.3);
+      pdf.line(pad, footY - 5.5, rightX, footY - 5.5);
+
+      pdf.setFont('courier', 'bold');
+      pdf.setFontSize(8);
+      pdf.setTextColor(118, 128, 120);
+      pdf.text('vegebirrd.github.io/MuBTI_test.html', pad, footY);
+      pdf.text('20 QUESTIONS · 16 ARTISTS', rightX, footY, { align: 'right' });
+
+      pdf.save(`MuBTI-Report-${artist.id}.pdf`);
+      showToast('Vector PDF report downloaded');
     } catch (err) {
-      // Offline fallback: save PNG + hint
       showToast('PDF library unavailable — saved high-res PNG instead');
       await savePosterImage('card');
     }
   }
 
   // =========================================================================
-  // Share Modal (IG / WeChat Long-Press Poster + Native Web Share + Copy Text)
+  // Share & Export Modal (Pre-Cached PNG · Pure Image Share · Clipboard Copy)
   // =========================================================================
-  async function updateSharePreview() {
-    if (!state.result) return;
-    shareTabBtns.forEach(b => b.classList.toggle('is-active', b.dataset.shareFormat === state.shareFormat));
-    const canvas = await renderPosterCanvas(state.result, state.shareFormat, 2);
-    sharePreviewImg.src = canvas.toDataURL('image/png');
-    sharePreviewImg.dataset.ready = '1';
+  function getCleanQuizUrl() {
+    return `${window.location.origin}${window.location.pathname}`;
   }
 
-  async function openShareModal(format = 'card') {
+  function isTouchDevice() {
+    return window.matchMedia?.('(pointer: coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  }
+
+  function configureShareControls(entry) {
+    const canShareFile = Boolean(
+      entry?.file &&
+      typeof navigator.canShare === 'function' &&
+      navigator.canShare({ files: [entry.file] })
+    );
+    const canCopyImg = Boolean(
+      entry?.blob &&
+      navigator.clipboard?.write &&
+      typeof ClipboardItem !== 'undefined' &&
+      window.isSecureContext
+    );
+
+    if (shareNativeBtn) shareNativeBtn.hidden = !canShareFile;
+    if (shareDownloadBtn) {
+      shareDownloadBtn.classList.toggle('mubti-btn--primary', !canShareFile);
+    }
+    if (shareCopyImgBtn) shareCopyImgBtn.hidden = !canCopyImg;
+
+    if (shareHintEl) {
+      if (canShareFile) {
+        shareHintEl.textContent = 'Tap Share Image to send straight to Instagram, WeChat, or Save to Photos — or long-press the poster above.';
+      } else if (isTouchDevice()) {
+        shareHintEl.textContent = 'Long-press the poster above to save to Photos, then post to IG Story or WeChat Moments.';
+      } else {
+        shareHintEl.textContent = 'Save the PNG or copy the image directly to share on Instagram, WeChat, or anywhere else.';
+      }
+    }
+  }
+
+  let previewRenderSeq = 0;
+  async function updateSharePreview() {
+    if (!state.result) return;
+    const seq = ++previewRenderSeq;
+    const format = state.shareFormat;
+    shareTabBtns.forEach(b => b.classList.toggle('is-active', b.dataset.shareFormat === format));
+
+    const cached = state.posterCache[format];
+    if (!cached) {
+      if (shareLoadingEl) shareLoadingEl.hidden = false;
+      sharePreviewImg.hidden = true;
+    }
+
+    try {
+      const entry = await getCachedPoster(format);
+      if (seq !== previewRenderSeq || !entry) return;
+      sharePreviewImg.src = entry.dataUrl;
+      sharePreviewImg.hidden = false;
+      if (shareLoadingEl) shareLoadingEl.hidden = true;
+      configureShareControls(entry);
+    } catch (err) {
+      if (shareLoadingEl) {
+        shareLoadingEl.textContent = 'Could not render poster.';
+        shareLoadingEl.hidden = false;
+      }
+      showToast('Preview failed: ' + err.message);
+    }
+  }
+
+  async function openShareModal(format = 'story') {
     if (!state.result) return;
     state.shareFormat = format;
     shareDialog.showModal();
     await updateSharePreview();
   }
 
-  async function triggerNativeShare() {
-    if (!state.result) return;
-    const { artist, pct } = state.result.top;
-    const shareText = `My MuBTI match is ${artist.name} (${pct}% · ${artist.archetype}).\n“${artist.quote}”\nTake the test: ${window.location.href}`;
-    try {
-      const canvas = await renderPosterCanvas(state.result, state.shareFormat, 2);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      const file = new File([blob], `MuBTI-${artist.id}.png`, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: `MuBTI · ${artist.name}`,
-          text: shareText,
-          files: [file],
-        });
-        return;
-      }
-      if (navigator.share) {
-        await navigator.share({ title: `MuBTI · ${artist.name}`, text: shareText, url: window.location.href });
-        return;
-      }
-    } catch (err) {
-      if (err?.name === 'AbortError') return;
+  function triggerNativeShare() {
+    const entry = state.posterCache[state.shareFormat];
+    if (!entry?.file) {
+      showToast('Poster is still rendering — try again in a second');
+      return;
     }
-    // Graceful desktop / WeChat fallback: copy text + hint to save poster
+    // Pass ONLY { files } synchronously within the tap gesture so iOS/Android
+    // share sheets show Instagram, WeChat, and Save to Photos reliably.
+    if (navigator.canShare && navigator.canShare({ files: [entry.file] })) {
+      navigator.share({ files: [entry.file] }).catch(err => {
+        if (err?.name !== 'AbortError') {
+          showToast('Long-press the poster above or tap Save PNG');
+        }
+      });
+    } else {
+      downloadDataUrl(entry.dataUrl, entry.filename);
+      showToast('PNG saved — share it directly from your gallery');
+    }
+  }
+
+  async function copyPosterImage() {
+    const entry = state.posterCache[state.shareFormat];
+    if (!entry?.blob) {
+      showToast('Poster is still rendering…');
+      return;
+    }
     try {
-      await navigator.clipboard.writeText(shareText);
-      showToast('Summary copied — save the poster to share on IG / WeChat');
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': entry.blob })]);
+      showToast('Poster image copied — paste straight into WeChat or chat');
     } catch {
-      showToast('Save or long-press the poster above to share on IG / WeChat');
+      showToast('Image copy blocked by browser — tap Save PNG instead');
     }
   }
 
@@ -1385,12 +1843,13 @@
     if (!state.result) return;
     const { artist, pct } = state.result.top;
     const kinStr = state.result.kin.map(k => `${k.artist.name} (${k.pct}%)`).join(', ');
-    const text = `MuBTI · ${artist.name} (${pct}% match · ${artist.archetype})\nAlso on my wavelength: ${kinStr}\n“${artist.quote}”\n${window.location.href}`;
+    const url = getCleanQuizUrl();
+    const text = `MuBTI · ${artist.name} (${pct}% match · ${artist.archetype})\nAlso on my wavelength: ${kinStr}\n“${artist.quote}”\n${url}`;
     try {
       await navigator.clipboard.writeText(text);
-      showToast('Summary and link copied');
+      showToast('Result & link copied');
     } catch {
-      showToast('Copy unavailable — download the poster instead');
+      showToast('Copy unavailable — save the poster instead');
     }
   }
 
@@ -1403,13 +1862,13 @@
   nextBtn?.addEventListener('click', goNext);
   document.getElementById('mubti-retake-btn')?.addEventListener('click', startQuiz);
 
-  document.getElementById('mubti-btn-card')?.addEventListener('click', () => savePosterImage('card'));
-  document.getElementById('mubti-btn-story')?.addEventListener('click', () => savePosterImage('story'));
-  document.getElementById('mubti-btn-pdf')?.addEventListener('click', exportPdfReport);
   document.getElementById('mubti-btn-share')?.addEventListener('click', () => openShareModal('story'));
+  document.getElementById('mubti-btn-pdf')?.addEventListener('click', exportPdfReport);
+  document.getElementById('mubti-btn-copy')?.addEventListener('click', copyShareText);
 
-  document.getElementById('mubti-share-download')?.addEventListener('click', () => savePosterImage(state.shareFormat));
-  document.getElementById('mubti-share-native')?.addEventListener('click', triggerNativeShare);
+  shareDownloadBtn?.addEventListener('click', () => savePosterImage(state.shareFormat));
+  shareNativeBtn?.addEventListener('click', triggerNativeShare);
+  shareCopyImgBtn?.addEventListener('click', copyPosterImage);
   document.getElementById('mubti-share-copy')?.addEventListener('click', copyShareText);
 
   shareTabBtns.forEach(btn => {

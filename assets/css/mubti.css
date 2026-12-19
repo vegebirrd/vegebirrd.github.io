@@ -1,4 +1,4 @@
-/* MuBTI · Music Behavior Type Indicator — Edition II
+/* MuBTI · Music Behavior Type Indicator
    Editorial print aesthetic: warm archival paper, deep obsidian ink,
    crisp hairlines, Newsreader display serif + DM Sans grotesk + restrained crimson accent. */
 
@@ -1011,8 +1011,11 @@ img {
 }
 
 .mubti-share-preview-wrap {
+  position: relative;
   display: flex;
+  align-items: center;
   justify-content: center;
+  min-height: 220px;
   background: var(--subtle);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
@@ -1020,11 +1023,20 @@ img {
   margin-bottom: 16px;
 }
 
+.mubti-share-loading {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
 .mubti-share-preview-img {
-  max-height: 390px;
+  max-height: 410px;
   width: auto;
   border-radius: 6px;
   box-shadow: 0 12px 28px -8px rgba(20, 24, 21, 0.22);
+  -webkit-touch-callout: default;
+  user-select: none;
 }
 
 .mubti-share-hint {
