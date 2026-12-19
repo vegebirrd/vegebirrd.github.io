@@ -2644,19 +2644,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Y = C + I + G – NX."
+          "text": "\\(Y = C + I + G - NX\\)."
         },
         {
           "key": "B",
-          "text": "Y = C + I + G + NX."
+          "text": "\\(Y = C + I + G + NX\\)."
         },
         {
           "key": "C",
-          "text": "Y = C + I + G."
+          "text": "\\(Y = C + I + G\\)."
         },
         {
           "key": "D",
-          "text": "Y = C + I – G."
+          "text": "\\(Y = C + I - G\\)."
         }
       ],
       "answer": [
@@ -5100,7 +5100,7 @@
       "num": "Ch.3 #33",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "If output is described by the production function Y = AK0.2L0.8, then the production function has:",
+      "stem": "If output is described by the production function \\(Y = A K^{0.2} L^{0.8}\\), then the production function has:",
       "options": [
         {
           "key": "A",
@@ -5130,7 +5130,7 @@
       "num": "Ch.3 #34",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "If Y = AK0.5L0.5 and A, K, and L are all 100, the marginal product of capital is:",
+      "stem": "If \\(Y = A K^{0.5} L^{0.5}\\) and \\(A, K,\\) and \\(L\\) are all \\(100\\), the marginal product of capital is:",
       "options": [
         {
           "key": "A",
@@ -5190,7 +5190,7 @@
       "num": "Ch.3 #36",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "If the production function describing an economy is Y = 100 K.25L.75, then the share of output going to labor:",
+      "stem": "If the production function describing an economy is \\(Y = 100 K^{0.25} L^{0.75}\\), then the share of output going to labor:",
       "options": [
         {
           "key": "A",
@@ -5640,7 +5640,7 @@
       "num": "Ch.3 #51",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "If the consumption function is given by C = 500 + 0.5(Y – T), and Y is 6,000 and T is given by T = 200 + 0.2Y, then C equals:",
+      "stem": "If the consumption function is given by \\(C = 500 + 0.5(Y - T)\\), and \\(Y\\) is 6,000 and \\(T\\) is given by \\(T = 200 + 0.2Y\\), then \\(C\\) equals:",
       "options": [
         {
           "key": "A",
@@ -5670,7 +5670,7 @@
       "num": "Ch.3 #52",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "If the consumption function is given by the equation C = 500 + 0.5Y, the production function is Y = 50K0.5L0.5, where K = 100 and L = 100, then C equals:",
+      "stem": "If the consumption function is given by the equation \\(C = 500 + 0.5Y\\), the production function is \\(Y = 50 K^{0.5} L^{0.5}\\), where \\(K = 100\\) and \\(L = 100\\), then \\(C\\) equals:",
       "options": [
         {
           "key": "A",
@@ -5790,7 +5790,7 @@
       "num": "Ch.3 #56",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "Assume that the consumption function is given by C = 150 + 0.85(Y – T) and the tax function is given by T = t0 + t1Y. If t0 increases by 1 unit, then consumption:",
+      "stem": "Assume that the consumption function is given by \\(C = 150 + 0.85(Y - T)\\) and the tax function is given by \\(T = t_0 + t_1 Y\\). If \\(t_0\\) increases by 1 unit, then consumption:",
       "options": [
         {
           "key": "A",
@@ -5820,7 +5820,7 @@
       "num": "Ch.3 #57",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "Assume that the consumption function is given by C = 150 + 0.85(Y – T), the tax function is given by T = t0 + t1Y, and Y is 5,000. If t1 decreases from 0.3 to 0.2, then consumption increases by:",
+      "stem": "Assume that the consumption function is given by \\(C = 150 + 0.85(Y - T)\\), the tax function is given by \\(T = t_0 + t_1 Y\\), and \\(Y\\) is 5,000. If \\(t_1\\) decreases from 0.3 to 0.2, then consumption increases by:",
       "options": [
         {
           "key": "A",
@@ -5850,7 +5850,7 @@
       "num": "Ch.3 #58",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "Assume that the consumption function is given by C = 200 + 0.7(Y – T), the tax function is given by T = 100 + t1Y, and Y = 50K0.5L0.5, where K = 100 and L = 100. If t1 increases from 0.2 to 0.25, then consumption decreases by:",
+      "stem": "Assume that the consumption function is given by \\(C = 200 + 0.7(Y - T)\\), the tax function is given by \\(T = 100 + t_1 Y\\), and \\(Y = 50 K^{0.5} L^{0.5}\\), where \\(K = 100\\) and \\(L = 100\\). If \\(t_1\\) increases from 0.2 to 0.25, then consumption decreases by:",
       "options": [
         {
           "key": "A",
@@ -5880,7 +5880,7 @@
       "num": "Ch.3 #59",
       "type": "single",
       "section": "Ch. 03 · National Income",
-      "stem": "Assume that the consumption function is given by C = 200 + 0.7(Y – T), the tax function is given by T = 100 + 0.2Y, and Y = 50K0.5L0.5, where K = 100. If L increases from 100 to 144, then consumption increases by:",
+      "stem": "Assume that the consumption function is given by \\(C = 200 + 0.7(Y - T)\\), the tax function is given by \\(T = 100 + 0.2Y\\), and \\(Y = 50 K^{0.5} L^{0.5}\\), where \\(K = 100\\). If \\(L\\) increases from 100 to 144, then consumption increases by:",
       "options": [
         {
           "key": "A",
@@ -12249,23 +12249,23 @@
       "num": "Ch.5 #43",
       "type": "single",
       "section": "Ch. 05 · Inflation: Causes, Effects, and Social Costs",
-      "stem": "Consider the money demand function that takes the form (M / P)d = Y / (4i), where M is the quantity of money, P is the price level, Y is real output, and i is the nominal interest rate. What is the average velocity of money in this economy?",
+      "stem": "Consider the money demand function that takes the form \\((M/P)^d = Y / (4i)\\), where \\(M\\) is the quantity of money, \\(P\\) is the price level, \\(Y\\) is real output, and \\(i\\) is the nominal interest rate. What is the average velocity of money in this economy?",
       "options": [
         {
           "key": "A",
-          "text": "i"
+          "text": "\\(i\\)"
         },
         {
           "key": "B",
-          "text": "4"
+          "text": "\\(4\\)"
         },
         {
           "key": "C",
-          "text": "1 / (4i)"
+          "text": "\\(1 / (4i)\\)"
         },
         {
           "key": "D",
-          "text": "0.25"
+          "text": "\\(0.25\\)"
         }
       ],
       "answer": [
@@ -18106,23 +18106,23 @@
       "num": "Ch.8 #12",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "Investment per worker (i) as a function of the saving ratio (s) and output per worker (f (k)) may be expressed as:",
+      "stem": "Investment per worker (\\(i\\)) as a function of the saving ratio (\\(s\\)) and output per worker (\\(f(k)\\)) may be expressed as:",
       "options": [
         {
           "key": "A",
-          "text": "s + f (k)."
+          "text": "\\(s + f(k)\\)."
         },
         {
           "key": "B",
-          "text": "s – f (k)."
+          "text": "\\(s - f(k)\\)."
         },
         {
           "key": "C",
-          "text": "sf (k)."
+          "text": "\\(s f(k)\\)."
         },
         {
           "key": "D",
-          "text": "s / f (k)."
+          "text": "\\(s / f(k)\\)."
         }
       ],
       "answer": [
@@ -18227,7 +18227,7 @@
       "num": "Ch.8 #16",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "The steady-state level of capital occurs when the change in the capital stock per worker (Dk) equals:",
+      "stem": "The steady-state level of capital occurs when the change in the capital stock per worker (\\(\\Delta k\\)) equals:",
       "options": [
         {
           "key": "A",
@@ -18440,7 +18440,7 @@
       "num": "Ch.8 #23",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "If the per-worker production function is given by y = k1/2, the saving rate (s) is 0.2, and the depreciation rate is 0.1, then the steady-state ratio of capital to labor is:",
+      "stem": "If the per-worker production function is given by \\(y = k^{1/2}\\), the saving rate (\\(s\\)) is 0.2, and the depreciation rate is 0.1, then the steady-state ratio of capital to labor is:",
       "options": [
         {
           "key": "A",
@@ -18470,7 +18470,7 @@
       "num": "Ch.8 #24",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "If the per-worker production function is given by y = k1/2, the saving ratio is 0.3, and the depreciation rate is 0.1, then the steady-state ratio of capital to labor is:",
+      "stem": "If the per-worker production function is given by \\(y = k^{1/2}\\), the saving ratio is 0.3, and the depreciation rate is 0.1, then the steady-state ratio of capital to labor is:",
       "options": [
         {
           "key": "A",
@@ -18740,23 +18740,23 @@
       "num": "Ch.8 #33",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "The formula for steady-state consumption per worker (c*) as a function of output per worker and investment per worker is:",
+      "stem": "The formula for steady-state consumption per worker (\\(c^*\\)) as a function of output per worker and investment per worker is:",
       "options": [
         {
           "key": "A",
-          "text": "c* = f (k*) – dk*."
+          "text": "\\(c^* = f(k^*) - \\delta k^*\\)."
         },
         {
           "key": "B",
-          "text": "c* = f (k*) + dk*."
+          "text": "\\(c^* = f(k^*) + \\delta k^*\\)."
         },
         {
           "key": "C",
-          "text": "c* = f (k*) ÷ dk*."
+          "text": "\\(c^* = f(k^*) \\div \\delta k^*\\)."
         },
         {
           "key": "D",
-          "text": "c* = k* – df (k)*."
+          "text": "\\(c^* = k^* - \\delta f(k^*)\\)."
         }
       ],
       "answer": [
@@ -18804,19 +18804,19 @@
       "options": [
         {
           "key": "A",
-          "text": "k A. *"
+          "text": "\\(k_A^*\\)."
         },
         {
           "key": "B",
-          "text": "above but below k* * k A B."
+          "text": "above \\(k_A^*\\) but below \\(k_B^*\\)."
         },
         {
           "key": "C",
-          "text": "k B. *"
+          "text": "\\(k_B^*\\)."
         },
         {
           "key": "D",
-          "text": "above k B. *"
+          "text": "above \\(k_B^*\\)."
         }
       ],
       "answer": [
@@ -18983,23 +18983,23 @@
       "num": "Ch.8 #41",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "With a per-worker production function y = k1/2, the steady-state capital stock per worker (k*) as a function of the saving rate (s) is given by:",
+      "stem": "With a per-worker production function \\(y = k^{1/2}\\), the steady-state capital stock per worker (\\(k^*\\)) as a function of the saving rate (\\(s\\)) is given by:",
       "options": [
         {
           "key": "A",
-          "text": "k* = (s / d)2 ."
+          "text": "\\(k^* = (s / \\delta)^2\\)."
         },
         {
           "key": "B",
-          "text": "k* = (d / s)2 ."
+          "text": "\\(k^* = (\\delta / s)^2\\)."
         },
         {
           "key": "C",
-          "text": "k* = s / d."
+          "text": "\\(k^* = s / \\delta\\)."
         },
         {
           "key": "D",
-          "text": "k* = d / s."
+          "text": "\\(k^* = \\delta / s\\)."
         }
       ],
       "answer": [
@@ -19283,23 +19283,23 @@
       "num": "Ch.8 #51",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "In an economy with population growth at rate n, the change in capital stock per worker is given by the equation:",
+      "stem": "In an economy with population growth at rate \\(n\\), the change in capital stock per worker is given by the equation:",
       "options": [
         {
           "key": "A",
-          "text": "Dk = sf (k) + dk."
+          "text": "\\(\\Delta k = s f(k) + \\delta k\\)."
         },
         {
           "key": "B",
-          "text": "Dk = sf (k) – dk."
+          "text": "\\(\\Delta k = s f(k) - \\delta k\\)."
         },
         {
           "key": "C",
-          "text": "Dk = sf (k) + (d + n) k."
+          "text": "\\(\\Delta k = s f(k) + (\\delta + n)k\\)."
         },
         {
           "key": "D",
-          "text": "Dk = sf (k) – (d + n) k."
+          "text": "\\(\\Delta k = s f(k) - (\\delta + n)k\\)."
         }
       ],
       "answer": [
@@ -19883,23 +19883,23 @@
       "num": "Ch.8 #71",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "If Y = K0.3L0.7, then the per-worker production function is:",
+      "stem": "If \\(Y = K^{0.3} L^{0.7}\\), then the per-worker production function is:",
       "options": [
         {
           "key": "A",
-          "text": "Y = F(K / L)."
+          "text": "\\(Y = F(K / L)\\)."
         },
         {
           "key": "B",
-          "text": "Y / L = (K / L)0.3 ."
+          "text": "\\(Y / L = (K / L)^{0.3}\\)."
         },
         {
           "key": "C",
-          "text": "Y / L = (K / L)0.5 ."
+          "text": "\\(Y / L = (K / L)^{0.5}\\)."
         },
         {
           "key": "D",
-          "text": "Y / L = (K / L)0.7 ."
+          "text": "\\(Y / L = (K / L)^{0.7}\\)."
         }
       ],
       "answer": [
@@ -19913,7 +19913,7 @@
       "num": "Ch.8 #72",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "If y = k1/2, there is no population growth or technological progress, 5 percent of capital depreciates each year, and a country saves 20 percent of output each year, then the steady-state level of capital per worker is:",
+      "stem": "If \\(y = k^{1/2}\\), there is no population growth or technological progress, 5 percent of capital depreciates each year, and a country saves 20 percent of output each year, then the steady-state level of capital per worker is:",
       "options": [
         {
           "key": "A",
@@ -19943,7 +19943,7 @@
       "num": "Ch.8 #73",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "If y = k1/2, the country saves 10 percent of its output each year, and the steady-state level of capital per worker is 4, then the steady-state levels of output per worker and consumption per worker are:",
+      "stem": "If \\(y = k^{1/2}\\), the country saves 10 percent of its output each year, and the steady-state level of capital per worker is 4, then the steady-state levels of output per worker and consumption per worker are:",
       "options": [
         {
           "key": "A",
@@ -19973,7 +19973,7 @@
       "num": "Ch.8 #74",
       "type": "single",
       "section": "Ch. 08 · Economic Growth I: Capital Accumulation",
-      "stem": "Assume that two countries both have the per-worker production function y = k1/2, neither has population growth or technological progress, depreciation is 5 percent of capital in both countries, and country A saves 10 percent of output whereas country B saves 20 percent. If country A starts out with a capital–labor ratio of 4 and country B starts out with a capital–labor ratio of 2, in the long run:",
+      "stem": "Assume that two countries both have the per-worker production function \\(y = k^{1/2}\\), neither has population growth or technological progress, depreciation is 5 percent of capital in both countries, and country A saves 10 percent of output whereas country B saves 20 percent. If country A starts out with a capital–labor ratio of 4 and country B starts out with a capital–labor ratio of 2, in the long run:",
       "options": [
         {
           "key": "A",
@@ -20303,23 +20303,23 @@
       "num": "Ch.9 #6",
       "type": "single",
       "section": "Ch. 09 · Economic Growth II: Technology & Policy",
-      "stem": "In a steady-state economy with a saving rate s, population growth n, depreciation rate d, and labor-augmenting technological progress g, the formula for the steady-state ratio of capital per effective worker (k*), in terms of output per effective worker (f (k*)), is",
+      "stem": "In a steady-state economy with a saving rate \\(s\\), population growth \\(n\\), depreciation rate \\(\\delta\\), and labor-augmenting technological progress \\(g\\), the formula for the steady-state ratio of capital per effective worker (\\(k^*\\)), in terms of output per effective worker (\\(f(k^*)\\)), is:",
       "options": [
         {
           "key": "A",
-          "text": "sf (k) / (d + n + g)."
+          "text": "\\(\\dfrac{s f(k)}{\\delta + n + g}\\)."
         },
         {
           "key": "B",
-          "text": "s / ((f (k))(d + n + g))."
+          "text": "\\(\\dfrac{s}{f(k)(\\delta + n + g)}\\)."
         },
         {
           "key": "C",
-          "text": "f (k) / ((s)(d + n + g))."
+          "text": "\\(\\dfrac{f(k)}{s(\\delta + n + g)}\\)."
         },
         {
           "key": "D",
-          "text": "(s – f (k)) / (d + n + g)."
+          "text": "\\(\\dfrac{s - f(k)}{\\delta + n + g}\\)."
         }
       ],
       "answer": [
@@ -21443,7 +21443,7 @@
       "num": "Ch.9 #44",
       "type": "single",
       "section": "Ch. 09 · Economic Growth II: Technology & Policy",
-      "stem": "If Y is output, K is capital, u is the fraction of the labor force in universities, L is labor, and E is the stock of knowledge, and the production Y = F (K,(1 – u) EL) exhibits constant returns to scale, then output (Y) will double if:",
+      "stem": "If \\(Y\\) is output, \\(K\\) is capital, \\(u\\) is the fraction of the labor force in universities, \\(L\\) is labor, and \\(E\\) is the stock of knowledge, and the production function \\(Y = F(K, (1 - u)EL)\\) exhibits constant returns to scale, then output (\\(Y\\)) will double if:",
       "options": [
         {
           "key": "A",
@@ -21653,23 +21653,23 @@
       "num": "Ch.9 #51",
       "type": "single",
       "section": "Ch. 09 · Economic Growth II: Technology & Policy",
-      "stem": "When capital increases by DK units, output increases by:",
+      "stem": "When capital increases by \\(\\Delta K\\) units, output increases by:",
       "options": [
         {
           "key": "A",
-          "text": "DL units."
+          "text": "\\(\\Delta L\\) units."
         },
         {
           "key": "B",
-          "text": "MPL × DL units."
+          "text": "\\(\\mathrm{MPL} \\times \\Delta L\\) units."
         },
         {
           "key": "C",
-          "text": "DK units."
+          "text": "\\(\\Delta K\\) units."
         },
         {
           "key": "D",
-          "text": "MPK × DK units."
+          "text": "\\(\\mathrm{MPK} \\times \\Delta K\\) units."
         }
       ],
       "answer": [
@@ -21683,23 +21683,23 @@
       "num": "Ch.9 #52",
       "type": "single",
       "section": "Ch. 09 · Economic Growth II: Technology & Policy",
-      "stem": "When capital increases by DK units and labor increases by DL units, output (DY) increases by:",
+      "stem": "When capital increases by \\(\\Delta K\\) units and labor increases by \\(\\Delta L\\) units, output (\\(\\Delta Y\\)) increases by:",
       "options": [
         {
           "key": "A",
-          "text": "DK + DL units."
+          "text": "\\(\\Delta K + \\Delta L\\) units."
         },
         {
           "key": "B",
-          "text": "MPL + MPK units."
+          "text": "\\(\\mathrm{MPL} + \\mathrm{MPK}\\) units."
         },
         {
           "key": "C",
-          "text": "(MPK × DK) + (MPL × DL) units."
+          "text": "\\((\\mathrm{MPK} \\times \\Delta K) + (\\mathrm{MPL} \\times \\Delta L)\\) units."
         },
         {
           "key": "D",
-          "text": "(MPL × DK) + (MPK × DK) units."
+          "text": "\\((\\mathrm{MPL} \\times \\Delta K) + (\\mathrm{MPK} \\times \\Delta K)\\) units."
         }
       ],
       "answer": [
@@ -21923,23 +21923,23 @@
       "num": "Ch.9 #60",
       "type": "single",
       "section": "Ch. 09 · Economic Growth II: Technology & Policy",
-      "stem": "If the production function is y = k1/2, the steady-state value of y is:",
+      "stem": "If the production function is \\(y = k^{1/2}\\), the steady-state value of \\(y\\) is:",
       "options": [
         {
           "key": "A",
-          "text": "y = ((s + g) / (d + n))1/2 ."
+          "text": "\\(y = \\left(\\dfrac{s + g}{\\delta + n}\\right)^{1/2}\\)."
         },
         {
           "key": "B",
-          "text": "y = (s + g) / (d + n)."
+          "text": "\\(y = \\dfrac{s + g}{\\delta + n}\\)."
         },
         {
           "key": "C",
-          "text": "y = (2 / (d + n + g))1/2 ."
+          "text": "\\(y = \\left(\\dfrac{2}{\\delta + n + g}\\right)^{1/2}\\)."
         },
         {
           "key": "D",
-          "text": "y = s / (d + n + g)."
+          "text": "\\(y = \\dfrac{s}{\\delta + n + g}\\)."
         }
       ],
       "answer": [
@@ -22103,7 +22103,7 @@
       "num": "Ch.9 #66",
       "type": "single",
       "section": "Ch. 09 · Economic Growth II: Technology & Policy",
-      "stem": "If the production function is Y = AK2/3L1/3 in the land of Antegria, and the labor force increases by 5 percent while capital is constant, labor productivity, measured by Y / L, will:",
+      "stem": "If the production function is \\(Y = A K^{2/3} L^{1/3}\\) in the land of Antegria, and the labor force increases by 5 percent while capital is constant, labor productivity, measured by \\(Y / L\\), will:",
       "options": [
         {
           "key": "A",
@@ -26525,7 +26525,7 @@
       "num": "Ch.11 #71",
       "type": "single",
       "section": "Ch. 11 · Aggregate Demand I: Building IS–LM",
-      "stem": "In the Keynesian-cross analysis, assume that the analysis of taxes is changed so that taxes, T, are made a function of income, as in T = T + tY, where T and t are parameters of the tax code and t is positive but less than 1. As compared to a case where t is zero, the multiplier for government purchases in this case will:",
+      "stem": "In the Keynesian-cross analysis, assume that taxes \\(T\\) are made a function of income, \\(T = \\bar{T} + tY\\), where \\(\\bar{T}\\) and \\(t\\) are parameters of the tax code and \\(0 < t < 1\\). As compared to a case where \\(t\\) is zero, the multiplier for government purchases in this case will:",
       "options": [
         {
           "key": "A",
@@ -26555,7 +26555,7 @@
       "num": "Ch.11 #72",
       "type": "single",
       "section": "Ch. 11 · Aggregate Demand I: Building IS–LM",
-      "stem": "Assume that the money demand function is (M / P)d = 2,200 – 200r, where r is the interest rate in percent. The money supply M is 2,000, and the price level P is 2. The equilibrium interest rate is ______ percent.",
+      "stem": "Assume that the money demand function is \\((M/P)^d = 2{,}200 - 200r\\), where \\(r\\) is the interest rate in percent. The money supply \\(M\\) is 2,000, and the price level \\(P\\) is 2. The equilibrium interest rate is ______ percent.",
       "options": [
         {
           "key": "A",
@@ -26585,7 +26585,7 @@
       "num": "Ch.11 #73",
       "type": "single",
       "section": "Ch. 11 · Aggregate Demand I: Building IS–LM",
-      "stem": "Assume that the money demand function is (M / P)d = 2,200 – 200r, where r is the interest rate in percent. The money supply M is 2,000, and the price level P is 2. If the price level is fixed and the supply of money is raised to 2,800, then the equilibrium interest rate will:",
+      "stem": "Assume that the money demand function is \\((M/P)^d = 2{,}200 - 200r\\), where \\(r\\) is the interest rate in percent. The money supply \\(M\\) is 2,000, and the price level \\(P\\) is 2. If the price level is fixed and the supply of money is raised to 2,800, then the equilibrium interest rate will:",
       "options": [
         {
           "key": "A",
@@ -26615,7 +26615,7 @@
       "num": "Ch.11 #74",
       "type": "single",
       "section": "Ch. 11 · Aggregate Demand I: Building IS–LM",
-      "stem": "Assume that the money demand function is (M / P)d = 2,200 – 200r, where r is the interest rate in percent. If the price level is fixed at P=2, and the Fed wants to fix the interest rate at 7 percent, it should set the money supply at:",
+      "stem": "Assume that the money demand function is \\((M/P)^d = 2{,}200 - 200r\\), where \\(r\\) is the interest rate in percent. If the price level is fixed at \\(P = 2\\), and the Fed wants to fix the interest rate at 7 percent, it should set the money supply at:",
       "options": [
         {
           "key": "A",
@@ -28576,23 +28576,23 @@
       "num": "Ch.12 #65",
       "type": "single",
       "section": "Ch. 12 · Aggregate Demand II: Applying IS–LM",
-      "stem": "If consumption is given by C = 200 + 0.75(Y – T) and investment is given by I = 200 – 25r, then the formula for the IS curve is:",
+      "stem": "If consumption is given by \\(C = 200 + 0.75(Y - T)\\) and investment is given by \\(I = 200 - 25r\\), then the formula for the IS curve is:",
       "options": [
         {
           "key": "A",
-          "text": "Y = 400 – 0.75T – 25r + G."
+          "text": "\\(Y = 400 - 0.75T - 25r + G\\)."
         },
         {
           "key": "B",
-          "text": "Y = 1,600 – 3T – 100r + 4G."
+          "text": "\\(Y = 1{,}600 - 3T - 100r + 4G\\)."
         },
         {
           "key": "C",
-          "text": "Y = 400 + 0.75T – 25r – G."
+          "text": "\\(Y = 400 + 0.75T - 25r - G\\)."
         },
         {
           "key": "D",
-          "text": "Y = 1,600 + 3T – 100r – 4G."
+          "text": "\\(Y = 1{,}600 + 3T - 100r - 4G\\)."
         }
       ],
       "answer": [
@@ -28606,23 +28606,23 @@
       "num": "Ch.12 #66",
       "type": "single",
       "section": "Ch. 12 · Aggregate Demand II: Applying IS–LM",
-      "stem": "If the IS curve is given by Y = 1,700 – 100r and the LM curve is given by Y = 500 + 100r, then equilibrium income and interest rate are given by:",
+      "stem": "If the IS curve is given by \\(Y = 1{,}700 - 100r\\) and the LM curve is given by \\(Y = 500 + 100r\\), then equilibrium income and interest rate are given by:",
       "options": [
         {
           "key": "A",
-          "text": "Y = 1,100, r = 6 percent."
+          "text": "\\(Y = 1{,}100,\\ r = 6\\) percent."
         },
         {
           "key": "B",
-          "text": "Y = 1,200, r = 5 percent."
+          "text": "\\(Y = 1{,}200,\\ r = 5\\) percent."
         },
         {
           "key": "C",
-          "text": "Y = 1,000, r = 5 percent."
+          "text": "\\(Y = 1{,}000,\\ r = 5\\) percent."
         },
         {
           "key": "D",
-          "text": "Y = 1,100, r = 5 percent."
+          "text": "\\(Y = 1{,}100,\\ r = 5\\) percent."
         }
       ],
       "answer": [
@@ -28636,7 +28636,7 @@
       "num": "Ch.12 #67",
       "type": "single",
       "section": "Ch. 12 · Aggregate Demand II: Applying IS–LM",
-      "stem": "If the IS curve is given by Y = 1,700 – 100r, the money demand function is given by (M/P)d = Y – 100r, the money supply is 1,000, and the price level is 2, then if the money supply is raised to 1,200, equilibrium income rises by:",
+      "stem": "If the IS curve is given by \\(Y = 1{,}700 - 100r\\), the money demand function is given by \\((M/P)^d = Y - 100r\\), the money supply is 1,000, and the price level is 2, then if the money supply is raised to 1,200, equilibrium income rises by:",
       "options": [
         {
           "key": "A",
@@ -34232,7 +34232,7 @@
       "num": "Ch.15 #5",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "Which of the following would be represented by a positive value of the demand shock, et?",
+      "stem": "Which of the following would be represented by a positive value of the demand shock, \\(\\varepsilon_t\\)?",
       "options": [
         {
           "key": "A",
@@ -34262,7 +34262,7 @@
       "num": "Ch.15 #6",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "Which of the following would be represented by a negative value of the random demand shock, et?",
+      "stem": "Which of the following would be represented by a negative value of the random demand shock, \\(\\varepsilon_t\\)?",
       "options": [
         {
           "key": "A",
@@ -34352,23 +34352,23 @@
       "num": "Ch.15 #9",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "The ex ante real interest rate that prevails at time t equals:",
+      "stem": "The ex ante real interest rate that prevails at time \\(t\\) equals:",
       "options": [
         {
           "key": "A",
-          "text": "it – Etpt"
+          "text": "\\(i_t - E_t \\pi_t\\)"
         },
         {
           "key": "B",
-          "text": "it – Etpt + 1"
+          "text": "\\(i_t - E_t \\pi_{t+1}\\)"
         },
         {
           "key": "C",
-          "text": "it – pt"
+          "text": "\\(i_t - \\pi_t\\)"
         },
         {
           "key": "D",
-          "text": "it – pt + 1"
+          "text": "\\(i_t - \\pi_{t+1}\\)"
         }
       ],
       "answer": [
@@ -34382,23 +34382,23 @@
       "num": "Ch.15 #10",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "The ex post real interest rate at time t equals:",
+      "stem": "The ex post real interest rate at time \\(t\\) equals:",
       "options": [
         {
           "key": "A",
-          "text": "it – Etpt"
+          "text": "\\(i_t - E_t \\pi_t\\)"
         },
         {
           "key": "B",
-          "text": "it – Etpt + 1"
+          "text": "\\(i_t - E_t \\pi_{t+1}\\)"
         },
         {
           "key": "C",
-          "text": "it – pt"
+          "text": "\\(i_t - \\pi_t\\)"
         },
         {
           "key": "D",
-          "text": "it – pt + 1"
+          "text": "\\(i_t - \\pi_{t+1}\\)"
         }
       ],
       "answer": [
@@ -34412,23 +34412,23 @@
       "num": "Ch.15 #11",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "The nominal interest rate, it, is the nominal rate of return between periods:",
+      "stem": "The nominal interest rate, \\(i_t\\), is the nominal rate of return between periods:",
       "options": [
         {
           "key": "A",
-          "text": "t – 1 and t"
+          "text": "\\(t - 1\\) and \\(t\\)"
         },
         {
           "key": "B",
-          "text": "t and t + 1"
+          "text": "\\(t\\) and \\(t + 1\\)"
         },
         {
           "key": "C",
-          "text": "t – 1 and t + 1"
+          "text": "\\(t - 1\\) and \\(t + 1\\)"
         },
         {
           "key": "D",
-          "text": "t and t + 2"
+          "text": "\\(t\\) and \\(t + 2\\)"
         }
       ],
       "answer": [
@@ -34532,7 +34532,7 @@
       "num": "Ch.15 #15",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "In the dynamic model, the supply shock variable, ut, is a variable appearing in which of the following equations of the model?",
+      "stem": "In the dynamic model, the supply shock variable, \\(\\nu_t\\), is a variable appearing in which of the following equations of the model?",
       "options": [
         {
           "key": "A",
@@ -34562,7 +34562,7 @@
       "num": "Ch.15 #16",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "Which of the following would be represented by a positive value of the random supply shock, ut?",
+      "stem": "Which of the following would be represented by a positive value of the random supply shock, \\(\\nu_t\\)?",
       "options": [
         {
           "key": "A",
@@ -34866,19 +34866,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yt, output"
+          "text": "\\(Y_t\\), output"
         },
         {
           "key": "B",
-          "text": "p t* the central bank's inflation target"
+          "text": "\\(\\pi_t^*\\), the central bank's inflation target"
         },
         {
           "key": "C",
-          "text": "rt, the real interest rate"
+          "text": "\\(r_t\\), the real interest rate"
         },
         {
           "key": "D",
-          "text": "Etpt + 1, expected inflation"
+          "text": "\\(E_t \\pi_{t+1}\\), expected inflation"
         }
       ],
       "answer": [
@@ -34896,19 +34896,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Etpt + 1, expected inflation"
+          "text": "\\(E_t \\pi_{t+1}\\), expected inflation"
         },
         {
           "key": "B",
-          "text": "rt, the real interest rate"
+          "text": "\\(r_t\\), the real interest rate"
         },
         {
           "key": "C",
-          "text": "pt, inflation"
+          "text": "\\(\\pi_t\\), inflation"
         },
         {
           "key": "D",
-          "text": "ut, supply shock"
+          "text": "\\(\\nu_t\\), supply shock"
         }
       ],
       "answer": [
@@ -34926,19 +34926,19 @@
       "options": [
         {
           "key": "A",
-          "text": "pt, inflation"
+          "text": "\\(\\pi_t\\), inflation"
         },
         {
           "key": "B",
-          "text": "p t* the central bank's inflation target"
+          "text": "\\(\\pi_t^*\\), the central bank's inflation target"
         },
         {
           "key": "C",
-          "text": "r, the natural rate of interest"
+          "text": "\\(\\rho\\), the natural rate of interest"
         },
         {
           "key": "D",
-          "text": "pt – 1, the previous period's inflation"
+          "text": "\\(\\pi_{t-1}\\), the previous period's inflation"
         }
       ],
       "answer": [
@@ -34982,23 +34982,23 @@
       "num": "Ch.15 #30",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "At long-run equilibrium in the dynamic model of aggregate demand and aggregate supply, the nominal interest rate it equals all of the following except:",
+      "stem": "At long-run equilibrium in the dynamic model of aggregate demand and aggregate supply, the nominal interest rate \\(i_t\\) equals all of the following except:",
       "options": [
         {
           "key": "A",
-          "text": "r + pt"
+          "text": "\\(\\rho + \\pi_t\\)"
         },
         {
           "key": "B",
-          "text": "rt + pt"
+          "text": "\\(r_t + \\pi_t\\)"
         },
         {
           "key": "C",
-          "text": "r + Etpt + 1"
+          "text": "\\(\\rho + E_t \\pi_{t+1}\\)"
         },
         {
           "key": "D",
-          "text": "r + rt"
+          "text": "\\(\\rho + r_t\\)"
         }
       ],
       "answer": [
@@ -35012,23 +35012,23 @@
       "num": "Ch.15 #31",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "At long-run equilibrium in the dynamic model of aggregate demand and aggregate supply, the demand and supply shocks et and ut equal _____, and current inflation pt equals _____.",
+      "stem": "At long-run equilibrium in the dynamic model of aggregate demand and aggregate supply, the demand and supply shocks \\(\\varepsilon_t\\) and \\(\\nu_t\\) equal _____, and current inflation \\(\\pi_t\\) equals _____.",
       "options": [
         {
           "key": "A",
-          "text": "0; 0"
+          "text": "\\(0;\\ 0\\)"
         },
         {
           "key": "B",
-          "text": "0; pt – 1"
+          "text": "\\(0;\\ \\pi_{t-1}\\)"
         },
         {
           "key": "C",
-          "text": "pt; 0"
+          "text": "\\(\\pi_t;\\ 0\\)"
         },
         {
           "key": "D",
-          "text": "p t ; * r"
+          "text": "\\(\\pi_t^*;\\ \\rho\\)"
         }
       ],
       "answer": [
@@ -35042,7 +35042,7 @@
       "num": "Ch.15 #32",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "That output Yt and the real interest rate rt do not depend on the central bank's inflation target in long-run equilibrium in the dynamic model of aggregate demand and aggregate supply demonstrates:",
+      "stem": "That output \\(Y_t\\) and the real interest rate \\(r_t\\) do not depend on the central bank's inflation target in long-run equilibrium in the dynamic model is an illustration of:",
       "options": [
         {
           "key": "A",
@@ -35076,19 +35076,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yt and pt"
+          "text": "\\(Y_t\\) and \\(\\pi_t\\)"
         },
         {
           "key": "B",
-          "text": "it and rt"
+          "text": "\\(i_t\\) and \\(r_t\\)"
         },
         {
           "key": "C",
-          "text": "Etpt + 1 and pt"
+          "text": "\\(E_t \\pi_{t+1}\\) and \\(\\pi_t\\)"
         },
         {
           "key": "D",
-          "text": "Yt and rt"
+          "text": "\\(Y_t\\) and \\(r_t\\)"
         }
       ],
       "answer": [
@@ -35106,19 +35106,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yt, rt, and it"
+          "text": "\\(Y_t,\\ r_t,\\) and \\(i_t\\)"
         },
         {
           "key": "B",
-          "text": "Yt, it, and Etpt + 1"
+          "text": "\\(Y_t,\\ i_t,\\) and \\(E_t \\pi_{t+1}\\)"
         },
         {
           "key": "C",
-          "text": "pt, it, and Etpt + 1"
+          "text": "\\(\\pi_t,\\ i_t,\\) and \\(E_t \\pi_{t+1}\\)"
         },
         {
           "key": "D",
-          "text": "rt, pt, and it"
+          "text": "\\(r_t,\\ \\pi_t,\\) and \\(i_t\\)"
         }
       ],
       "answer": [
@@ -35462,7 +35462,7 @@
       "num": "Ch.15 #46",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "According to the monetary policy rule (assuming qp > 0) when inflation increases, the central bank increases the nominal interest rate by _____ the increase in the rate of inflation, which _____ the real interest rate.",
+      "stem": "According to the monetary policy rule (assuming \\(\\theta_{\\pi} > 0\\)), when inflation increases, the central bank increases the nominal interest rate by _____ the increase in the rate of inflation, which _____ the real interest rate.",
       "options": [
         {
           "key": "A",
@@ -35586,19 +35586,19 @@
       "options": [
         {
           "key": "A",
-          "text": "DADt and DASt – 1."
+          "text": "\\(\\mathrm{DAD}_t\\) and \\(\\mathrm{DAS}_{t-1}\\)."
         },
         {
           "key": "B",
-          "text": "DADt and DASt."
+          "text": "\\(\\mathrm{DAD}_t\\) and \\(\\mathrm{DAS}_t\\)."
         },
         {
           "key": "C",
-          "text": "Yt and DASt."
+          "text": "\\(Y_t\\) and \\(\\mathrm{DAS}_t\\)."
         },
         {
           "key": "D",
-          "text": "DADt – 1 and Yt."
+          "text": "\\(\\mathrm{DAD}_{t-1}\\) and \\(Y_t\\)."
         }
       ],
       "answer": [
@@ -36152,7 +36152,7 @@
       "num": "Ch.15 #69",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "In the dynamic model of aggregate demand and aggregate supply, if the central bank chooses a large value of qp and a small value of qY, then the DAD curve will be relatively _____, and supply shocks will have relatively ____ impacts on inflation than output.",
+      "stem": "In the dynamic model of aggregate demand and aggregate supply, if the central bank chooses a large value of \\(\\theta_{\\pi}\\) and a small value of \\(\\theta_Y\\), then the DAD curve will be relatively _____, and supply shocks will have relatively _____ impacts on inflation than output.",
       "options": [
         {
           "key": "A",
@@ -36182,7 +36182,7 @@
       "num": "Ch.15 #70",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "A central bank that chooses a small value of qp and a large value of qY is choosing less _____ at the expense of more _____.",
+      "stem": "A central bank that chooses a small value of \\(\\theta_{\\pi}\\) and a large value of \\(\\theta_Y\\) is choosing less _____ at the expense of more _____.",
       "options": [
         {
           "key": "A",
@@ -36212,7 +36212,7 @@
       "num": "Ch.15 #71",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "A central bank that chooses a large value of qp and a small value of qY is choosing to obtain less _____ at the expense of more _____.",
+      "stem": "A central bank that chooses a large value of \\(\\theta_{\\pi}\\) and a small value of \\(\\theta_Y\\) is choosing to obtain less _____ at the expense of more _____.",
       "options": [
         {
           "key": "A",
@@ -36242,23 +36242,23 @@
       "num": "Ch.15 #72",
       "type": "single",
       "section": "Ch. 15 · A Dynamic Model of Economic Fluctuations",
-      "stem": "Equation: Monetary Policy Rule it = pt + r + qp(pt – p*t) + qY(Yt – Y t) Given the monetary policy rule of the dynamic model of aggregate demand and aggregate supply, if the inflation rate increases by 1 percentage point, by how much does the nominal interest increase?",
+      "stem": "Equation: Monetary Policy Rule\n\\[i_t = \\pi_t + \\rho + \\theta_{\\pi}(\\pi_t - \\pi_t^*) + \\theta_Y(Y_t - \\bar{Y}_t)\\]\nGiven the monetary policy rule of the dynamic model of aggregate demand and aggregate supply, if the inflation rate increases by 1 percentage point, by how much does the nominal interest rate increase?",
       "options": [
         {
           "key": "A",
-          "text": "1"
+          "text": "\\(1\\)"
         },
         {
           "key": "B",
-          "text": "1 + r"
+          "text": "\\(1 + \\rho\\)"
         },
         {
           "key": "C",
-          "text": "1 + qp"
+          "text": "\\(1 + \\theta_{\\pi}\\)"
         },
         {
           "key": "D",
-          "text": "1 1 p q p +- ( )* t"
+          "text": "\\(1 + \\theta_{\\pi}(\\pi_t - \\pi_t^*)\\)"
         }
       ],
       "answer": [
@@ -37262,7 +37262,7 @@
       "num": "Ch.16 #33",
       "type": "single",
       "section": "Ch. 16 · Stabilization Policy Perspectives",
-      "stem": "Conducting fiscal policy so that G = T + b (u – un), where G is government expenditures, T is tax revenue, u is the unemployment rate, un is the natural rate of unemployment, and b is a positive number, is an example of a(n):",
+      "stem": "Conducting fiscal policy so that \\(G = T + b(u - u_n)\\), where \\(G\\) is government expenditures, \\(T\\) is tax revenue, \\(u\\) is the unemployment rate, \\(u_n\\) is the natural rate of unemployment, and \\(b\\) is a positive number, is an example of a(n):",
       "options": [
         {
           "key": "A",

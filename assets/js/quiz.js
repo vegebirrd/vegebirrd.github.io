@@ -31,9 +31,207 @@
       .replace(/'/g, '&#39;');
   }
 
+  const LATEX_SYM_MAP = [
+    [/\\alpha(?![a-zA-Z])/g, 'α'], [/\\beta(?![a-zA-Z])/g, 'β'], [/\\gamma(?![a-zA-Z])/g, 'γ'], [/\\delta(?![a-zA-Z])/g, 'δ'],
+    [/\\Delta(?![a-zA-Z])/g, 'Δ'], [/\\epsilon(?![a-zA-Z])|\\varepsilon(?![a-zA-Z])/g, 'ε'], [/\\eta(?![a-zA-Z])/g, 'η'],
+    [/\\theta(?![a-zA-Z])/g, 'θ'], [/\\kappa(?![a-zA-Z])/g, 'κ'], [/\\lambda(?![a-zA-Z])/g, 'λ'], [/\\mu(?![a-zA-Z])/g, 'μ'],
+    [/\\nu(?![a-zA-Z])/g, 'ν'], [/\\pi(?![a-zA-Z])/g, 'π'], [/\\rho(?![a-zA-Z])/g, 'ρ'], [/\\sigma(?![a-zA-Z])/g, 'σ'],
+    [/\\tau(?![a-zA-Z])/g, 'τ'], [/\\phi(?![a-zA-Z])|\\varphi(?![a-zA-Z])/g, 'φ'], [/\\omega(?![a-zA-Z])/g, 'ω'],
+    [/\\Omega(?![a-zA-Z])/g, 'Ω'], [/\\ell(?![a-zA-Z])/g, 'ℓ'], [/\\infty(?![a-zA-Z])/g, '∞'], [/\\partial(?![a-zA-Z])/g, '∂'],
+    [/\\sum(?![a-zA-Z])/g, '∑'], [/\\int(?![a-zA-Z])/g, '∫'], [/\\prod(?![a-zA-Z])/g, '∏'], [/\\propto(?![a-zA-Z])/g, '∝'],
+    [/\\cdot(?![a-zA-Z])/g, '·'], [/\\times(?![a-zA-Z])/g, '×'], [/\\pm(?![a-zA-Z])/g, '±'], [/\\approx(?![a-zA-Z])/g, '≈'],
+    [/\\equiv(?![a-zA-Z])/g, '≡'], [/\\neq(?![a-zA-Z])|\\ne(?![a-zA-Z])/g, '≠'], [/\\leq(?![a-zA-Z])|\\le(?![a-zA-Z])/g, '≤'],
+    [/\\geq(?![a-zA-Z])|\\ge(?![a-zA-Z])/g, '≥'], [/\\in(?![a-zA-Z])/g, '∈'], [/\\iff(?![a-zA-Z])|\\Longleftrightarrow(?![a-zA-Z])/g, '⇔'],
+    [/\\implies(?![a-zA-Z])|\\Longrightarrow(?![a-zA-Z])/g, '⇒'], [/\\Rightarrow(?![a-zA-Z])/g, '⇒'],
+    [/\\to(?![a-zA-Z])|\\rightarrow(?![a-zA-Z])/g, '→'], [/\\ldots(?![a-zA-Z])|\\dots(?![a-zA-Z])|\\cdots(?![a-zA-Z])/g, '…'],
+    [/\\ast(?![a-zA-Z])/g, '*'], [/\\prime(?![a-zA-Z])/g, '′'], [/\\max(?![a-zA-Z])/g, 'max'], [/\\min(?![a-zA-Z])/g, 'min'],
+    [/\\ln(?![a-zA-Z])/g, 'ln'], [/\\log(?![a-zA-Z])/g, 'log'], [/\\exp(?![a-zA-Z])/g, 'exp'], [/\\lim(?![a-zA-Z])/g, 'lim'],
+    [/\\quad(?![a-zA-Z])|\\qquad(?![a-zA-Z])/g, '  '], [/\\[,;:!]/g, ' '],
+    [/\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big)(?![a-zA-Z])/g, ''],
+    [/\\\{/g, '{'], [/\\\}/g, '}'],
+  ];
+
+  const SUP_MAP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '*': '∗', '(': '⁽', ')': '⁾' };
+  const SUB_MAP = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '−': '₋' };
+
+  function toSuper(s) {
+    return /^[0-9+\-−*()]+$/.test(s) ? [...s].map(ch => SUP_MAP[ch] || ch).join('') : `^(${s})`;
+  }
+  function toSub(s) {
+    return /^[0-9+\-−]+$/.test(s) ? [...s].map(ch => SUB_MAP[ch] || ch).join('') : `_${s}`;
+  }
+
+  function readBraceGroup(str, startIdx) {
+    if (str[startIdx] !== '{') return null;
+    let depth = 0;
+    for (let i = startIdx; i < str.length; i++) {
+      if (str[i] === '{' && str[i - 1] !== '\\') depth++;
+      else if (str[i] === '}' && str[i - 1] !== '\\') {
+        depth--;
+        if (depth === 0) return { content: str.slice(startIdx + 1, i), next: i + 1 };
+      }
+    }
+    return null;
+  }
+
+  function replaceCmd2(str, cmdRe, fn) {
+    let out = '';
+    let idx = 0;
+    while (idx < str.length) {
+      cmdRe.lastIndex = idx;
+      const m = cmdRe.exec(str);
+      if (!m) { out += str.slice(idx); break; }
+      out += str.slice(idx, m.index);
+      let pos = m.index + m[0].length;
+      while (str[pos] === ' ') pos++;
+      const g1 = readBraceGroup(str, pos);
+      if (!g1) { out += m[0]; idx = m.index + m[0].length; continue; }
+      pos = g1.next;
+      while (str[pos] === ' ') pos++;
+      const g2 = readBraceGroup(str, pos);
+      if (!g2) { out += m[0]; idx = m.index + m[0].length; continue; }
+      if (m.index > 0 && /[a-zA-Z]/.test(str[m.index - 1])) out += ' ';
+      out += fn(replaceCmds(g1.content), replaceCmds(g2.content));
+      idx = g2.next;
+    }
+    return out;
+  }
+
+  function replaceCmd1(str, cmdRe, fn) {
+    let out = '';
+    let idx = 0;
+    while (idx < str.length) {
+      cmdRe.lastIndex = idx;
+      const m = cmdRe.exec(str);
+      if (!m) { out += str.slice(idx); break; }
+      out += str.slice(idx, m.index);
+      let pos = m.index + m[0].length;
+      while (str[pos] === ' ') pos++;
+      const g1 = readBraceGroup(str, pos);
+      if (!g1) { out += m[0]; idx = m.index + m[0].length; continue; }
+      if (m.index > 0 && /[a-zA-Z]/.test(str[m.index - 1])) out += ' ';
+      out += fn(replaceCmds(g1.content));
+      idx = g1.next;
+    }
+    return out;
+  }
+
+  function replaceCmds(s) {
+    s = replaceCmd2(s, /\\(?:d|t)?frac(?![a-zA-Z])/g, (n, d) => {
+      const num = /[+\-−\s]/.test(n) ? `(${n})` : n;
+      const den = /[+\-−\s*·]/.test(d) ? `(${d})` : d;
+      return `${num}/${den}`;
+    });
+    s = replaceCmd2(s, /\\binom(?![a-zA-Z])/g, (n, k) => `C(${n},${k})`);
+    s = replaceCmd1(s, /\\sqrt(?![a-zA-Z])/g, inner => (inner.length > 2 ? `√(${inner})` : `√${inner}`));
+    s = replaceCmd1(s, /\\bar(?![a-zA-Z])/g, inner => `${inner}\u0304`);
+    s = replaceCmd1(s, /\\hat(?![a-zA-Z])/g, inner => `${inner}\u0302`);
+    s = replaceCmd1(s, /\\tilde(?![a-zA-Z])/g, inner => `${inner}\u0303`);
+    s = replaceCmd1(s, /\\(?:text|mathrm|operatorname|mathbf|mathit|boldsymbol|mathcal)(?![a-zA-Z])/g, inner => ` ${inner}`);
+    return s;
+  }
+
+  function latexToReadableUnicode(raw) {
+    let s = String(raw ?? '').trim();
+    s = s.replace(/\\rule\{[^{}]*\}\{[^{}]*\}/g, '');
+    s = s.replace(/\\vphantom\{[^{}]*\}/g, '');
+    s = s.replace(/\\div(?![a-zA-Z])/g, '÷');
+    // Handle \begin{cases}...\end{cases}
+    s = s.replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (_, body) => {
+      const lines = body.split(/\\\\/).map(l => l.replace(/&/g, '  ').trim()).filter(Boolean);
+      return '{ ' + lines.join('； ') + ' }';
+    });
+    // Handle \begin{aligned}...\end{aligned}
+    s = s.replace(/\\begin\{(?:aligned|array|matrix|pmatrix)\}([\s\S]*?)\\end\{(?:aligned|array|matrix|pmatrix)\}/g, (_, body) =>
+      body.split(/\\\\/).map(l => l.replace(/&/g, ' ').trim()).filter(Boolean).join('\n')
+    );
+    // Replace balanced-brace commands first (fractions, sqrt, accents, \mathrm)
+    s = replaceCmds(s);
+    // Superscripts / subscripts (balanced single-level)
+    s = s.replace(/\^\{([^{}]*)\}/g, (_, x) => toSuper(x));
+    s = s.replace(/_\{([^{}]*)\}/g, (_, x) => toSub(x));
+    s = s.replace(/\^([0-9*])/g, (_, x) => toSuper(x));
+    s = s.replace(/_([0-9])/g, (_, x) => toSub(x));
+    // Symbols
+    for (const [re, rep] of LATEX_SYM_MAP) s = s.replace(re, rep);
+    s = s.replace(/[{}]/g, '');
+    s = s.replace(/  +/g, ' ').trim();
+    return s;
+  }
+
+  function renderMathExpr(expr, displayMode) {
+    const cleanExpr = String(expr ?? '').trim();
+    if (!cleanExpr) return '';
+    if (window.katex && typeof window.katex.renderToString === 'function') {
+      try {
+        return window.katex.renderToString(cleanExpr, {
+          displayMode: Boolean(displayMode),
+          throwOnError: false,
+          strict: false,
+          trust: false
+        });
+      } catch (_) {
+        // Fallback below
+      }
+    }
+    const readable = escapeHtml(latexToReadableUnicode(cleanExpr));
+    return displayMode
+      ? `<span class="quiz-math-fallback quiz-math-fallback--display">${readable}</span>`
+      : `<span class="quiz-math-fallback">${readable}</span>`;
+  }
+
+  function formatRichText(text, opts = {}) {
+    const src = String(text ?? '');
+    if (!src) return '';
+    const blanks = Boolean(opts.blanks);
+    const hasMath = src.includes('\\(') || src.includes('\\[');
+    if (!hasMath) {
+      const escaped = escapeHtml(src);
+      return blanks ? escaped.replace(/_{3,}/g, '<span class="quiz-blank" aria-label="blank"></span>') : escaped;
+    }
+
+    const tokenRe = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g;
+    let out = '';
+    let last = 0;
+    let match;
+    while ((match = tokenRe.exec(src)) !== null) {
+      const isDisplay = match[0].startsWith('\\[');
+      let prose = src.slice(last, match.index);
+      if (isDisplay) {
+        // Trim one trailing newline before display equation so white-space: pre-line won't double-space
+        prose = prose.replace(/\n$/, '');
+      }
+      if (prose) {
+        const escaped = escapeHtml(prose);
+        out += blanks ? escaped.replace(/_{3,}/g, '<span class="quiz-blank" aria-label="blank"></span>') : escaped;
+      }
+      const inner = match[0].slice(2, -2);
+      out += renderMathExpr(inner, isDisplay);
+      last = tokenRe.lastIndex;
+      if (isDisplay && src[last] === '\n') {
+        last += 1;
+      }
+    }
+    if (last < src.length) {
+      const escaped = escapeHtml(src.slice(last));
+      out += blanks ? escaped.replace(/_{3,}/g, '<span class="quiz-blank" aria-label="blank"></span>') : escaped;
+    }
+    return out;
+  }
+
+  function stripLatexForPdf(text) {
+    const src = String(text ?? '');
+    if (!src.includes('\\(') && !src.includes('\\[')) return src;
+    return src
+      .replace(/\\\[([\s\S]*?)\\\]/g, (_, expr) => `\n  ${latexToReadableUnicode(expr)}\n`)
+      .replace(/\\\(([\s\S]*?)\\\)/g, (_, expr) => latexToReadableUnicode(expr))
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
   function formatStemHtml(stem) {
-    // Render fill-in-the-blank underscores cleanly while keeping everything HTML-escaped
-    return escapeHtml(stem).replace(/_{3,}/g, '<span class="quiz-blank" aria-label="blank"></span>');
+    // Render fill-in-the-blank underscores & KaTeX math cleanly while keeping prose HTML-escaped
+    return formatRichText(stem, { blanks: true });
   }
 
   function splitSectionTitle(sec) {
@@ -282,7 +480,7 @@
       return `
         <li class="${prefixClass}-opt${mod}">
           <span class="${prefixClass}-opt__key">${escapeHtml(opt.key)}</span>
-          <span class="${prefixClass}-opt__text">${escapeHtml(opt.text.trim())}</span>
+          <span class="${prefixClass}-opt__text">${formatRichText(opt.text.trim())}</span>
           ${tag ? `<span class="${prefixClass}-opt__tag">${tag}</span>` : ''}
         </li>
       `;
@@ -954,7 +1152,7 @@
       contextHtml = `
         <details class="quiz-context" ${isLong ? '' : 'open'}>
           <summary>${isEn ? 'Reference / Context' : '共用题干 / 参考资料'}</summary>
-          <div class="quiz-context__body">${escapeHtml(q.context)}</div>
+          <div class="quiz-context__body">${formatRichText(q.context)}</div>
         </details>
       `;
     }
@@ -996,8 +1194,8 @@
             <div class="quiz-result__head">
               <span class="quiz-result__verdict">${verdictText}</span>
             </div>
-            ${q.answerText ? `<span class="quiz-result__label">参考答案</span><div class="quiz-result__answer-box">${escapeHtml(q.answerText)}</div>` : ''}
-            ${q.explanation ? `<span class="quiz-result__label">解析</span><div class="quiz-result__body">${escapeHtml(q.explanation)}</div>` : ''}
+            ${q.answerText ? `<span class="quiz-result__label">参考答案</span><div class="quiz-result__answer-box">${formatRichText(q.answerText)}</div>` : ''}
+            ${q.explanation ? `<span class="quiz-result__label">解析</span><div class="quiz-result__body">${formatRichText(q.explanation)}</div>` : ''}
             <div class="quiz-result__foot">
               <div class="quiz-result__foot-btns">
                 <button type="button" class="quiz-btn quiz-btn--sage quiz-btn--sm" id="btn-study-master">已掌握 ✓</button>
@@ -1041,7 +1239,7 @@
         return `
           <button type="button" class="${cls}" data-opt-key="${escapeHtml(opt.key)}" ${showSolution ? 'disabled' : ''}>
             <span class="quiz-option__key">${escapeHtml(opt.key)}</span>
-            <span class="quiz-option__text">${escapeHtml(opt.text)}</span>
+            <span class="quiz-option__text">${formatRichText(opt.text)}</span>
             <span class="quiz-option__mark">${mark}</span>
           </button>
         `;
@@ -1082,7 +1280,7 @@
                 </div>
               </div>
               <span class="quiz-result__label">${isEn ? 'EXPLANATION' : '解析'}</span>
-              <div class="quiz-result__body">${escapeHtml(expText)}</div>
+              <div class="quiz-result__body">${formatRichText(expText)}</div>
               <div class="quiz-result__foot">
                 <button type="button" class="quiz-text-link" id="btn-redo-question">↻ ${isEn ? 'Retry' : '重做'}</button>
                 ${isInWrong ? `<button type="button" class="quiz-text-link" id="btn-remove-wrong-inline">${isEn ? 'Remove from wrong book' : '移出错题'}</button>` : ''}
@@ -1100,7 +1298,7 @@
                 </div>
               </div>
               <span class="quiz-result__label">${isEn ? 'EXPLANATION' : '解析'}</span>
-              <div class="quiz-result__body">${escapeHtml(expText)}</div>
+              <div class="quiz-result__body">${formatRichText(expText)}</div>
               <div class="quiz-result__foot">
                 <div class="quiz-result__foot-btns">
                   <button type="button" class="quiz-btn quiz-btn--sage quiz-btn--sm" id="btn-recite-master">已掌握 ✓</button>
@@ -1522,7 +1720,7 @@
         ansParts.push(`<span class="quiz-wb-mine">我的错选：<strong>${escapeHtml(myChoice)}</strong></span>`);
       }
       if (includeAns) {
-        ansParts.push(`<span class="quiz-wb-right">正确答案：<strong>${escapeHtml(rightAns)}</strong></span>`);
+        ansParts.push(`<span class="quiz-wb-right">正确答案：<strong>${formatRichText(rightAns)}</strong></span>`);
       }
 
       return `
@@ -1543,7 +1741,7 @@
           <p class="quiz-wb-item__stem">${formatStemHtml(q.stem)}</p>
           ${optsHtml}
           ${ansParts.length ? `<p class="quiz-wb-item__ans">${ansParts.join(' <span class="meta-dot">·</span> ')}</p>` : ''}
-          ${includeAns && q.explanation ? `<p class="quiz-wb-item__exp">${escapeHtml(q.explanation)}</p>` : ''}
+          ${includeAns && q.explanation ? `<p class="quiz-wb-item__exp">${formatRichText(q.explanation)}</p>` : ''}
         </article>
       `;
     }).join('');
@@ -1654,7 +1852,7 @@
     const optsHtml = renderWrongBookOptions(q, wrongEntry, includeAns, includeMine, 'pdf');
     const imgHtml = q.image ? `<div class="pdf-fig"><img src="${escapeHtml(assetUrl(q.image))}" alt=""></div>` : '';
     const ctxText = (q.context || '').trim();
-    const ctxHtml = ctxText ? `<div class="pdf-ctx">${escapeHtml(ctxText)}</div>` : '';
+    const ctxHtml = ctxText ? `<div class="pdf-ctx">${formatRichText(ctxText)}</div>` : '';
     const stemText = (q.stem || '').trim();
     const expText = (q.explanation || '').trim();
     const ansStr = q.type === 'study' ? ((q.answerText || '').trim()) : formatChoiceText(q, q.answer);
@@ -1664,13 +1862,13 @@
       summaryParts.push(`<span class="pdf-mine">我的错选：<strong>${escapeHtml(formatChoiceText(q, wrongEntry.lastChoice))}</strong></span>`);
     }
     if (includeAns) {
-      summaryParts.push(`<span class="pdf-right">正确答案：<strong>${escapeHtml(ansStr || '见解析')}</strong></span>`);
+      summaryParts.push(`<span class="pdf-right">正确答案：<strong>${formatRichText(ansStr || '见解析')}</strong></span>`);
     }
 
     const ansBox = (summaryParts.length || (includeAns && expText)) ? `
       <div class="pdf-ans${includeMine && hasWrongChoice ? '' : ' pdf-ans--clean'}">
         ${summaryParts.length ? `<div class="pdf-ans-line">${summaryParts.join('')}</div>` : ''}
-        ${includeAns && expText ? `<p class="pdf-exp">${escapeHtml(expText)}</p>` : ''}
+        ${includeAns && expText ? `<p class="pdf-exp">${formatRichText(expText)}</p>` : ''}
       </div>
     ` : '';
 
@@ -1683,7 +1881,7 @@
         </div>
         ${ctxHtml}
         ${imgHtml}
-        <div class="pdf-stem">${escapeHtml(stemText)}</div>
+        <div class="pdf-stem">${formatRichText(stemText)}</div>
         ${optsHtml}
         ${ansBox}
       </article>
@@ -1717,7 +1915,7 @@
     const selectedCourse = courseMetaList.find(c => c.id === wbCourseFilter.value);
     const headHtml = buildPdfHeaderHtml(sourceTitle, selectedCourse, dateStr, items.length, includeAns);
     const bodyHtml = items.map((item, i) => buildPdfQuestionHtml(item, i, includeAns, includeMine)).join('');
-    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QBank ${escapeHtml(sourceTitle)} (${dateStr})</title><style>${PDF_EXPORT_STYLES} body{margin:0;background:#fff} @media print{.pdf-page{width:auto;padding:0}}</style></head><body><div class="pdf-doc"><div class="pdf-page">${headHtml}${bodyHtml}</div></div></body></html>`;
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QBank ${escapeHtml(sourceTitle)} (${dateStr})</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><style>${PDF_EXPORT_STYLES} body{margin:0;background:#fff} @media print{.pdf-page{width:auto;padding:0}}</style></head><body><div class="pdf-doc"><div class="pdf-page">${headHtml}${bodyHtml}</div></div></body></html>`;
 
     const iframe = document.createElement('iframe');
     iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -1962,7 +2160,7 @@
         blocks.push({ kind: 'meta', idxStr: String(idx + 1).padStart(2, '0'), metaText, wrongBadge, h: 24 });
 
         // 2. Context box
-        const ctxText = (q.context || '').trim();
+        const ctxText = stripLatexForPdf((q.context || '').trim());
         if (ctxText) {
           mctx.font = `400 11.6px ${PDF_FONT_STACK}`;
           const lines = wrapMixedText(mctx, ctxText, CONTENT_W - 24);
@@ -1985,7 +2183,7 @@
 
         // 4. Stem
         mctx.font = `600 13.6px ${PDF_FONT_STACK}`;
-        const stemLines = wrapMixedText(mctx, (q.stem || '').trim(), CONTENT_W);
+        const stemLines = wrapMixedText(mctx, stripLatexForPdf((q.stem || '').trim()), CONTENT_W);
         const stemH = measureWrappedHeight(stemLines, 22);
         blocks.push({ kind: 'stem', lines: stemLines, lineH: 22, h: stemH + 9 });
 
@@ -2002,7 +2200,7 @@
             }
             const textW = CONTENT_W - 20 - 30 - tagW;
             mctx.font = `400 12.6px ${PDF_FONT_STACK}`;
-            const optLines = wrapMixedText(mctx, (opt.text || '').trim(), textW);
+            const optLines = wrapMixedText(mctx, stripLatexForPdf((opt.text || '').trim()), textW);
             const textH = Math.max(20, measureWrappedHeight(optLines, 19.5));
             const boxH = textH + 12;
             const gapAfter = optIdx === q.options.length - 1 ? 6 : 5;
@@ -2012,8 +2210,8 @@
 
         // 6. Answer & explanation box
         const hasWrongChoice = Boolean(wrongEntry?.lastChoice?.length);
-        const expText = (q.explanation || '').trim();
-        const ansStr = q.type === 'study' ? ((q.answerText || '').trim()) : formatChoiceText(q, q.answer);
+        const expText = stripLatexForPdf((q.explanation || '').trim());
+        const ansStr = q.type === 'study' ? stripLatexForPdf((q.answerText || '').trim()) : formatChoiceText(q, q.answer);
         const showMineLine = includeMine && hasWrongChoice;
         const showAnsLine = includeAns && (q.type !== 'study' || ansStr);
         const showExp = includeAns && Boolean(expText);

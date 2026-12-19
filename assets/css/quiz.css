@@ -2382,3 +2382,94 @@ body.quiz-drawer-open {
     padding-inline: 18px;
   }
 }
+
+/* =========================================================================
+   Math Typography (KaTeX Integration)
+   ========================================================================= */
+.quiz-stem .katex,
+.quiz-option__text .katex,
+.quiz-context__body .katex,
+.quiz-result__body .katex,
+.quiz-result__answer-box .katex,
+.quiz-wb-item__stem .katex,
+.quiz-wb-item__exp .katex,
+.quiz-wb-item__ans .katex,
+.quiz-wb-opt__text .katex {
+  font-size: 1.05em;
+  line-height: 1.2;
+}
+
+.quiz-option__text .katex {
+  font-size: 1.03em;
+}
+
+.quiz-option__text .katex .mord.cjk_fallback {
+  font-family: var(--sans);
+}
+
+.katex-display {
+  margin: 0.72em 0 !important;
+  padding: 6px 10px;
+  background: rgba(248, 247, 243, 0.72);
+  border: 1px solid #e6e7df;
+  border-radius: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.quiz-result__answer-box .katex-display {
+  background: #f8f7f2;
+  border-color: #e4e5dc;
+  margin: 0.65em 0 !important;
+  padding: 8px 12px;
+}
+
+.quiz-result__answer-box,
+.quiz-result__body,
+.quiz-context__body {
+  overflow-x: auto;
+}
+
+.katex-display > .katex {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.quiz-math-fallback {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif;
+  font-style: normal;
+  color: inherit;
+}
+
+.quiz-math-fallback--display {
+  display: block;
+  text-align: center;
+  margin: 0.6em 0;
+  padding: 6px 10px;
+  background: rgba(248, 247, 243, 0.72);
+  border: 1px solid #e6e7df;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* Harmonize line height when inline fractions appear inside options & stems */
+.quiz-option__text {
+  line-height: 1.65;
+}
+
+.quiz-wb-opt__text {
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .quiz-stem .katex,
+  .quiz-result__answer-box .katex,
+  .quiz-result__body .katex {
+    font-size: 1.0em;
+  }
+
+  .katex-display {
+    padding: 5px 8px;
+  }
+}
