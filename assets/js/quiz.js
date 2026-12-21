@@ -181,7 +181,10 @@
   }
 
   function formatRichText(text, opts = {}) {
-    const src = String(text ?? '');
+    const src = String(text ?? '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n');
     if (!src) return '';
     const blanks = Boolean(opts.blanks);
     const hasMath = src.includes('\\(') || src.includes('\\[');

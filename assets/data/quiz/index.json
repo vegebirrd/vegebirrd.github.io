@@ -6,12 +6,12 @@
       "title": "Principles of Economics",
       "zhTitle": "经济学原理",
       "lang": "zh",
-      "description": "2026 经原期末题库（上），含两次作业选择题与专题推导大题。",
-      "total": 214,
-      "sectionsCount": 7,
+      "description": "2026 经济学原理期末题库，含 398 道选择题与 16 道核心专题推导计算大题。",
+      "total": 414,
+      "sectionsCount": 9,
       "typeCounts": {
-        "single": 205,
-        "study": 9
+        "single": 398,
+        "study": 16
       }
     },
     {
